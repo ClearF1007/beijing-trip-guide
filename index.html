@@ -3,13 +3,14 @@
 <style>
 :root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif}header{padding:38px max(22px,calc((100vw - 1160px)/2));background:linear-gradient(125deg,#13354e,#2d7180);color:#fff}header small{opacity:.78;letter-spacing:.12em}h1{font-size:clamp(28px,4vw,46px);margin:10px 0 6px;line-height:1.15}header p{margin:0;opacity:.83}.wrap{max-width:1160px;margin:0 auto;padding:22px}.top{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:-8px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.controls label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}h2{font-size:18px;margin:0 0 12px}.pill{display:inline-block;background:var(--teal);color:var(--blue);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}.summary{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.warning{margin:16px 0;background:var(--warn);border:1px solid #eed4a7;border-radius:13px;padding:14px 16px;color:#704b1e;line-height:1.6}.warning b{color:#633f11}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}.daybtn{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}.daybtn.active{background:var(--blue);color:#fff;border-color:var(--blue)}.daybtn strong{display:block;font-size:14px}.daybtn span{font-size:11px;opacity:.78}.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:16px}.timeline{position:relative;padding-left:18px}.timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#d8e7eb}.event{position:relative;padding:0 0 18px 14px;border-bottom:1px solid #edf1f3;margin-bottom:16px}.event:last-child{border:0;margin-bottom:0;padding-bottom:0}.event:before{content:"";position:absolute;left:-17px;top:5px;width:10px;height:10px;border:3px solid #fff;background:var(--gold);border-radius:50%;box-shadow:0 0 0 1px var(--gold)}.time{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.02em}.event h3{font-size:16px;margin:4px 0}.event p{font-size:13px;line-height:1.65;color:#516574;margin:5px 0}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.chip{font-size:11px;color:#516574;background:#f1f5f6;border-radius:8px;padding:5px 8px}.map{color:var(--blue);font-weight:700;text-decoration:none;font-size:12px}.aside section+section{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}.meal{background:#f7fafb;border-radius:12px;padding:12px;margin:9px 0}.meal strong{font-size:13px}.meal .opt{font-size:13px;line-height:1.55;color:#536777;margin-top:7px}.meal select{margin-top:8px;padding:8px;font-size:13px}.route{line-height:1.7;color:#536777;font-size:13px}.route b{color:var(--ink)}.decision{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px;font-size:13px;line-height:1.55}.foot{font-size:12px;color:var(--muted);line-height:1.65;padding:20px 2px}.muted{color:var(--muted)}
 @media(max-width:760px){header{padding:28px 20px}.wrap{padding:14px}.top,.main{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}.days{grid-template-columns:repeat(2,1fr)}.daybtn:last-child{grid-column:1/-1}}
-.calendarBar{display:flex;align-items:center;justify-content:space-between;gap:14px}.calActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.calendarBtn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:0 16px;border-radius:12px;background:#e6f1f4;border:1px solid #bfd4db;color:#16475d;text-decoration:none;font-weight:700}.calendarBtn.secondary{background:#f6f9fa;border-color:#d8e2e8;color:#456372}.appleHint{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff3df;border:1px solid #eed4a7;color:#704b1e}.mobileOnly{display:none}
-@media(max-width:760px){body{font-size:16px}header{padding:24px 18px 30px}header small{font-size:10px}h1{font-size:30px}.wrap{padding:12px 12px 92px}.top,.main{grid-template-columns:1fr;gap:11px}.card{padding:16px;border-radius:15px}.controls{grid-template-columns:1fr 1fr;gap:10px}.controls label:last-child{grid-column:1/-1}.controls label{font-size:13px}select{font-size:15px;min-height:48px}.days{display:flex;overflow-x:auto;gap:8px;margin:13px 0;padding:2px 1px 7px;scroll-snap-type:x mandatory}.daybtn{flex:0 0 132px;scroll-snap-align:start;padding:11px;min-height:52px}.warning{font-size:14px;margin:12px 0;padding:13px}.event{padding-left:13px}.event h3{font-size:17px}.event p{font-size:14px}.time{font-size:13px}.meal{padding:13px}.meal select{min-height:46px}.calendarBar{display:block}.calendarBar .calendarBtn{width:100%;margin-top:10px}.calActions{flex-direction:column;gap:9px}.calActions .calendarBtn{margin-top:0}.appleHint{display:block}.foot{padding-bottom:12px}.mobileOnly{display:block}.stickyCalendar{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}.stickyCalendar a{display:flex;min-height:48px;align-items:center;justify-content:center;border-radius:12px;background:#175b74;color:white;text-decoration:none;font-weight:800;box-shadow:0 5px 18px #12304a35}}
+.calendarBar{display:flex;align-items:center;justify-content:space-between;gap:14px}.calActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.calendarBtn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:0 16px;border-radius:12px;background:#e6f1f4;border:1px solid #bfd4db;color:#16475d;text-decoration:none;font-weight:700}.calendarBtn.secondary{background:#f6f9fa;border-color:#d8e2e8;color:#456372}.appleHint{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff3df;border:1px solid #eed4a7;color:#704b1e}.mapCard{margin:16px 0}.mapHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.mapHead h2{margin:0}.mapTabs{display:flex;flex-wrap:wrap;gap:6px}.mapTab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.mapTab.active{background:var(--blue);color:#fff;border-color:var(--blue)}.mapTab .dot{width:8px;height:8px;border-radius:50%;display:inline-block}.mapBox{background:#f7fafb;border:1px solid var(--line);border-radius:14px;overflow:hidden}.mapBox svg{display:block;width:100%;height:auto}.mapLegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:12px;color:var(--muted)}.mapLegend span{display:inline-flex;align-items:center;gap:6px}.mapLegend i{width:9px;height:9px;border-radius:50%;display:inline-block}.mapInfo{margin-top:10px;padding:10px 12px;border-radius:11px;background:#f7fafb;border:1px solid var(--line);font-size:13px;line-height:1.6;color:#516574}.mapInfo a{color:var(--blue);font-weight:700;text-decoration:none;margin-left:8px;white-space:nowrap}.mapNote{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6}.badaling{margin-top:12px}.badalingTitle{font-size:13px;font-weight:700;color:var(--ink);margin:0 0 6px}.spot{cursor:pointer}.mobileOnly{display:none}
+@media(max-width:760px){body{font-size:16px}header{padding:24px 18px 30px}header small{font-size:10px}h1{font-size:30px}.wrap{padding:12px 12px 92px}.top,.main{grid-template-columns:1fr;gap:11px}.card{padding:16px;border-radius:15px}.controls{grid-template-columns:1fr 1fr;gap:10px}.controls label:last-child{grid-column:1/-1}.controls label{font-size:13px}select{font-size:15px;min-height:48px}.days{display:flex;overflow-x:auto;gap:8px;margin:13px 0;padding:2px 1px 7px;scroll-snap-type:x mandatory}.daybtn{flex:0 0 132px;scroll-snap-align:start;padding:11px;min-height:52px}.warning{font-size:14px;margin:12px 0;padding:13px}.event{padding-left:13px}.event h3{font-size:17px}.event p{font-size:14px}.time{font-size:13px}.meal{padding:13px}.meal select{min-height:46px}.calendarBar{display:block}.calendarBar .calendarBtn{width:100%;margin-top:10px}.calActions{flex-direction:column;gap:9px}.calActions .calendarBtn{margin-top:0}.appleHint{display:block}.mapHead{align-items:flex-start}.mapTabs{gap:5px}.mapTab{padding:7px 10px;font-size:12px}.mapInfo{font-size:13px}.foot{padding-bottom:12px}.mobileOnly{display:block}.stickyCalendar{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}.stickyCalendar a{display:flex;min-height:48px;align-items:center;justify-content:center;border-radius:12px;background:#175b74;color:white;text-decoration:none;font-weight:800;box-shadow:0 5px 18px #12304a35}}
 </style></head><body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027</small><h1>北京跨年行程路线图</h1><p>按原计划景点串联时间、交通与每餐备选，切换日期即可查看。</p></header>
 <main class="wrap">
 <div class="top"><section class="card"><h2>行程控制台</h2><div class="controls"><div><label for="date">查看日期</label><select id="date"></select></div><div><label for="pace">路线节奏</label><select id="pace"><option value="balanced">建议节奏</option><option value="all">按原表全景点</option></select></div><div><label for="decision">行程选择</label><select id="decision"><option value="A">方案 A · 稳妥优先</option><option value="B">方案 B · 多看一处</option></select></div></div><div class="summary"><span class="pill">5天4晚</span><span class="pill">预约景点保留</span><span class="pill">餐食可逐餐切换</span></div></section><section class="card" id="calendarCard"><div class="calendarBar"><div><h2>手机定时提醒</h2><div class="route">加入手机日历后，各行程节点前 15 分钟自动提醒，关闭网页也有效。</div></div><div class="calActions"><a class="calendarBtn" href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">一键添加到 iPhone 日历</a><a class="calendarBtn secondary" href="beijing-reminders.ics">下载 .ics 日历文件</a></div></div><div class="route mobileOnly" style="margin-top:10px"><b>iPhone 怎么用：</b>点「一键添加到 iPhone 日历」会直接跳转到系统「日历」并弹出订阅，点「订阅」即可；若想导入成可单独编辑的日程，点「下载 .ics 日历文件」，在「文件」App 中轻点该文件后选择添加到日历。</div><div class="appleHint" id="appleHint"></div></section><section class="card"><h2>出发前要核对</h2><div class="route"><b>1月1日预约冲突：</b>原表同时写了天安门城楼12:30与国博11:00–13:30，时间重叠。请按预约凭证核实先后和国博实际入场时段。<br><b>1月2日强度：</b>天坛、颐和园、圆明园、北大和清华仅能快进快出，校园入校须按预约及开放规则。<br><b>1月3日返程：</b>19:28北京南发车，长城后优先回车站。鸟巢/水立方只在返程交通确认且时间充裕时加看。</div></section></div>
 <nav class="days" id="days"></nav>
+<section class="card mapCard"><div class="mapHead"><h2>每日景点路线图</h2><div class="mapTabs" id="mapTabs"></div></div><div class="mapBox" id="mapSvg"></div><div class="badaling" id="badalingBox"></div><div class="mapLegend" id="mapLegend"></div><div class="mapInfo" id="mapInfo">点选地图上的景点编号，可查看行程时间并打开地图导航。</div><div class="mapNote">按景点经纬度相对方位绘制的示意图，非实际比例；天安门周边点位做了轻微错位以便辨识。点击「地图搜索」将在高德地图中打开真实路线。</div></section>
 <div class="warning" id="notice"></div>
 <div class="main"><section class="card"><h2 id="dayTitle"></h2><div class="timeline" id="timeline"></div></section><aside class="card aside"><section><h2>今日吃什么</h2><div id="meals"></div></section><section><h2>交通串联</h2><div id="transport" class="route"></div></section><section><h2>方案说明</h2><div id="choice" class="route"></div></section></aside></div>
 <div class="foot">时间为建议窗口，不代表景区预约时段。冬季闭园、停止检票、升降旗、校区开放、班次与餐厅营业均以出行当天官方信息为准。交通按钮会打开地图搜索，出发前查看实时路线。</div>
@@ -23,6 +24,95 @@ const days=[
 {date:'1/3 周日',title:'1月3日 · 八达岭长城与返程',tag:'返程优先',notice:'19:28从北京南发车。八达岭返市区后是否加入鸟巢/水立方，取决于往返车票、到京时间和行李安排；时间不充裕时直接去车站。',events:[['06:00–07:30','酒店 → 北京北/清河 → 八达岭','按已购票站点出发，核实往返车次和接驳。','高铁 / 接驳'],['07:30–12:30','八达岭长城','北线量力而行，穿防滑鞋并分层保暖；索道以当天开放和预约为准。','步行 / 索道'],['12:30–13:15','景区午餐','简餐或自带热食，控制休息时长。','景区'],['13:15–16:00','返回市区','优先按返程车票回北京；避免临时换成长途公交赶车。','高铁 / 接驳'],['16:00–17:00','鸟巢/水立方外观（可选）','只有返程顺畅、行李已安排且能留足去北京南时间时才加入。','地铁 / 网约车'],['17:30前','北京南站候车','建议尽量提前到站，留足取行李、安检和检票时间。','地铁 / 网约车'],['19:28–22:58','北京南 → 青岛','按车票返程。','高铁']],meals:[['早餐','酒店打包早餐','北京北/清河站简餐'],['午餐','八达岭景区简餐','自带热食/能量补给'],['晚餐','北京南站面食/饺子','车站便当或高铁简餐']],transport:'酒店 → 车票指定高铁站 → 八达岭。返程按原车票回市区，若加入鸟巢/水立方，须预先算好去北京南的时间。',A:'长城结束后直接回北京南，最稳妥。',B:'长城返市区较早且交通已确认时，鸟巢/水立方外观停留30–45分钟；否则自动放弃。'}
 ];
 const mapUrl=q=>'https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&city=北京';
+const dayColors=['#64748b','#d99c48','#c84b4b','#2f8f7b','#6b5ca5'];
+const dayNames=['12/30 抵达','12/31 故宫中轴','1/1 升旗国博','1/2 天坛园林','1/3 长城返程'];
+const mapSpots=[
+{id:'south',name:'北京南站',lat:39.8652,lng:116.3786,days:[0,4],n:'',dx:-14,dy:20,anchor:'end',time:'12/30 22:47 抵达 · 1/3 19:28 返程'},
+{id:'hotel',name:'驿家365·牛街/陶然亭',lat:39.8785,lng:116.3690,days:[0,1,2,3],n:'',dx:-14,dy:-12,anchor:'end',time:'12/30 入住 · 1/2 退房寄存'},
+{id:'gugong',name:'故宫·午门',lat:39.9163,lng:116.3972,days:[1],n:'1',ox:0,oy:-4,dx:14,dy:-8,time:'12/31 08:00–12:30 · 午门入'},
+{id:'siji',name:'四季民福·故宫店',lat:39.9132,lng:116.4008,days:[1],n:'2',ox:20,oy:16,dx:14,dy:-14,time:'12/31 12:30–13:45 · 排队留机动'},
+{id:'jingshan',name:'景山公园',lat:39.9245,lng:116.3968,days:[1],n:'3',ox:-4,oy:-8,dx:-14,dy:-6,anchor:'end',time:'12/31 14:00–15:00 · 神武门步行'},
+{id:'gongwang',name:'恭王府',lat:39.9385,lng:116.3855,days:[1],n:'4',ox:-8,oy:-6,dx:-14,dy:-10,anchor:'end',time:'12/31 15:15–17:00 · 核对停止入场'},
+{id:'shichahai',name:'什刹海',lat:39.9400,lng:116.3905,days:[1],n:'5',ox:10,oy:-6,dx:14,dy:-8,time:'12/31 17:00–19:30 · 湖边步行与晚餐'},
+{id:'tiananmen',name:'天安门广场 / 升旗',lat:39.9072,lng:116.3975,days:[2],n:'1',ox:0,oy:-14,dx:14,dy:16,time:'1/1 06:15–07:35 · 按预约检票口'},
+{id:'mao',name:'毛主席纪念堂',lat:39.9048,lng:116.3972,days:[2],n:'2',ox:0,oy:8,dx:-14,dy:20,anchor:'end',time:'1/1 08:00–09:15 · 按当天开放'},
+{id:'dahuitang',name:'人民大会堂',lat:39.9038,lng:116.3940,days:[2],n:'3',ox:-12,oy:12,dx:-14,dy:-10,anchor:'end',time:'1/1 10:00–11:30 · 外观或预约入内'},
+{id:'guobo',name:'国家博物馆',lat:39.9050,lng:116.4012,days:[2],n:'4',ox:14,oy:10,dx:14,dy:4,time:'1/1 13:30–16:30 · 以预约场次为准'},
+{id:'qianmen',name:'前门早餐',lat:39.8992,lng:116.3975,days:[2],n:'5',ox:0,oy:12,dx:14,dy:14,time:'1/1 09:15–10:00 · 安检区外'},
+{id:'guijie',name:'簋街晚餐',lat:39.9480,lng:116.4240,days:[2],n:'6',dx:14,dy:-6,time:'1/1 18:00–20:00 · 地铁前往'},
+{id:'tiantan',name:'天坛公园',lat:39.8822,lng:116.4107,days:[3],n:'1',dx:14,dy:4,time:'1/2 08:00–10:30 · 东门进'},
+{id:'yiheyuan',name:'颐和园',lat:39.9999,lng:116.2755,days:[3],n:'2',dx:14,dy:-8,time:'1/2 13:00–15:30 · 北宫门进'},
+{id:'yuanmingyuan',name:'圆明园',lat:40.0080,lng:116.2980,days:[3],n:'3',dx:14,dy:-8,time:'1/2 15:30–16:45 · 控时短走'},
+{id:'beida',name:'北京大学',lat:39.9928,lng:116.3100,days:[3],n:'4',dx:-14,dy:16,anchor:'end',time:'1/2 16:45–18:00 · 预约或外观'},
+{id:'qinghua',name:'清华大学',lat:39.9995,lng:116.3260,days:[3],n:'5',dx:14,dy:14,time:'1/2 16:45–18:00 · 预约或外观'},
+{id:'birdnest',name:'鸟巢 / 水立方',lat:39.9925,lng:116.3905,days:[4],n:'1',dx:14,dy:-8,time:'1/3 16:00–17:00 · 仅时间充裕时可选'}
+];
+const mapRoutes=[
+{day:0,ids:['south','hotel']},
+{day:1,ids:['hotel','gugong','siji','jingshan','gongwang','shichahai']},
+{day:2,ids:['hotel','tiananmen','mao','dahuitang','guobo','qianmen','guijie']},
+{day:3,ids:['hotel','tiantan','yiheyuan','yuanmingyuan','beida','qinghua']},
+{day:4,ids:['birdnest','south']}
+];
+const P={x0:40,y0:40,w:600,h:440,minLng:116.24,maxLng:116.45,minLat:39.85,maxLat:40.03};
+const mapPt=s=>[P.x0+(s.lng-P.minLng)/(P.maxLng-P.minLng)*P.w+(s.ox||0),P.y0+(P.maxLat-s.lat)/(P.maxLat-P.minLat)*P.h+(s.oy||0)];
+let mapDay=-1,activeSpot=null;
+function drawMap(){
+const byId=Object.fromEntries(mapSpots.map(s=>[s.id,s]));
+let svg='<svg viewBox="0 0 680 520" role="img" aria-label="北京每日行程景点路线示意图"><rect width="680" height="520" fill="#f7fafb"/>';
+for(let i=0;i<=4;i++){const x=P.x0+i*P.w/4,y=P.y0+i*P.h/4;svg+=`<line x1="${x}" y1="${P.y0}" x2="${x}" y2="${P.y0+P.h}" stroke="#e8eff2"/><line x1="${P.x0}" y1="${y}" x2="${P.x0+P.w}" y2="${y}" stroke="#e8eff2"/>`;}
+const ax=P.x0+(116.3975-P.minLng)/(P.maxLng-P.minLng)*P.w;
+svg+=`<line x1="${ax}" y1="${P.y0}" x2="${ax}" y2="${P.y0+P.h}" stroke="#cbdbe2" stroke-width="1.4" stroke-dasharray="5 5"/><text x="${ax+6}" y="${P.y0+15}" fill="#94a9b5" font-size="11">北京中轴线</text>`;
+const r1=mapPt({lng:116.345,lat:39.945}),r2=mapPt({lng:116.435,lat:39.875});
+svg+=`<rect x="${r1[0]}" y="${r1[1]}" width="${r2[0]-r1[0]}" height="${r2[1]-r1[1]}" rx="66" fill="none" stroke="#dce7ec" stroke-width="1.5" stroke-dasharray="4 6"/><text x="${r1[0]+10}" y="${r1[1]+17}" fill="#a3b7c2" font-size="10">二环示意</text>`;
+svg+='<g transform="translate(636,32)"><text x="0" y="0" text-anchor="middle" fill="#657887" font-size="12" font-weight="700">北</text><path d="M0 6 L-5 16 L0 13 L5 16 Z" fill="#657887"/></g>';
+mapRoutes.forEach((r,di)=>{
+if(mapDay>=0&&mapDay!==di)return;
+const pts=r.ids.map(id=>byId[id]).filter(Boolean).map(s=>mapPt(s).map(v=>v.toFixed(1)).join(',')).join(' ');
+svg+=`<polyline points="${pts}" fill="none" stroke="${dayColors[di]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>`;
+});
+mapSpots.forEach(s=>{
+if(mapDay>=0&&!s.days.includes(mapDay))return;
+const [x,y]=mapPt(s),color=dayColors[s.days[0]],active=activeSpot===s.id;
+svg+=`<g class="spot" data-id="${s.id}">`;
+if(s.n)svg+=`<circle cx="${x}" cy="${y}" r="${active?14:11}" fill="${color}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${s.n}</text>`;
+else svg+=`<circle cx="${x}" cy="${y}" r="${active?9:7}" fill="#fff" stroke="${color}" stroke-width="3"/>`;
+svg+=`<text x="${x+s.dx}" y="${y+s.dy}" text-anchor="${s.anchor||'start'}" fill="#183247" font-size="11.5" font-weight="700" paint-order="stroke" stroke="#f7fafb" stroke-width="3.5" stroke-linejoin="round">${s.name}</text>`;
+svg+=`<circle cx="${x}" cy="${y}" r="18" fill="transparent"/></g>`;
+});
+svg+='</svg>';
+document.querySelector('#mapSvg').innerHTML=svg;
+document.querySelectorAll('#mapSvg .spot').forEach(g=>g.onclick=()=>selectSpot(g.dataset.id));
+drawBadaling();
+}
+function drawBadaling(){
+const box=document.querySelector('#badalingBox');
+if(mapDay>=0&&mapDay!==4){box.style.display='none';return;}
+box.style.display='block';
+const nodes=[['酒店出发','06:00'],['北京北 / 清河','乘高铁'],['八达岭长城','07:30–12:30'],['返市区 · 鸟巢可选','16:00–17:00'],['北京南站','17:30 候车']];
+const xs=[52,182,322,472,620];
+let s='<div class="badalingTitle">1月3日 · 八达岭长城往返线（市区西北约 60 km）</div><div class="mapBox"><svg viewBox="0 0 680 118" role="img" aria-label="八达岭往返路线示意图">';
+s+=`<line x1="${xs[0]}" y1="54" x2="${xs[4]}" y2="54" stroke="${dayColors[4]}" stroke-width="3" stroke-opacity="0.72"/>`;
+nodes.forEach((n,i)=>{
+const x=xs[i];
+s+=`<circle cx="${x}" cy="54" r="9" fill="${dayColors[4]}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="34" text-anchor="middle" fill="#183247" font-size="11.5" font-weight="700">${n[0]}</text><text x="${x}" y="86" text-anchor="middle" fill="#657887" font-size="10.5">${n[1]}</text>`;
+});
+s+='</svg></div>';
+box.innerHTML=s;
+}
+function selectSpot(id){
+activeSpot=id;drawMap();
+const s=mapSpots.find(x=>x.id===id);
+document.querySelector('#mapInfo').innerHTML=`<b>${s.name}</b> · ${s.time}<a href="${mapUrl(s.name)}" target="_blank" rel="noopener">地图搜索 ↗</a>`;
+}
+function drawMapTabs(){
+const el=document.querySelector('#mapTabs');
+const opts=[{v:-1,label:'全部',c:'#183247'}].concat(dayNames.map((n,i)=>({v:i,label:n.split(' ')[0],c:dayColors[i]})));
+el.innerHTML=opts.map(o=>`<button class="mapTab${mapDay===o.v?' active':''}" data-v="${o.v}"><i class="dot" style="background:${o.c}"></i>${o.label}</button>`).join('');
+el.querySelectorAll('.mapTab').forEach(b=>b.onclick=()=>setMapDay(Number(b.dataset.v)));
+}
+function setMapDay(i){mapDay=i;activeSpot=null;document.querySelector('#mapInfo').innerHTML='点选地图上的景点编号，可查看行程时间并打开地图导航。';drawMapTabs();drawMap();}
+document.querySelector('#mapLegend').innerHTML=dayNames.map((n,i)=>`<span><i style="background:${dayColors[i]}"></i>${n}</span>`).join('');
 const dateSel=document.querySelector('#date'), daysEl=document.querySelector('#days');
 days.forEach((d,i)=>{dateSel.add(new Option(d.date,String(i)));const b=document.createElement('button');b.className='daybtn';b.innerHTML=`<strong>${d.date}</strong><span>${d.tag}</span>`;b.onclick=()=>show(i);b.id='day'+i;daysEl.appendChild(b)});
 function show(i){const d=days[i];dateSel.value=String(i);document.querySelectorAll('.daybtn').forEach((b,j)=>b.classList.toggle('active',i===j));document.querySelector('#dayTitle').textContent=d.title;document.querySelector('#notice').innerHTML='<b>当日提醒：</b>'+d.notice;
@@ -30,7 +120,8 @@ document.querySelector('#timeline').innerHTML=d.events.map(e=>`<article class="e
 document.querySelector('#meals').innerHTML=d.meals.map((m,j)=>`<div class="meal"><strong>${m[0]}</strong><div class="opt" id="meal${j}">${m[1]}</div><select aria-label="选择${m[0]}"><option value="0">方案 A：${m[1]}</option><option value="1">方案 B：${m[2]}</option></select></div>`).join('');
 document.querySelectorAll('#meals select').forEach((s,j)=>s.onchange=()=>document.querySelector('#meal'+j).textContent=d.meals[j][Number(s.value)+1]);
 document.querySelector('#transport').innerHTML=d.transport;const selected=document.querySelector('#decision').value;document.querySelector('#choice').innerHTML=`<div class="decision"><b>已选方案 ${selected} · ${selected==='A'?'稳妥优先':'多看一处'}</b><br>${selected==='A'?d.A:d.B}</div>`;
+setMapDay(i);
 }
-dateSel.onchange=()=>show(Number(dateSel.value));document.querySelector('#decision').onchange=()=>show(Number(dateSel.value));document.querySelector('#pace').onchange=e=>{show(Number(dateSel.value));if(e.target.value==='all') document.querySelector('#notice').innerHTML+='<br><b>按原表全景点：</b>仍以预约场次为硬约束，路线不会消除同日时间重叠。'};show(0);
+dateSel.onchange=()=>show(Number(dateSel.value));document.querySelector('#decision').onchange=()=>show(Number(dateSel.value));document.querySelector('#pace').onchange=e=>{show(Number(dateSel.value));if(e.target.value==='all') document.querySelector('#notice').innerHTML+='<br><b>按原表全景点：</b>仍以预约场次为硬约束，路线不会消除同日时间重叠。'};show(0);setMapDay(-1);
 if(/MicroMessenger|QQ\/|Weibo|DingTalk|Alipay|UCBrowser/i.test(navigator.userAgent)){document.querySelector('#appleHint').innerHTML='<b>当前在第三方 App 内打开：</b>请点右上角「···」→「在 Safari 中打开」，再点「一键添加到 iPhone 日历」，才能正常唤起系统日历。';}
 </script></body></html>
