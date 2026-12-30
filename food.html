@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>北京跨年 · 每日美食方位图</title>
+<style>
+:root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(135deg,#123447 0%,#1d5268 60%,#2a6a7d 100%);color:#fff;padding:30px 24px 34px}
+header small{letter-spacing:.22em;font-size:11px;opacity:.78}header h1{margin:8px 0 6px;font-size:36px;line-height:1.2;letter-spacing:.02em}header p{margin:0;opacity:.88;font-size:14px}
+.wrap{max-width:1120px;margin:-14px auto 0;padding:0 16px 90px;position:relative}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px;border:1px solid #eaf0f3}
+h2{margin:0 0 12px;font-size:19px;letter-spacing:.01em}h3{margin:0 0 4px;font-size:15px}
+p{margin:0}.muted{color:var(--muted);font-size:13px}
+.navTop{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.navTop a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--blue);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 14px #17384b0a}
+.navTop a:hover{background:var(--teal)}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
+select{min-height:42px;width:100%;padding:0 12px;border:1px solid #cbd9e0;border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
+.toggleBtn{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #cbd9e0;background:#fff;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.toggleBtn.on{background:#183247;border-color:#183247;color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid #edf2f5}
+.tab,.slotTab{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+.tab.active,.slotTab.active{background:#183247;border-color:#183247;color:#fff}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.slotRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mapHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mapKeyNotice{display:none;margin:10px 0;padding:11px 13px;border-radius:10px;background:var(--warn);border:1px solid #eed4a7;color:#704b1e;font-size:13px}
+.mapKeyNotice code{background:#fff6e8;padding:1px 5px;border-radius:4px}
+#tmapBox{display:none}.tmapContainer{height:440px;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.mapBox{background:#f7fafb;border:1px solid var(--line);border-radius:12px;overflow:hidden}.mapBox svg{display:block;width:100%;height:auto}
+.mapInfo{margin-top:10px;min-height:44px;padding:11px 13px;border-radius:10px;background:#f2f8fa;border:1px solid #d8e8ee;font-size:13.5px}
+.mapInfo a{color:var(--blue);font-weight:700;text-decoration:none;margin-left:10px;white-space:nowrap}
+.mapLegend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.mapLegend span{display:inline-flex;align-items:center;gap:5px}.mapNote{margin-top:8px;font-size:12px;color:var(--muted)}
+.mustGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.mustCard{border:1px solid #e9d9bb;background:#fffaf0;border-radius:12px;padding:12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mustCard:hover{transform:translateY(-2px);box-shadow:0 8px 20px #17384b14}.mustCard b{display:block;font-size:14px}.mustCard .meta{font-size:12px;color:var(--muted);margin-top:3px}.mustCard .plan{font-size:12px;color:#9a5b1f;margin-top:6px;font-weight:700}
+.dayBlock{margin-bottom:18px}.dayHead{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.dayHead h2{margin:0;font-size:18px}.dayRoute{font-size:12px;color:var(--muted);background:#eef4f7;padding:3px 9px;border-radius:999px}
+.slotGroup{margin-bottom:12px}.slotLabel{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--blue);margin:0 0 7px;padding-left:2px}
+.slotLabel .badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--teal);color:#16475d;font-size:11px}
+.slotNote{font-size:12px;color:var(--muted);font-weight:400}
+.foodGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.foodCard{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.foodCard.main{border-left:4px solid var(--c)}.foodCard.alt{border-left:4px solid #cbd8df;background:#fbfcfd}
+.foodCard.active{border-color:var(--c);box-shadow:0 0 0 2px #25647d22,0 8px 20px #17384b14}
+.foodCard .lvl{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.foodCard.main .lvl{background:#e8f3f6;color:#16475d}.foodCard.alt .lvl{background:#eef1f3;color:#657887}
+.foodCard .time{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.foodCard .line{font-size:12.5px;margin:5px 0}.foodCard .line b{color:var(--ink)}
+.foodCard .sig{color:#7a4b1e;background:#fff7ea;border-radius:7px;padding:5px 8px;font-size:12px;margin:6px 0}
+.foodCard .tip{color:#704b1e;background:#fff3df;border-radius:7px;padding:6px 8px;font-size:12px;margin:6px 0}
+.foodCard .addr{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foodCard .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.foodCard .actions a{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:8px;background:#e6f1f4;color:#16475d;text-decoration:none;font-size:12px;font-weight:700}
+.foodCard .actions a:hover{background:#d5e8ee}
+.foot{padding:14px 4px;font-size:12px;color:var(--muted);line-height:1.8}
+.stickyBar{position:fixed;left:0;right:0;bottom:0;display:none;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px #17384b12;z-index:20}
+.stickyBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;background:#183247;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.stickyBar a.sec{flex:0 0 auto;padding:0 14px;background:#e6f1f4;color:#16475d}
+@media(max-width:760px){
+ header{padding:24px 18px 30px}header h1{font-size:28px}.wrap{padding:0 12px 96px}.card{padding:16px}
+ .controls{grid-template-columns:1fr 1fr}.controls .toggleBtn{grid-column:1/-1}
+ .tmapContainer{height:340px}.mapHead{align-items:flex-start}.stickyBar{display:flex}
+ .foodGrid{grid-template-columns:1fr}.dayHead h2{font-size:16px}
+}
+</style></head><body>
+<header><small>BEIJING · WINTER BREAK · 2026—2027 · FOOD ATLAS</small><h1>每日美食方位图</h1><p>沿着 5 天行程路线，把早餐、午餐、晚餐与顺路加餐一网打尽。</p></header>
+<main class="wrap">
+<div class="navTop"><a href="index.html">← 返回行程路线图</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
+
+<section class="card">
+<h2>美食筛选台</h2>
+<div class="controls">
+<div><label for="daySel">日期</label><select id="daySel"></select></div>
+<div><label for="slotSel">餐次</label><select id="slotSel"><option value="all">全部餐次</option><option value="早餐">早餐</option><option value="午餐">午餐</option><option value="晚餐">晚餐</option><option value="夜宵">夜宵 / 加餐</option></select></div>
+<button class="toggleBtn" id="mustBtn" type="button">★ 只看必吃 5 家</button>
+</div>
+<div class="tabs" id="dayTabs"></div>
+<div class="slotRow" id="slotTabs"></div>
+</section>
+
+<section class="card mapCard">
+<div class="mapHead"><h2>美食方位图 · 与景点路线叠加</h2><div class="mapTabs" id="mapTabs"></div></div>
+<div class="mapKeyNotice" id="mapKeyNotice"></div>
+<div id="tmapBox"><div class="tmapContainer" id="tmapContainer"></div></div>
+<div class="mapBox" id="mapSvg"></div>
+<div class="mapInfo" id="mapInfo">点选地图上的美食标记，可查看时段、地址、营业时间与导航入口。</div>
+<div class="mapLegend" id="mapLegend"></div>
+<div class="mapNote">彩色大头针 = 美食（字母表示早 B / 午 L / 晚 D / 夜 N）；灰色小点与虚线 = 当日景点行走路线。底图可双指缩放、拖动，切换日期自动缩放到当天范围。同片区相距仅数十米的店铺做了轻微错位以便辨识，导航请按店名搜索。</div>
+</section>
+
+<section class="card">
+<h2>必吃打卡清单 · 5 家指定老店</h2>
+<div class="mustGrid" id="mustGrid"></div>
+<div class="muted" style="margin-top:10px">点击卡片可在地图中定位并高亮对应行程卡。祥云轩门钉肉饼的正餐时段为 11:00 后，具体取舍见下方说明。</div>
+</section>
+
+<div id="plan"></div>
+
+<div class="foot">
+<b>资料与口径说明：</b>店铺地址、营业时间、人均与招牌菜综合自腾讯地图 POI、北京旅游网（visitbeijing.com.cn）、北京市文旅局公开榜单、携程与大众点评等公开资料整理（检索于 2026-12-30）。餐饮营业时间、跨年节假日安排、排队时长与取号规则会变动，出发前请以商家当日公告或电话为准；本页标注的坐标为公开 POI 坐标，导航请点「地图搜索 ↗」按实时路况确认。<br>
+<b>路线原则：</b>优先选择当天景点步行圈或转场顺路位置的店铺，避免为吃饭跨城折返；每天早中晚各安排主推与备选，跨年客流大，热门铜锅涮肉与烤鸭建议提前取号或错峰。
+</div>
+</main>
+<div class="stickyBar mobileOnly"><a href="index.html">← 行程路线图</a><a class="sec" href="javascript:scrollTo({top:0,behavior:'smooth'})">回顶部</a></div>
+<script>
+const TENCENT_MAP_KEY='OYBBZ-53VWA-W6AKN-CIEUA-MHRQV-FVF6D';
+const dayColors=['#64748b','#d99c48','#c84b4b','#2f8f7b','#6b5ca5'];
+const dayNames=['12/30 抵达','12/31 故宫中轴','1/1 升旗国博','1/2 天坛园林','1/3 长城返程'];
+const slotCodes={早餐:'B',午餐:'L',晚餐:'D',夜宵:'N'};
+const dayMeta=[
+{date:'12/30 周三',title:'12月30日 · 抵达北京',route:'北京南站 → 牛街/陶然亭酒店',tip:'22:47 到站，夜间不安排跨区堂食；牛街小吃留到次日早餐。'},
+{date:'12/31 周四',title:'12月31日 · 故宫中轴与什刹海',route:'牛街 → 故宫午门 → 景山 → 恭王府 → 什刹海',tip:'早餐在酒店楼下牛街一站吃齐，午餐锁定故宫旁烤鸭，晚餐顺路什刹海/鼓楼面食与炒肝。'},
+{date:'1/1 周五',title:'1月1日 · 升旗与国家博物馆',route:'天安门广场 → 前门 → 国博 → 簋街/和平里',tip:'早餐与午餐全在安检区外前门步行圈，晚餐用和平里烤鸭衔接簋街夜市，少折返。'},
+{date:'1/2 周六',title:'1月2日 · 天坛、两座园林与高校',route:'天坛 → 颐和园 → 圆明园 → 北大/清华 → 南站酒店',tip:'全程最赶：早餐天坛北门豆汁，午餐天坛南门铜锅，晚餐就近海淀/圆明园，不回城吃饭。'},
+{date:'1/3 周日',title:'1月3日 · 八达岭长城与返程',route:'北京北/清河 → 八达岭 → 北京南站',tip:'早午餐以赶车与景区补给为主，晚餐在站内解决；鸟巢可选时段才考虑加餐。'}
+];
+// 只保留路线锚点，用于美食方位图的灰色底图参考
+const tripSpots=[
+{name:'北京南站',lat:39.8652,lng:116.3786},{name:'酒店·牛街/陶然亭',lat:39.8785,lng:116.3690},
+{name:'故宫·午门',lat:39.9163,lng:116.3972},{name:'景山',lat:39.9245,lng:116.3968},
+{name:'恭王府',lat:39.9385,lng:116.3855},{name:'什刹海',lat:39.9400,lng:116.3905},
+{name:'天安门广场',lat:39.9072,lng:116.3975},{name:'国家博物馆',lat:39.9050,lng:116.4012},
+{name:'前门',lat:39.8992,lng:116.3975},{name:'簋街',lat:39.9480,lng:116.4240},
+{name:'天坛',lat:39.8822,lng:116.4107},{name:'颐和园',lat:39.9999,lng:116.2755},
+{name:'圆明园',lat:40.0080,lng:116.2980},{name:'北大',lat:39.9928,lng:116.3100},
+{name:'清华',lat:39.9995,lng:116.3260},{name:'鸟巢/水立方',lat:39.9925,lng:116.3905}
+];
+const tripRoutes=[
+[0,['北京南站','酒店·牛街/陶然亭']],
+[1,['酒店·牛街/陶然亭','故宫·午门','景山','恭王府','什刹海']],
+[2,['酒店·牛街/陶然亭','天安门广场','前门','国家博物馆','簋街']],
+[3,['酒店·牛街/陶然亭','天坛','颐和园','圆明园','北大','清华']],
+[4,['鸟巢/水立方','北京南站']]
+];
+const foodSpots=[
+// 12/30 抵达
+{id:'nanzhan',name:'北京南站热食 / 便利店',short:'南站简餐',lat:39.8652,lng:116.3786,day:0,slot:'晚餐',level:'main',time:'19:13–22:47 · 车上或到站后',addr:'北京南站内',hours:'按站内商铺营业',price:'¥25–50',sig:'热盒饭、面食、便利店热饮',route:'高铁抵达即食，不出站换乘',tip:'22:47 到站前先在车上或站内补一顿热食，避免夜间饿着转场。'},
+{id:'niujie-night',name:'酒店周边便利热食 / 清真外卖',short:'酒店夜宵',lat:39.8785,lng:116.3690,day:0,slot:'夜宵',level:'main',time:'22:50–23:40 · 入住前后',addr:'驿家365·牛街/陶然亭酒店周边',hours:'便利店多为 24 小时',price:'¥15–30',sig:'热粥、包子、牛肉面或清真简餐',route:'酒店楼下，步行 5 分钟内',tip:'牛街洪记、白记年糕等 20:00–21:30 陆续收摊，夜间不建议专程找堂食；先休息，第二天早上再吃牛街。'},
+// 12/31 故宫中轴
+{id:'xiangyunxuan',name:'祥云轩（教子胡同店）',short:'祥云轩',lat:39.884579,lng:116.367422,day:1,slot:'早餐',level:'main',must:1,time:'06:15–07:15 · 早餐早市',addr:'西城区教子胡同法源寺西里5号楼',hours:'早市 06:00–09:30；门钉肉饼正餐 11:00–14:30 / 17:00–20:00',price:'¥63',sig:'面茶、烧饼、小吃；招牌门钉肉饼（11:00 后现烙）',route:'酒店步行约 5–10 分钟，吃完打车赴故宫午门',tip:'早市可先吃面茶烧饼；若一定要吃爆汁门钉肉饼，见 1/1 午餐的「牛街替换方案」（需额外跨区）。'},
+{id:'hongji',name:'牛街洪记小吃店',short:'洪记包子',lat:39.887003,lng:116.363912,day:1,slot:'早餐',level:'main',time:'06:15–07:15 · 顺路打包',addr:'西城区牛街12号（清真超市对面）',hours:'05:30–21:30（部分平台标 09:00 起，早到以现场为准）',price:'¥29',sig:'牛肉大葱包子、炸糕、肚包肉',route:'祥云轩步行约 4 分钟，同片区一站吃齐',tip:'牛街排队王，包子 5 元 2 个；赶故宫预约时建议打包，别排长队拖慢节奏。'},
+{id:'baiji',name:'清真·白记年糕（牛街北口店）',short:'白记年糕',lat:39.886954,lng:116.363334,day:1,slot:'早餐',level:'alt',time:'06:15–07:15 · 打包带走',addr:'西城区牛街5号牛街清真超市1楼',hours:'08:00–20:00',price:'¥29',sig:'驴打滚、桂花芝麻糕、江米年糕',route:'与洪记隔街，步行 1 分钟',tip:'08:00 才开门，若 06:30 前到可跳过，改在次日或返程前补买。'},
+{id:'siji',name:'四季民福烤鸭店（故宫店）',short:'四季民福',lat:39.914528,lng:116.402872,day:1,slot:'午餐',level:'main',time:'12:30–13:45 · 故宫出神武门前',addr:'东城区南池子大街11号',hours:'10:00–21:30',price:'¥152–167',sig:'酥香嫩烤鸭、贝勒烤肉、宫廷杏仁豆腐',route:'故宫东华门/南池子一带，步行可达',tip:'景观位与饭点排队久，建议 11:30 前先取号再进故宫，或 12:30 错峰；排队过久直接改故宫周边简餐，别耽误景山与恭王府。'},
+{id:'fangzhuan-hutong',name:'方砖厂69号炸酱面（方砖厂胡同店）',short:'方砖炸酱面',lat:39.93819,lng:116.399846,day:1,slot:'晚餐',level:'main',must:1,time:'17:00–18:15 · 恭王府/什刹海步行圈',addr:'东城区方砖厂胡同1号（什刹海站 A2 口步行 360 米）',hours:'10:00–19:00',price:'¥25',sig:'招牌黑猪肉炸酱面、腊八蒜、免费续面续酱',route:'恭王府/什刹海步行约 10 分钟，不折返',tip:'19:00 打烊，务必 17:00 前后到店；饭点常排队，是当天最顺路的一碗老北京炸酱面。'},
+{id:'yaoji',name:'姚记炒肝店（鼓楼店）',short:'姚记炒肝',lat:39.940882,lng:116.396728,day:1,slot:'晚餐',level:'alt',time:'18:00–19:30 · 什刹海散步后',addr:'东城区鼓楼东大街311号',hours:'06:00–22:30',price:'¥32',sig:'炒肝、猪肉大葱包子、卤煮',route:'方砖厂胡同步行约 8 分钟，可与炸酱面分食',tip:'若炸酱面排队太久，直接转姚记；或两家人拼一顿「炸酱面 + 炒肝」，一次多尝一味。'},
+{id:'huguosi',name:'护国寺小吃（护国寺总店）',short:'护国寺小吃',lat:39.9352,lng:116.3710,day:1,slot:'夜宵',level:'alt',time:'19:30 后 · 视体力可选',addr:'西城区护国寺大街93号（人民剧场对面）',hours:'06:00–21:00',price:'¥32',sig:'豌豆黄、驴打滚、奶油炸糕、面茶',route:'什刹海西侧约 1.5 km，回酒店方向顺路',tip:'坐标为该商圈示意点，请以导航为准；体力不足可留到返程前打包点心。'},
+// 1/1 升旗国博
+{id:'qingfeng',name:'庆丰包子铺（前门西后河沿街店）',short:'庆丰包子',lat:39.899815,lng:116.392075,day:2,slot:'早餐',level:'main',time:'09:15–10:00 · 安检区外',addr:'西城区前门西大街正阳市场4号楼（近老舍茶馆）',hours:'06:30–21:00',price:'¥28',sig:'冬笋酱肉包、猪肉大葱包、炒肝',route:'纪念堂出来在前门安检区外用早餐，再进大会堂',tip:'升旗后空腹时间长，先吃热包子再排下一场；具体顺序按预约凭证微调。'},
+{id:'tianxingju',name:'天兴居（前门店）',short:'天兴居',lat:39.897027,lng:116.397938,day:2,slot:'早餐',level:'alt',time:'09:15–10:00',addr:'东城区鲜鱼口街81-83号',hours:'06:00–21:00',price:'¥35',sig:'炒肝、18 褶包子、豌豆黄',route:'前门步行街东侧，与庆丰二选一',tip:'想吃更老派的炒肝配包子可选天兴居；注意鲜鱼口离大会堂入口略远，控时。'},
+{id:'duyichu',name:'都一处烧麦馆（前门店）',short:'都一处烧麦',lat:39.89619,lng:116.398248,day:2,slot:'午餐',level:'main',time:'11:30–13:30 · 前门小吃三连',addr:'东城区前门大街38号（大栅栏东口）',hours:'09:30–21:00',price:'¥71',sig:'烧麦、糟溜鱼片、马莲肉',route:'前门大街步行圈，距国博约 700 米',tip:'乾隆御赐老字号，适合坐下来吃顿热乎正餐；国博若为 11:00 场，须先入馆、午餐顺延。'},
+{id:'laomenkuang',name:'老门框百年卤煮（西河沿街店）',short:'老门框卤煮',lat:39.898923,lng:116.394777,day:2,slot:'午餐',level:'main',time:'11:30–13:30 · 与都一处拼食',addr:'西城区煤市街西河沿街70号（前门地铁 C 口约 200 米）',hours:'10:30–22:00',price:'¥25',sig:'卤煮火烧、炸灌肠、爆肚',route:'距都一处步行约 5 分钟',tip:'重口京味代表，可与都一处烧麦分食，一轻一重；不吃内脏则跳过。'},
+{id:'fangzhuan-qianmen',name:'方砖厂69号炸酱面（前门大街店）',short:'方砖前门店',lat:39.896436,lng:116.397962,day:2,slot:'午餐',level:'alt',time:'11:30–13:30 · 备选',addr:'东城区前门大街45号',hours:'09:30–21:30',price:'¥41',sig:'招牌黑猪肉炸酱面、爆肚粉、腊八蒜',route:'前门大街上，距国博步行约 650 米',tip:'如果 12/31 没吃到方砖胡同店，这家人均略高但营业到 21:30、翻台快，可作为前门午餐替代。'},
+{id:'shijingbandeng',name:'市井板凳·烤鸭·家里饭（和平里店）',short:'市井板凳',lat:39.957399,lng:116.419883,day:2,slot:'晚餐',level:'main',must:1,time:'18:00–19:20 · 簋街前先吃烤鸭',addr:'东城区和平里中街21号2幢一层105室',hours:'10:00–22:00',price:'¥51',sig:'果木窑烤烤鸭、京味家常菜',route:'地铁到簋街约 1.1 km，吃完步行或短途接驳逛簋街',tip:'性价比高的果木烤鸭，先在这里吃正餐，再去簋街散步看夜景，避开簋街高峰排长队。'},
+{id:'huda',name:'胡大饭馆（簋街总店）',short:'胡大饭馆',lat:39.941193,lng:116.419325,day:2,slot:'晚餐',level:'alt',time:'19:30–21:00 · 簋街夜宵',addr:'东城区东直门内大街233号',hours:'全天 24 小时',price:'¥144',sig:'麻辣小龙虾、香辣蟹、川湘热菜',route:'市井板凳步行约 1.1 km，或地铁直达簋街',tip:'冬季也能吃，但排队常 1 小时以上；若已吃烤鸭，这里只逛不排或选邻近小店即可。'},
+{id:'huajiayiyuan',name:'花家怡园（四合院总店）',short:'花家怡园',lat:39.941184,lng:116.419233,day:2,slot:'夜宵',level:'alt',time:'19:30 后 · 簋街备选',addr:'东城区东直门内大街235号',hours:'11:00–次日02:00',price:'¥147',sig:'雍正烤鸭、八爷肉饼、京味融合菜',route:'紧邻胡大，四合院环境，适合想坐下慢吃',tip:'预算充裕且想体验四合院用餐氛围可选；与市井板凳同为烤鸭，不必两顿都点。'},
+// 1/2 天坛园林
+{id:'yinsan',name:'尹三豆汁（天坛北门总店）',short:'尹三豆汁',lat:39.890499,lng:116.412761,day:3,slot:'早餐',level:'main',must:1,time:'07:00–08:00 · 天坛东门前',addr:'东城区东晓市街176号（天坛北门附近）',hours:'05:30–12:30',price:'¥14–20',sig:'热豆汁配焦圈咸菜丝、双层麻酱面茶、糖火烧',route:'酒店打车约 10 分钟，吃完到天坛东门约 1.5 km',tip:'连续多年米其林必比登/必吃榜；早高峰 7–9 点拼桌排队，建议 07:00 前到。豆汁味酸，可先点小碗配焦圈。'},
+{id:'nanmen',name:'南门涮肉（天坛南门总店）',short:'南门涮肉',lat:39.873895,lng:116.413587,day:3,slot:'午餐',level:'main',must:1,time:'11:45–13:00 · 天坛出园后',addr:'东城区永定门东街东里13号楼1-2号（天坛公园南门西侧）',hours:'10:30–22:30',price:'¥95',sig:'铜锅炭火清汤、鲜切羊上脑、鲜羊腱、笑脸麻酱、芝麻烧饼',route:'天坛东门游览后转南门，步行/短途打车',tip:'总店高峰排队常 30–60 分钟。建议在 10:30 前电话取号 010-67017030，或在天坛内先排号、出南门直接入座；若时间已被颐和园预约卡死，果断改简餐。'},
+{id:'kaorouliu',name:'烤肉刘·清真老北京炙子烤肉（天坛前门创始总店）',short:'烤肉刘',lat:39.891896,lng:116.407803,day:3,slot:'午餐',level:'alt',time:'11:45–13:00 · 备选',addr:'东城区金鱼池中街2号院（桥湾站 D 口步行 140 米）',hours:'10:00–24:00',price:'¥83',sig:'炙子烤肉配酸菜、羊肉',route:'天坛西侧，距南门涮肉约 2 km',tip:'不想排铜锅长队时的京味烤肉替代，但仍会占用转场时间，按当天路况二选一。'},
+{id:'huajiayuan-yuanmingyuan',name:'花家怡园（清华西路·圆明园店）',short:'花家怡园圆明园店',lat:40.0080,lng:116.2980,day:3,slot:'晚餐',level:'main',time:'18:00–19:30 · 圆明园/两校旁',addr:'海淀区清华西路28号圆明园小南园（圆明园正门西侧）',hours:'周六 11:00–22:00',price:'¥147',sig:'八爷肉饼、京味北京菜',route:'圆明园正门旁，游完两校直接就近吃，不回城',tip:'坐标为圆明园片区示意点，请按导航找门店；下一天要早起赶八达岭，晚餐后直接返回南站酒店。'},
+{id:'changchunyuan',name:'畅春园·畅饷里（北大西门美食街）',short:'畅春园美食街',lat:39.9928,lng:116.3030,day:3,slot:'晚餐',level:'alt',time:'18:00–19:30 · 备选',addr:'海淀区颐和园路8号（北大西门旁）',hours:'各商户多为 10:30–21:30',price:'¥40–100',sig:'小吊梨汤、北华涮肉、面食小吃',route:'北大西门步行圈，与圆明园/清华相邻',tip:'选择多、翻台快，适合想喝一碗热梨汤或简单吃面；坐标为片区示意点。'},
+// 1/3 长城返程
+{id:'beibei',name:'北京北 / 清河站简餐',short:'车站早餐',lat:39.9490,lng:116.3780,day:4,slot:'早餐',level:'main',time:'06:00–07:30 · 赶高铁',addr:'北京北站或清河站（按车票）',hours:'随首班车开放',price:'¥15–35',sig:'包子、豆浆、热粥、便利店饭团',route:'酒店打包或进站即买，不额外绕路',tip:'06:00 出发赶八达岭高铁，前一晚可让酒店打包早餐；进站后别排长队。'},
+{id:'badaling-lunch',name:'八达岭景区简餐 / 自带热食',short:'长城补给',lat:40.3560,lng:116.0160,day:4,slot:'午餐',level:'main',time:'12:30–13:15 · 控制休息',addr:'八达岭长城景区内',hours:'随景区开放',price:'¥30–60',sig:'热汤面、简餐、保温杯热水与能量补给',route:'景区内就近解决',tip:'冬季山上风大、餐饮选择有限，建议自带保温热水与面包巧克力；吃完直接乘高铁返市区。'},
+{id:'nanzhan-dinner',name:'北京南站面食 / 饺子',short:'南站晚餐',lat:39.8652,lng:116.3786,day:4,slot:'晚餐',level:'main',time:'17:30 前 · 候车用餐',addr:'北京南站内',hours:'按站内商铺营业',price:'¥35–60',sig:'面食、水饺、家常热菜',route:'返市区后直奔南站，候车时解决',tip:'19:28 发车，建议 17:30 前到站；宁可早到候车，不要为吃饭卡点。'},
+{id:'xiaodiaolishang',name:'小吊梨汤·北京菜·烤鸭（鸟巢店）',short:'小吊梨汤',lat:39.999883,lng:116.394095,day:4,slot:'夜宵',level:'alt',time:'16:00–17:00 · 仅鸟巢可选时',addr:'朝阳区湖景东路9号新奥购物中心B1层',hours:'周六 10:30–15:00、16:30–21:30',price:'¥98',sig:'小吊梨汤、梨球果仁虾、烤鸭',route:'鸟巢/水立方同址，仅时间充裕且已取行李时加入',tip:'风险较高：从鸟巢到北京南站需留足约 40–60 分钟，赶 19:28 车不建议堂食，除非 16:00 已结束游览且行李随身。'}
+];
+const slotNotes={
+0:{早餐:'高铁途中',午餐:'高铁途中',晚餐:'19:13–22:47 车上或北京南站',夜宵:'22:50 后到店，只安排就近热食'},
+1:{早餐:'酒店楼下牛街一站吃齐，06:15 出发不误故宫预约',午餐:'故宫出园步行圈，先取号再逛',晚餐:'17:00 前到店，恭王府/什刹海步行可达',夜宵:'视体力与回程方向决定是否加餐'},
+2:{早餐:'安检区外解决，09:15–10:00 窗口',午餐:'前门步行圈三选一或分食，避开国博预约冲突',晚餐:'18:00 和平里烤鸭 + 簋街夜市，不折返',夜宵:'簋街 19:30 后，排队久就只逛不排'},
+3:{早餐:'天坛北门豆汁，07:00 前到排队较短',午餐:'天坛南门铜锅，务必提前取号并控时',晚餐:'就近海淀/圆明园，吃完直接回南站酒店',夜宵:'高强度日不再安排，早点休息'},
+4:{早餐:'打包或车站快速解决',午餐:'景区简餐 + 自带补给，13:15 准时撤',晚餐:'17:30 前进南站候车',夜宵:'返程车上，不再安排'}
+};
+
+let fDay=-1,fSlot='all',fMust=false,activeSpot=null,tmap=null,tmapMarkers=null,tmapLines=null,tmapTripMarkers=null,tmapTripLines=null,tmapReady=false;
+const mapUrl=q=>'https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&city=北京';
+const byId=Object.fromEntries(foodSpots.map(s=>[s.id,s]));
+// 同片区相距仅数十米的点位做轻微错位，避免标记重叠；导航仍按真实店名搜索
+const mapOffset={
+'fangzhuan-qianmen':[-0.0006,-0.0004],'tianxingju':[0.0007,0.0005],
+'huda':[0.0005,0],'huajiayiyuan':[-0.0005,0.0004],
+'baiji':[-0.0007,-0.0003]
+};
+const dispPos=s=>[s.lat+(mapOffset[s.id]?.[1]||0),s.lng+(mapOffset[s.id]?.[0]||0)];
+const tripByName=Object.fromEntries(tripSpots.map(s=>[s.name,s]));
+const visibleSpots=()=>foodSpots.filter(s=>(fDay<0||s.day===fDay)&&(fSlot==='all'||s.slot===fSlot)&&(!fMust||s.must));
+
+function renderControls(){
+const dsel=document.querySelector('#daySel');
+[{v:-1,t:'全部日期'}].concat(dayMeta.map((d,i)=>({v:i,t:d.date}))).forEach(o=>dsel.add(new Option(o.t,String(o.v))));
+document.querySelector('#dayTabs').innerHTML=[{v:-1,label:'全部',c:'#183247'}].concat(dayNames.map((n,i)=>({v:i,label:n.split(' ')[0],c:dayColors[i]}))).map(o=>`<button class="tab${fDay===o.v?' active':''}" data-v="${o.v}"><i class="dot" style="background:${o.c}"></i>${o.label}</button>`).join('');
+document.querySelectorAll('#dayTabs .tab').forEach(b=>b.onclick=()=>setDay(Number(b.dataset.v)));
+document.querySelector('#slotTabs').innerHTML=['all','早餐','午餐','晚餐','夜宵'].map(v=>`<button class="slotTab${fSlot===v?' active':''}" data-v="${v}">${v==='all'?'全部餐次':v}</button>`).join('');
+document.querySelectorAll('#slotTabs .slotTab').forEach(b=>b.onclick=()=>{fSlot=b.dataset.v;renderControls();renderPlan();updateMap();});
+document.querySelector('#mustBtn').classList.toggle('on',fMust);
+document.querySelector('#mapTabs').innerHTML=document.querySelector('#dayTabs').innerHTML;
+document.querySelectorAll('#mapTabs .tab').forEach(b=>b.onclick=()=>setDay(Number(b.dataset.v)));
+document.querySelector('#mapLegend').innerHTML=dayNames.map((n,i)=>`<span><i class="dot" style="background:${dayColors[i]}"></i>${n}</span>`).join('')+'<span>｜ B 早餐 · L 午餐 · D 晚餐 · N 夜宵</span>';
+}
+function setDay(v){fDay=v;document.querySelector('#daySel').value=String(v);activeSpot=null;document.querySelector('#mapInfo').innerHTML='点选地图上的美食标记，可查看时段、地址、营业时间与导航入口。';renderControls();renderPlan();updateMap();}
+function renderMust(){
+document.querySelector('#mustGrid').innerHTML=foodSpots.filter(s=>s.must).map(s=>{
+const plan={
+'xiangyunxuan':'12/31 早餐 · 牛街早市（门钉肉饼见 1/1 替换方案）',
+'fangzhuan-hutong':'12/31 晚餐 · 什刹海步行圈',
+'shijingbandeng':'1/1 晚餐 · 和平里烤鸭 + 簋街',
+'yinsan':'1/2 早餐 · 天坛北门总店',
+'nanmen':'1/2 午餐 · 天坛南门总店'
+}[s.id]||'';
+return `<div class="mustCard" data-id="${s.id}"><b><i class="dot" style="background:${dayColors[s.day]}"></i> ${s.name}</b><div class="meta">${s.hours} · 人均 ${s.price}</div><div class="plan">${plan}</div></div>`;
+}).join('');
+document.querySelectorAll('.mustCard').forEach(c=>c.onclick=()=>selectSpot(c.dataset.id,true));
+}
+function cardHtml(s){
+return `<article class="foodCard ${s.level}${activeSpot===s.id?' active':''}" id="card-${s.id}" style="--c:${dayColors[s.day]}">
+<h3>${s.name}<span class="lvl">${s.level==='main'?'主推':'备选'}</span></h3>
+<div class="time">${s.time} · ${slotCodes[s.slot]} · ${s.hours} · 人均 ${s.price}</div>
+<div class="line"><b>招牌：</b>${s.sig}</div>
+<div class="line"><b>顺路：</b>${s.route}</div>
+<div class="sig">${s.tip}</div>
+<div class="addr">地址：${s.addr}</div>
+<div class="actions"><a href="${mapUrl(s.name)}" target="_blank" rel="noopener">地图搜索 ↗</a><a href="javascript:selectSpot('${s.id}',true)">在方位图定位</a></div>
+</article>`;
+}
+function renderPlan(){
+const slots=['早餐','午餐','晚餐','夜宵'];
+let html='';
+dayMeta.forEach((d,di)=>{
+if(fDay>=0&&fDay!==di)return;
+let groups='';
+slots.forEach(sl=>{
+if(fSlot!=='all'&&fSlot!==sl)return;
+const list=foodSpots.filter(s=>s.day===di&&s.slot===sl);
+if(!list.length)return;
+const shown=list.filter(s=>(!fMust||s.must));
+if(!shown.length)return;
+groups+=`<div class="slotGroup"><div class="slotLabel"><span class="badge">${slotCodes[sl]}</span>${sl}<span class="slotNote">${slotNotes[di][sl]}</span></div><div class="foodGrid">${shown.map(cardHtml).join('')}</div></div>`;
+});
+if(!groups)return;
+html+=`<section class="card dayBlock" id="day-${di}"><div class="dayHead"><h2>${d.title}</h2><span class="dayRoute">${d.route}</span></div><p class="muted" style="margin-bottom:14px">${d.tip}</p>${groups}</section>`;
+});
+if(fDay===2&&fSlot==='all'&&!fMust){
+html+=`<section class="card" style="border-left:4px solid #d99c48"><h2>备选替换 · 想吃祥云轩现烙门钉肉饼</h2><p style="font-size:13.5px">祥云轩（教子胡同店）门钉肉饼正餐时段为 <b>11:00–14:30 / 17:00–20:00</b>，12/31 早餐时段只能吃面茶、烧饼等早市小吃。若把「门钉肉饼」列为必吃，可用 <b>1/1 午餐替换前门小吃</b>：大会堂结束后从天安门片区打车约 15 分钟到牛街，11:00 前到店排号，吃完再返回国博；代价是额外往返约 8 km 且压缩国博时间，需按当天预约与体力决定。</p><p style="font-size:12px;color:#657887;margin-top:6px">更稳妥的折中：12/31 早餐先在祥云轩吃面茶烧饼 + 洪记包子，1/1 按原计划在前门吃烧麦与卤煮，不额外折返。</p></section>`;
+}
+document.querySelector('#plan').innerHTML=html||'<section class="card"><p class="muted">当前筛选条件下暂无店铺，试试切换日期或餐次。</p></section>';
+}
+
+const P={x0:36,y0:36,w:600,h:400,minLng:116.25,maxLng:116.45,minLat:39.86,maxLat:40.02};
+const svgPt=s=>{const [lat,lng]=dispPos(s);return [P.x0+(lng-P.minLng)/(P.maxLng-P.minLng)*P.w,P.y0+(P.maxLat-lat)/(P.maxLat-P.minLat)*P.h];};
+function drawSvg(){
+const spots=visibleSpots();
+let svg='<svg viewBox="0 0 680 500" role="img" aria-label="北京每日美食方位示意图"><rect width="680" height="500" fill="#f7fafb"/>';
+for(let i=0;i<=4;i++){const x=P.x0+i*P.w/4,y=P.y0+i*P.h/4;svg+=`<line x1="${x}" y1="${P.y0}" x2="${x}" y2="${P.y0+P.h}" stroke="#e8eff2"/><line x1="${P.x0}" y1="${y}" x2="${P.x0+P.w}" y2="${y}" stroke="#e8eff2"/>`;}
+const ax=P.x0+(116.3975-P.minLng)/(P.maxLng-P.minLng)*P.w;
+svg+=`<line x1="${ax}" y1="${P.y0}" x2="${ax}" y2="${P.y0+P.h}" stroke="#cbdbe2" stroke-dasharray="5 5"/><text x="${ax+6}" y="${P.y0+15}" fill="#94a9b5" font-size="11">中轴线</text>`;
+tripRoutes.forEach(([di,ids])=>{
+if(fDay>=0&&fDay!==di)return;
+const pts=ids.map(n=>tripByName[n]).filter(Boolean).map(s=>svgPt(s).map(v=>v.toFixed(1)).join(',')).join(' ');
+svg+=`<polyline points="${pts}" fill="none" stroke="#cbd8df" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+});
+tripSpots.forEach(s=>{if(fDay>=0&&!tripRoutes.some(([di,ids])=>di===fDay&&ids.includes(s.name)))return;const [x,y]=svgPt(s);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#b9c9d2"/>`;});
+spots.forEach((s,idx)=>{
+const [x,y]=svgPt(s),c=dayColors[s.day],act=activeSpot===s.id;
+const dy=(idx%2?17:-13);
+svg+=`<g class="fs" data-id="${s.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${act?14:11}" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">${slotCodes[s.slot]}</text><text x="${(x+13).toFixed(1)}" y="${(y+dy).toFixed(1)}" fill="#183247" font-size="11" font-weight="700" paint-order="stroke" stroke="#f7fafb" stroke-width="3.5">${s.short}</text><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="transparent"/></g>`;
+});
+svg+='<text x="36" y="478" fill="#94a9b5" font-size="11">按公开 POI 经纬度相对方位绘制，非等比例底图；1/3 八达岭与景区补给点位于市区西北约 60 km，未在同一比例尺内显示。</text></svg>';
+document.querySelector('#mapSvg').innerHTML=svg;
+document.querySelectorAll('#mapSvg .fs').forEach(g=>g.onclick=()=>selectSpot(g.dataset.id));
+}
+function pinIcon(c,letter){
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 1C8.7 1 2 7.7 2 16c0 10.5 15 26 15 26s15-15.5 15-26C32 7.7 25.3 1 17 1Z" fill="'+c+'" stroke="#ffffff" stroke-width="2.5"/><text x="17" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" font-family="Arial">'+letter+'</text></svg>');
+}
+function initTencentMap(){
+if(typeof TMap==='undefined'){document.querySelector('#mapKeyNotice').style.display='block';return;}
+tmap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.93,116.38),zoom:12});
+const ms={},ts={},tms={};
+// 颜色按当天，字母按餐次
+dayColors.forEach((c,i)=>{
+ts['d'+i]=new TMap.PolylineStyle({color:'#b9c9d2',width:3,borderWidth:1,borderColor:'#ffffff',lineCap:'round'});
+Object.keys(slotCodes).forEach(sl=>{
+ms['d'+i+'_'+slotCodes[sl]]=new TMap.MarkerStyle({width:34,height:44,anchor:{x:17,y:42},src:pinIcon(c,slotCodes[sl]),color:'#183247',size:12,direction:'bottom'});
+});
+});
+tmapTripMarkers=new TMap.MultiMarker({id:'food-trip-dots',map:tmap,styles:{'dot':new TMap.MarkerStyle({width:10,height:10,anchor:{x:5,y:5},src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="4" fill="#b9c9d2" stroke="#ffffff" stroke-width="1.5"/></svg>')})},geometries:[]});
+tmapTripLines=new TMap.MultiPolyline({id:'food-trip-lines',map:tmap,styles:ts,geometries:[]});
+tmapMarkers=new TMap.MultiMarker({id:'food-markers',map:tmap,styles:ms,geometries:[]});
+tmapMarkers.on('click',e=>{if(e.geometry&&e.geometry.id)selectSpot(e.geometry.id);});
+tmapReady=true;updateMap();
+}
+function updateMap(){
+if(tmapReady){
+const spots=visibleSpots();
+tmapMarkers.setGeometries(spots.map(s=>{const [lat,lng]=dispPos(s);return {id:s.id,styleId:'d'+s.day+'_'+slotCodes[s.slot],position:new TMap.LatLng(lat,lng),content:s.name};}));
+const routes=tripRoutes.filter(([di])=>fDay<0||di===fDay);
+tmapTripLines.setGeometries(routes.map(([di,ids])=>({id:'trip'+di,styleId:'d'+di,paths:ids.map(n=>tripByName[n]).filter(Boolean).map(s=>new TMap.LatLng(s.lat,s.lng))})));
+const names=new Set(routes.flatMap(([,ids])=>ids));
+tmapTripMarkers.setGeometries(tripSpots.filter(s=>names.has(s.name)).map((s,i)=>({id:'t'+i,styleId:'dot',position:new TMap.LatLng(s.lat,s.lng)})));
+const pts=spots.concat(tripSpots.filter(s=>names.has(s.name)));
+if(pts.length){
+const lats=pts.map(s=>s.lat),lngs=pts.map(s=>s.lng);
+const b=new TMap.LatLngBounds(new TMap.LatLng(Math.min(...lats)-0.0005,Math.min(...lngs)-0.0005),new TMap.LatLng(Math.max(...lats)+0.0005,Math.max(...lngs)+0.0005));
+tmap.fitBounds(b,{padding:45,maxZoom:16});
+}
+}
+drawSvg();
+}
+function selectSpot(id,scroll){
+activeSpot=id;const s=byId[id];if(!s)return;
+document.querySelector('#mapInfo').innerHTML=`<b>${s.name}</b> · ${dayNames[s.day]} ${s.slot} · ${s.time}<br><span class="muted">${s.sig}｜${s.hours}</span><a href="${mapUrl(s.name)}" target="_blank" rel="noopener">地图搜索 ↗</a>`;
+document.querySelectorAll('.foodCard').forEach(c=>c.classList.toggle('active',c.id==='card-'+id));
+updateMap();
+if(scroll){const el=document.querySelector('#card-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+const hasKey=TENCENT_MAP_KEY&&!TENCENT_MAP_KEY.includes('Please apply for your own key');
+if(hasKey){
+document.querySelector('#tmapBox').style.display='block';document.querySelector('#mapSvg').style.display='none';
+const sc=document.createElement('script');sc.src='https://map.qq.com/api/gljs?v=1.exp&key='+encodeURIComponent(TENCENT_MAP_KEY);
+sc.onload=initTencentMap;
+sc.onerror=()=>{document.querySelector('#tmapBox').style.display='none';document.querySelector('#mapSvg').style.display='block';document.querySelector('#mapKeyNotice').style.display='block';document.querySelector('#mapKeyNotice').innerHTML='腾讯地图 SDK 加载失败，已切换为方位示意图。请确认 Referer 白名单包含 <code>clearf1007.github.io</code>。';};
+document.body.appendChild(sc);
+}else{
+document.querySelector('#mapKeyNotice').style.display='block';document.querySelector('#mapKeyNotice').innerHTML='未配置腾讯地图 Key，当前显示方位示意图。';
+}
+document.querySelector('#daySel').onchange=e=>setDay(Number(e.target.value));
+document.querySelector('#slotSel').onchange=e=>{fSlot=e.target.value;renderControls();renderPlan();updateMap();};
+document.querySelector('#mustBtn').onclick=()=>{fMust=!fMust;document.querySelector('#mustBtn').classList.toggle('on',fMust);renderPlan();updateMap();};
+renderControls();renderMust();renderPlan();updateMap();
+</script></body></html>
