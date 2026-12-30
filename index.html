@@ -112,7 +112,7 @@ const opts=[{v:-1,label:'全部',c:'#183247'}].concat(dayNames.map((n,i)=>({v:i,
 el.innerHTML=opts.map(o=>`<button class="mapTab${mapDay===o.v?' active':''}" data-v="${o.v}"><i class="dot" style="background:${o.c}"></i>${o.label}</button>`).join('');
 el.querySelectorAll('.mapTab').forEach(b=>b.onclick=()=>setMapDay(Number(b.dataset.v)));
 }
-const TENCENT_MAP_KEY='Please apply for your own key at the Tencent Location Service Open Platform and replace this placeholder';
+const TENCENT_MAP_KEY='OYBBZ-53VWA-W6AKN-CIEUA-MHRQV-FVF6D';
 const hasTencentKey=TENCENT_MAP_KEY&&!TENCENT_MAP_KEY.includes('Please apply for your own key');
 let tmap=null,tmapMarkers=null,tmapLines=null,tmapReady=false;
 const pinIcon=c=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40"><path d="M15 1C7.8 1 2 6.8 2 14c0 9.5 13 25 13 25s13-15.5 13-25C28 6.8 22.2 1 15 1z" fill="'+c+'" stroke="#ffffff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#ffffff"/></svg>');
