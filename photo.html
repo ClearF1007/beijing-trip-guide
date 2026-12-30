@@ -84,6 +84,26 @@ select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;b
 .script .s{border-radius:4px;padding:0 1px}
 .script .s.read{color:#6c808d}
 .script .s.reading{background:#fff0cf;box-shadow:0 0 0 2px #fff0cf}
+.shotBox{margin:10px 0 2px;max-width:620px}
+.shotGal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;border-radius:14px}
+.shotGal::-webkit-scrollbar{display:none}
+.shotSlide{position:relative;flex:0 0 100%;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#0e222c;aspect-ratio:4/3;border:1px solid #d7e4e9}
+.shotSlide img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block;cursor:zoom-in}
+.shotTag{position:absolute;left:10px;top:10px;background:rgba(8,24,32,.72);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.shotZoom{position:absolute;right:10px;bottom:10px;background:rgba(8,24,32,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;border:0;backdrop-filter:blur(6px)}
+.shotBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}
+.shotHint{font-size:11.5px;color:var(--muted)}
+.shotDots{display:flex;gap:6px;flex:none}
+.shotDots i{width:6px;height:6px;border-radius:99px;background:#cfdde4;transition:.2s}
+.shotDots i.on{background:#1f5a73;width:16px}
+body.lbOpen{overflow:hidden!important}
+.lightbox{position:fixed;inset:0;z-index:9800;background:#060d12;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top)) 0 calc(64px + env(safe-area-inset-bottom))}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100vw;max-height:100%;object-fit:contain}
+.lbClose{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.lbTitle{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;right:64px;color:#e8f1f5;font-size:14px;font-weight:700;line-height:1.45}
+.lbBar{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:14px;color:#dceaf0;font-size:12.5px}
+.lbBtn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:700}
 .foot{font-size:12px;color:var(--muted);line-height:1.9;padding:6px 4px 16px}
 @media(max-width:760px){
  .simRow{grid-template-columns:1fr}
@@ -100,7 +120,7 @@ select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;b
 }
 </style>
 </head><body>
-<header><small>BEIJING · WINTER BREAK · 2026—2027 · PHOTO SPOTS</small><h1>景点拍照机位地图</h1><p>走到哪儿拍到哪儿：定位自动识别最近机位，每个机位 3 个姿势样本 + 光线构图提示。</p></header>
+<header><small>BEIJING · WINTER BREAK · 2026—2027 · PHOTO SPOTS</small><h1>景点拍照机位地图</h1><p>走到哪儿拍到哪儿：定位自动识别最近机位，每个机位配实景样图、3 个姿势样本与光线构图提示。</p></header>
 <main class="wrap">
 <div class="navTop"><a href="index.html">行程路线图</a><a href="guide.html">景点讲解地图</a><a href="food.html">每日美食方位图</a><a class="on" href="photo.html">拍照机位地图</a><a href="memo.html">临时备忘</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
 
@@ -140,6 +160,7 @@ select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;b
 </div>
 <div class="muted" id="pMeta"></div>
 <div class="subRow" id="spotRow"></div>
+<div class="shotBox" id="shotBox"></div>
 <div class="spotInfo" id="spotInfo"></div>
 <h3 class="secTitle">姿势样本 <span id="poseCount"></span><em>← 左右滑动看 3 个 →</em></h3>
 <div class="poseList" id="poseList"></div>
@@ -158,10 +179,17 @@ select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;b
 <div class="foot">
 <b>使用说明：</b>「开启定位找机位」后，浏览器持续获取位置（只在本机计算与最近机位/景点的距离，不上传服务器）。进入机位约 80 米内自动切换到该机位的姿势样本；进入景点约 260 米内默认进入 1 号机位。室内、峡谷或人多处 GPS 可能漂移，可随时用「模拟到达」或手动点选机位。<br>
 <b>内容来源：</b>机位与姿势样本综合整理自小红书、马蜂窝、携程、去哪儿、头条、北京旅游网（visitbeijing.com.cn）、北京市文旅局及景区官方公开攻略（检索于 2026-12-30），再结合现场光线与构图经验改写；机位属于旅行者经验点位，非景区官方指定，开放区域、围挡、营业与排队以当日现场为准。<br>
+<b>实景样图：</b>每个机位配 1–2 张实拍样图（整理自公开攻略与社交平台，已压缩），仅用于展示该机位的视角、构图与出片氛围；图中人物与版权归原作者所有，如涉侵权可联系删除。点图可看大图，左右滑动切换同机位多张样图。<br>
 <b>语音说明：</b>默认「专业讲解音」：优选设备中的自然/增强/高品质中文语音（iPhone 可在「设置 → 辅助功能 → 朗读内容 → 声音 → 中文」下载增强/高品质语音），以 1.15× 中快速、略低沉的讲述感朗读，可在播放条随时调节语速；首次播放需先点一次页面解锁音频。<br>
 <b>文明拍摄：</b>不攀爬文物古建、不翻越护栏与警戒线、不踩踏草坪与冰面；展馆内关闭闪光灯、不使用三脚架/自拍杆；拍摄前礼让行人，商铺与书店内先征得同意。
 </div>
 </main>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+<button class="lbClose" id="lbClose" type="button" aria-label="关闭大图">×</button>
+<div class="lbTitle" id="lbTitle"></div>
+<img id="lbImg" alt="实景样图大图">
+<div class="lbBar"><button class="lbBtn" id="lbPrev" type="button" style="display:none">‹ 上一张</button><span id="lbCnt"></span><button class="lbBtn" id="lbNext" type="button" style="display:none">下一张 ›</button></div>
+</div>
 <div class="stickyBar"><a href="index.html">← 行程路线</a><a href="guide.html">讲解</a><a class="sec" href="javascript:scrollTo({top:0,behavior:'smooth'})">回顶部</a></div>
 
 <script>
@@ -614,6 +642,43 @@ return site.name+'，'+sp.name+'。最佳站位：'+sp.pos+'。光线时段：'+
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
+const SHOT_IMGS={"pgg-wumen":["img/spots/pgg-wumen-1.jpg"],"pgg-taihe":["img/spots/pgg-taihe-1.jpg"],"pgg-baohe":["img/spots/pgg-baohe-1.jpg","img/spots/pgg-baohe-2.jpg"],"pgg-xiangdao":["img/spots/pgg-xiangdao-1.jpg","img/spots/pgg-xiangdao-2.jpg"],"pgg-jiaolou":["img/spots/pgg-jiaolou-1.jpg","img/spots/pgg-jiaolou-2.jpg"],"pjs-wanchun":["img/spots/pjs-wanchun-1.jpg","img/spots/pjs-wanchun-2.jpg"],"pjs-guangmiao":["img/spots/pjs-guangmiao-1.jpg"],"pjs-shouhuang":["img/spots/pjs-shouhuang-1.jpg"],"pjs-chongzhen":["img/spots/pjs-chongzhen-1.jpg","img/spots/pjs-chongzhen-2.jpg"],"pgw-xiyang":["img/spots/pgw-xiyang-1.jpg"],"pgw-houzhao":["img/spots/pgw-houzhao-1.jpg","img/spots/pgw-houzhao-2.jpg"],"pgw-yinandian":["img/spots/pgw-yinandian-1.jpg","img/spots/pgw-yinandian-2.jpg"],"pgw-fuchi":["img/spots/pgw-fuchi-1.jpg"],"pgw-daxilou":["img/spots/pgw-daxilou-1.jpg"],"psch-yinding":["img/spots/psch-yinding-1.jpg"],"psch-jinding":["img/spots/psch-jinding-1.jpg"],"psch-yandai":["img/spots/psch-yandai-1.jpg","img/spots/psch-yandai-2.jpg"],"psch-gulou":["img/spots/psch-gulou-1.jpg","img/spots/psch-gulou-2.jpg"],"psch-houhai":["img/spots/psch-houhai-1.jpg"],"ptam-jinshui":["img/spots/ptam-jinshui-1.jpg"],"ptam-qigan":["img/spots/ptam-qigan-1.jpg","img/spots/ptam-qigan-2.jpg"],"ptam-jinianbei":["img/spots/ptam-jinianbei-1.jpg"],"ptam-dongce":["img/spots/ptam-dongce-1.jpg","img/spots/ptam-dongce-2.jpg"],"pmao-north":["img/spots/pmao-north-1.jpg","img/spots/pmao-north-2.jpg"],"pmao-bei":["img/spots/pmao-bei-1.jpg"],"pmao-south":["img/spots/pmao-south-1.jpg"],"prd-east":["img/spots/prd-east-1.jpg"],"prd-north":["img/spots/prd-north-1.jpg"],"prd-west":["img/spots/prd-west-1.jpg"],"pgb-gate":["img/spots/pgb-gate-1.jpg"],"pgb-hall":["img/spots/pgb-hall-1.jpg"],"pgb-ding":["img/spots/pgb-ding-1.jpg","img/spots/pgb-ding-2.jpg"],"pgb-zun":["img/spots/pgb-zun-1.jpg"],"pgb-coinsim":["img/spots/pgb-coinsim-1.jpg","img/spots/pgb-coinsim-2.jpg"],"pqm-jianlou":["img/spots/pqm-jianlou-1.jpg"],"pqm-dashilan":["img/spots/pqm-dashilan-1.jpg","img/spots/pqm-dashilan-2.jpg"],"pqm-xianyukou":["img/spots/pqm-xianyukou-1.jpg"],"pqm-pageone":["img/spots/pqm-pageone-1.jpg","img/spots/pqm-pageone-2.jpg"],"pqm-dangdang":["img/spots/pqm-dangdang-1.jpg"],"ptt-qinian":["img/spots/ptt-qinian-1.jpg"],"ptt-huangqian":["img/spots/ptt-huangqian-1.jpg"],"ptt-danbi":["img/spots/ptt-danbi-1.jpg","img/spots/ptt-danbi-2.jpg"],"ptt-huiyinbi":["img/spots/ptt-huiyinbi-1.jpg"],"ptt-yuanqiu":["img/spots/ptt-yuanqiu-1.jpg","img/spots/ptt-yuanqiu-2.jpg"],"pyh-shiqikong":["img/spots/pyh-shiqikong-1.jpg"],"pyh-tongniu":["img/spots/pyh-tongniu-1.jpg"],"pyh-changlang":["img/spots/pyh-changlang-1.jpg"],"pyh-foxiang":["img/spots/pyh-foxiang-1.jpg"],"pyh-suzhou":["img/spots/pyh-suzhou-1.jpg"],"pym-dashuifa":["img/spots/pym-dashuifa-1.jpg","img/spots/pym-dashuifa-2.jpg"],"pym-haiyantang":["img/spots/pym-haiyantang-1.jpg"],"pym-huanghua":["img/spots/pym-huanghua-1.jpg"],"pym-fuhai":["img/spots/pym-fuhai-1.jpg"],"pbd-ximen":["img/spots/pbd-ximen-1.jpg"],"pbd-weiming":["img/spots/pbd-weiming-1.jpg"],"pbd-shifang":["img/spots/pbd-shifang-1.jpg"],"pbd-jingyuan":["img/spots/pbd-jingyuan-1.jpg"],"pqh-erxiao":["img/spots/pqh-erxiao-1.jpg"],"pqh-dalitang":["img/spots/pqh-dalitang-1.jpg"],"pqh-xuetang":["img/spots/pqh-xuetang-1.jpg"],"pqh-shuimu":["img/spots/pqh-shuimu-1.jpg"],"pbn-niaochao":["img/spots/pbn-niaochao-1.jpg","img/spots/pbn-niaochao-2.jpg"],"pbn-shuilifang":["img/spots/pbn-shuilifang-1.jpg"],"pbn-ta":["img/spots/pbn-ta-1.jpg"],"pbn-longxing":["img/spots/pbn-longxing-1.jpg"],"pbdl-bei8":["img/spots/pbdl-bei8-1.jpg","img/spots/pbdl-bei8-2.jpg"],"pbdl-bei4":["img/spots/pbdl-bei4-1.jpg"],"pbdl-nan4":["img/spots/pbdl-nan4-1.jpg"],"pbdl-nan7":["img/spots/pbdl-nan7-1.jpg"],"pbdl-jianchuang":["img/spots/pbdl-jianchuang-1.jpg"]};
+let lbList=[],lbIdx=0;
+function lbShow(i){
+if(!lbList.length)return;
+if(i<0)i=lbList.length-1;if(i>=lbList.length)i=0;
+lbIdx=i;
+$('#lbImg').src=lbList[i];
+$('#lbCnt').textContent=(i+1)+' / '+lbList.length;
+$('#lbPrev').style.display=lbList.length>1?'inline-block':'none';
+$('#lbNext').style.display=lbList.length>1?'inline-block':'none';
+}
+function openLightbox(list,i,title){
+lbList=list.slice();$('#lbTitle').textContent=title||'';
+$('#lightbox').classList.add('on');$('#lightbox').setAttribute('aria-hidden','false');
+document.body.classList.add('lbOpen');lbShow(i||0);
+}
+function closeLightbox(){
+var lb=$('#lightbox');if(!lb)return;
+lb.classList.remove('on');lb.setAttribute('aria-hidden','true');
+document.body.classList.remove('lbOpen');$('#lbImg').removeAttribute('src');lbList=[];
+}
+function initLightbox(){
+var lb=$('#lightbox');if(!lb)return;
+$('#lbClose').onclick=closeLightbox;
+$('#lbPrev').onclick=()=>lbShow(lbIdx-1);
+$('#lbNext').onclick=()=>lbShow(lbIdx+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
+document.addEventListener('keydown',e=>{
+if(!lb.classList.contains('on'))return;
+if(e.key==='Escape')closeLightbox();
+else if(e.key==='ArrowLeft')lbShow(lbIdx-1);
+else if(e.key==='ArrowRight')lbShow(lbIdx+1);
+});
+var sx=0;
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',e=>{var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)lbShow(lbIdx+(dx<0?1:-1));},{passive:true});
+}
 function renderPanel(autoSpeak){
 stopSpeech();
 const site=siteById[curSite];let sp=curSpotObj();curSpot=sp.id;
@@ -623,6 +688,20 @@ $('#pBadges').innerHTML=['<span class="badge">'+dayNames[site.day]+'</span>','<s
 $('#pMeta').textContent='行程：'+site.time+' · 拍摄总览：'+site.tip;
 $('#spotRow').innerHTML=site.spots.map((p,i)=>'<button class="subChip'+(p.id===sp.id?' on':'')+(shot.has(p.id)?' done':'')+'" data-sp="'+p.id+'">'+(i+1)+'. '+esc(p.name)+'</button>').join('');
 $('#spotRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{manualLockUntil=Date.now()+20000;selectSpot(site.id,b.dataset.sp,false);});
+(function(){
+const box=$('#shotBox');if(!box)return;
+const imgs=SHOT_IMGS[sp.id]||[];
+if(!imgs.length){box.innerHTML='';return;}
+box.innerHTML='<div class="shotGal" id="shotGal">'+imgs.map((u,i)=>'<div class="shotSlide" data-i="'+i+'"><img src="'+u+'" alt="'+esc(site.name+sp.name)+' 实景样图" loading="'+(i===0?'eager':'lazy')+'" decoding="async"><span class="shotTag">实景样图 '+(i+1)+'/'+imgs.length+'</span><button class="shotZoom" type="button">点击看大图</button></div>').join('')+'</div><div class="shotBar"><span class="shotHint">'+(imgs.length>1?'← 左右滑动看 '+imgs.length+' 张同机位实拍样图 →':'实景样图 · 机位视角与构图参考')+'</span>'+(imgs.length>1?'<span class="shotDots" id="shotDots">'+imgs.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div>';
+box.querySelectorAll('.shotSlide').forEach((sl,i)=>{
+const open=()=>openLightbox(imgs,i,site.name+' · '+sp.name);
+sl.querySelector('img').onclick=open;sl.querySelector('.shotZoom').onclick=open;
+});
+const gal=box.querySelector('#shotGal');
+if(gal&&imgs.length>1){
+var raf=0;gal.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;var i=Math.round(gal.scrollLeft/Math.max(1,gal.clientWidth));var dots=box.querySelectorAll('#shotDots i');dots.forEach((d,k)=>d.classList.toggle('on',k===i));});},{passive:true});
+}
+})();
 $('#spotInfo').innerHTML='<div class="infoBox"><b>站位 · WHERE</b><span>'+esc(sp.pos)+'</span></div><div class="infoBox"><b>光线时段 · LIGHT</b><span>'+esc(sp.light)+'</span></div><div class="infoBox"><b>镜头构图 · LENS</b><span>'+esc(sp.lens)+'</span></div>';
 const poses=sp.poses.map(x=>{const i=x.indexOf('|');return [x.slice(0,i),x.slice(i+1)];});
 $('#poseList').innerHTML=poses.map((p,i)=>'<div class="poseCard"><div class="pH"><span class="no">'+(i+1)+'</span><b>'+esc(p[0])+'</b></div><p>'+esc(p[1])+'</p></div>').join('');
@@ -804,7 +883,7 @@ $('#mapSvg').innerHTML=svg;
 $('#mapSvg').querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{manualLockUntil=Date.now()+20000;selectSite(el.getAttribute('data-s'),false);});
 }
 
-renderControls();renderSiteCards();renderPanel(false);initTencentMap();
+renderControls();renderSiteCards();initLightbox();renderPanel(false);initTencentMap();
 </script>
 <script src="app.js" defer></script>
 </body></html>
