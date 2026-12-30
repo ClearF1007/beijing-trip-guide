@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>北京跨年 · 景点智能讲解地图</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>北京跨年 · 景点智能讲解地图</title>
 <style>
 :root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}
 *{box-sizing:border-box}body{margin:0;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
@@ -69,7 +69,7 @@ header{padding:24px 16px 30px}header h1{font-size:28px}.wrap{padding:0 10px 90px
 .tmapContainer{height:350px}.simRow{grid-template-columns:1fr}.statusCard{gap:8px}.script{font-size:15px;line-height:1.95}
 .stickyBar{display:flex}.player{gap:6px}.playBtn{min-width:92px}
 }
-</style></head>
+</style><link rel="stylesheet" href="app.css"></head>
 <body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027 · SMART GUIDE</small><h1>景点智能讲解地图</h1><p>走到哪儿讲到哪儿：定位自动识别景点与殿宇，专业图文 + 中文语音随行。</p></header>
 <main class="wrap">
@@ -411,7 +411,7 @@ $('#gScript').querySelectorAll('.s').forEach((el,i)=>{el.classList.toggle('readi
 try{const u=new SpeechSynthesisUtterance(spQueue[spIdx]);u.lang='zh-CN';u.rate=Number($('#rateSel').value)||1;u.pitch=1;const v=pickVoice();if(v)u.voice=v;
 u.onend=()=>{if(spActive&&!spPaused){spIdx++;nextSentence();}};
 u.onerror=()=>{if(spActive&&!spPaused){spIdx++;nextSentence();}};
-spUtter=u;speechSynthesis.speak(u);$('#speechState').textContent='正在朗读 '+(spIdx+1)+'/'+spQueue.length;
+spUtter=u;var curIdx=spIdx,curLen=spQueue.length;speechSynthesis.speak(u);if(spActive&&spIdx===curIdx&&spQueue.length===curLen)$('#speechState').textContent='正在朗读 '+(curIdx+1)+'/'+curLen;
 }catch(e){stopSpeech();$('#speechState').textContent='语音启动失败，请点击页面后重试';}
 }
 function stopSpeech(){spActive=false;spPaused=false;spUtter=null;try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}
@@ -529,4 +529,5 @@ $('#mapSvg').querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{manualLock
 }
 
 renderControls();renderSiteCards();renderGuide(false);initTencentMap();
-</script></body></html>
+</script><script src="app.js" defer></script>
+</body></html>

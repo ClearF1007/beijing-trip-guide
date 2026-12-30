@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>北京跨年 · 景点拍照机位地图</title>
+<link rel="stylesheet" href="app.css">
+<style>
+:root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(135deg,#123447 0%,#1d5268 60%,#2a6a7d 100%);color:#fff;padding:30px 24px 36px}
+header small{letter-spacing:.22em;font-size:11px;opacity:.78}
+header h1{margin:8px 0 6px;font-size:36px;line-height:1.2;letter-spacing:.02em}
+header p{margin:0;opacity:.88;font-size:14px}
+.wrap{max-width:1160px;margin:-16px auto 0;padding:0 16px 30px;position:relative}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px;border:1px solid #eaf0f3}
+h2{margin:0 0 12px;font-size:19px;letter-spacing:.01em}h3{margin:0 0 6px;font-size:16px}p{margin:0}
+.muted{color:var(--muted);font-size:13px}
+.navTop{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.navTop a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--blue);text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 2px 8px #17384b08}
+.navTop a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.statusCard{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.statusLeft{display:flex;gap:12px;align-items:center;min-width:240px;flex:1}
+.gpsDot{width:14px;height:14px;border-radius:50%;background:#b6c6cf;flex:none;box-shadow:0 0 0 5px #b6c6cf22}
+.gpsDot.on{background:#2f9e6f;box-shadow:0 0 0 5px #2f9e6f22}.gpsDot.err{background:#c84b4b;box-shadow:0 0 0 5px #c84b4b22}
+.statusText{display:flex;flex-direction:column;line-height:1.45}
+.statusText b{font-size:15px}.statusText span{color:var(--muted);font-size:12.5px}
+.btnRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #c9d8de;background:#fff;color:var(--ink);padding:9px 14px;font-size:13.5px;font-weight:600}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.active{background:#e6f1f4;border-color:#a9c8d2;color:#17475d}
+button:disabled{opacity:.45;cursor:default}
+.simRow{display:grid;grid-template-columns:1.05fr 1.3fr auto;gap:10px;align-items:end}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.siteGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin-top:12px}
+.siteCard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fbfdfe}
+.siteCard b{font-size:13.5px}
+.siteCard span{font-size:11.5px;color:var(--muted);font-weight:500}
+.siteCard.on{border-color:var(--blue);background:#e9f3f6;box-shadow:0 0 0 2px #25647d22}
+.mapHead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mapHead h2{margin:0}
+.mapKeyNotice{display:none;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--warn);border:1px solid #eed4a7;color:#704b1e;font-size:13px}
+#tmapBox{display:none}
+.tmapContainer{height:440px;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.mapBox{display:none;background:#f7fafb;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mapBox svg{display:block;width:100%;height:auto}
+.mapLegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.mapLegend span{display:inline-flex;align-items:center;gap:5px}
+.mapLegend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mapNote{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.7}
+.pHead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--teal);color:var(--blue)}
+.badge.gold{background:#fbf0dc;color:#8a5b16}.badge.green{background:#e2f3ea;color:#236b4c}.badge.gray{background:#eceff1;color:#5b6b76}
+.subRow{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;margin-top:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.subRow::-webkit-scrollbar{display:none}
+.subChip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.subChip.on{background:#1f5a73;border-color:#1f5a73;color:#fff}
+.subChip.done::after{content:" ✓";color:#2f9e6f}
+.subChip.on.done::after{color:#c8f0dc}
+.spotInfo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.infoBox{background:#f6f9fa;border:1px solid #e3ecef;border-radius:11px;padding:10px 11px}
+.infoBox b{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:3px;font-weight:700}
+.infoBox span{font-size:13px;line-height:1.6;display:block}
+.secTitle{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px!important;font-size:15px!important}
+.secTitle span{font-size:12px;color:var(--muted);font-weight:500}
+.secTitle em{font-style:normal;font-size:11.5px;color:var(--blue);font-weight:600;margin-left:auto;display:none}
+.poseList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.poseCard{background:#fbfdfe;border:1px solid #dfe9ed;border-radius:12px;padding:12px 12px 11px 13px}
+.poseCard .pH{display:flex;align-items:center;gap:6px}
+.poseCard .no{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1f5a73;color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;flex:none}
+.poseCard b{font-size:14px}
+.poseCard p{margin:7px 0 0;font-size:13px;line-height:1.75;color:#28485c}
+.tipBox{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--warn);border:1px solid #eed4a7;color:#704b1e;font-size:13px;line-height:1.75}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.playBtn{background:var(--blue);color:#fff;border-color:var(--blue);min-width:132px}
+.rateSel{width:auto;margin-left:auto;padding:7px 8px;font-size:13px}
+.scriptTitle{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted);font-weight:700}
+.script{margin-top:8px;background:#f7fafb;border:1px solid #e3ecef;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.95}
+.script .s{border-radius:4px;padding:0 1px}
+.script .s.read{color:#6c808d}
+.script .s.reading{background:#fff0cf;box-shadow:0 0 0 2px #fff0cf}
+.foot{font-size:12px;color:var(--muted);line-height:1.9;padding:6px 4px 16px}
+@media(max-width:760px){
+ .simRow{grid-template-columns:1fr}
+ .spotInfo{grid-template-columns:1fr}
+ .poseList{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}
+ .poseList::-webkit-scrollbar{display:none}
+ .poseCard{flex:0 0 86%;scroll-snap-align:start}
+ .secTitle{flex-wrap:wrap;row-gap:3px}
+ .secTitle em{display:inline;order:2;flex:none;white-space:nowrap}
+ .secTitle span{order:3;flex:1 1 100%;font-weight:500}
+ .wrap{padding:0 10px 30px}
+ .card{padding:15px}
+ .statusCard{gap:10px}
+}
+</style>
+</head><body>
+<header><small>BEIJING · WINTER BREAK · 2026—2027 · PHOTO SPOTS</small><h1>景点拍照机位地图</h1><p>走到哪儿拍到哪儿：定位自动识别最近机位，每个机位 3 个姿势样本 + 光线构图提示。</p></header>
+<main class="wrap">
+<div class="navTop"><a href="index.html">行程路线图</a><a href="guide.html">景点讲解地图</a><a href="food.html">每日美食方位图</a><a class="on" href="photo.html">拍照机位地图</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
+
+<section class="card statusCard">
+<div class="statusLeft"><div class="gpsDot" id="gpsDot"></div><div class="statusText"><b id="gpsTitle">定位找机位待开启</b><span id="gpsSub">点击下方按钮授权定位，走到景点或机位附近会自动切换对应的机位与姿势</span></div></div>
+<div class="btnRow">
+<button id="locBtn" class="primary" type="button">开启定位找机位</button>
+<button id="autoVoiceBtn" class="active" type="button">到达自动播报：开</button>
+</div>
+</section>
+
+<section class="card">
+<h2>模拟到达 · 提前看机位与姿势</h2>
+<div class="simRow">
+<div><label for="simSite">选择景点</label><select id="simSite"></select></div>
+<div><label for="simSpot">选择机位</label><select id="simSpot"></select></div>
+<button id="simBtn" type="button">模拟到达此处</button>
+</div>
+<div class="muted" style="margin-top:8px">没有 GPS 或室内信号弱时，可直接选「故宫 · 午门门洞」等机位模拟触发，与真实定位走同一套自动识别流程。</div>
+<div class="tabs" id="dayTabs"></div>
+<div class="siteGrid" id="siteGrid"></div>
+</section>
+
+<section class="card mapCard">
+<div class="mapHead"><h2>机位地图 · 实景定位</h2><div class="tabs" id="mapTabs" style="margin:0"></div></div>
+<div class="mapKeyNotice" id="mapKeyNotice"></div>
+<div id="tmapBox"><div class="tmapContainer" id="tmapContainer"></div></div>
+<div class="mapBox" id="mapSvg"></div>
+<div class="mapLegend" id="mapLegend"></div>
+<div class="mapNote">大号彩色标记为景点，小号数字为当前景点的机位顺序；蓝色圆点为当前定位。点地图空白处或左上角「全屏」可放大查看，双指缩放只作用于地图。</div>
+</section>
+
+<section class="card" id="photoPanel">
+<div class="pHead">
+<div><h2 id="pTitle">请选择景点与机位</h2><div class="badges" id="pBadges"></div></div>
+<div class="btnRow"><a id="pNav" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none;padding:9px 13px;border-radius:10px;background:#e6f1f4;border:1px solid #bfd4db;color:#16475d;font-weight:700;font-size:13px">地图导航 ↗</a><button id="doneBtn" type="button">标记已拍</button></div>
+</div>
+<div class="muted" id="pMeta"></div>
+<div class="subRow" id="spotRow"></div>
+<div class="spotInfo" id="spotInfo"></div>
+<h3 class="secTitle">姿势样本 <span id="poseCount"></span><em>← 左右滑动看 3 个 →</em></h3>
+<div class="poseList" id="poseList"></div>
+<div class="tipBox" id="pTip"></div>
+<div class="player">
+<button id="playBtn" class="playBtn" type="button">▶ 朗读机位要点</button>
+<button id="pauseBtn" type="button" disabled>暂停</button>
+<button id="stopBtn" type="button" disabled>停止</button>
+<label for="rateSel" style="margin:0 0 0 auto">语速</label>
+<select id="rateSel" class="rateSel"><option value="0.85">0.85× 慢速</option><option value="1" selected>1.0× 标准</option><option value="1.2">1.2× 稍快</option><option value="1.4">1.4× 快</option></select>
+</div>
+<div class="scriptTitle"><span id="scriptLabel">朗读正文</span><span id="speechState"></span></div>
+<div class="script" id="pScript"></div>
+</section>
+
+<div class="foot">
+<b>使用说明：</b>「开启定位找机位」后，浏览器持续获取位置（只在本机计算与最近机位/景点的距离，不上传服务器）。进入机位约 80 米内自动切换到该机位的姿势样本；进入景点约 260 米内默认进入 1 号机位。室内、峡谷或人多处 GPS 可能漂移，可随时用「模拟到达」或手动点选机位。<br>
+<b>内容来源：</b>机位与姿势样本综合整理自小红书、马蜂窝、携程、去哪儿、头条、北京旅游网（visitbeijing.com.cn）、北京市文旅局及景区官方公开攻略（检索于 2026-12-30），再结合现场光线与构图经验改写；机位属于旅行者经验点位，非景区官方指定，开放区域、围挡、营业与排队以当日现场为准。<br>
+<b>文明拍摄：</b>不攀爬文物古建、不翻越护栏与警戒线、不踩踏草坪与冰面；展馆内关闭闪光灯、不使用三脚架/自拍杆；拍摄前礼让行人，商铺与书店内先征得同意。
+</div>
+</main>
+<div class="stickyBar"><a href="index.html">← 行程路线</a><a href="guide.html">讲解</a><a class="sec" href="javascript:scrollTo({top:0,behavior:'smooth'})">回顶部</a></div>
+
+<script>
+const TENCENT_MAP_KEY='OYBBZ-53VWA-W6AKN-CIEUA-MHRQV-FVF6D';
+const dayColors=['#64748b','#d99c48','#c84b4b','#2f8f7b','#6b5ca5'];
+const dayNames=['全部机位','12/31 故宫景山','1/1 升旗国博','1/2 天坛园林','1/3 长城鸟巢'];
+const SITES=[
+{id:'gugong',name:'故宫博物院',day:1,lat:39.9163,lng:116.3972,time:'12/31 08:00–12:30 · 午门入',tip:'红墙前忌穿正红，选月白、藏蓝、墨绿或素色汉服更跳；10 点前中轴人最少，东六宫夹道与角楼人相对少。',
+spots:[
+{id:'pgg-wumen',name:'午门门洞·中轴开场',lat:39.9160,lng:116.3972,pos:'午门广场中轴，距门洞约 30 米；或站中间门洞内向北回望',light:'08:30–10:00 顺光，金瓦最亮；闭馆前逆光剪影',lens:'手机 0.5–1× 广角低角仰拍；人像 2× 压缩',poses:[
+'中轴背影|背对镜头沿中轴朝午门走，步幅放大、一手拎衣摆，连拍 5 步选片，门洞对称做背景',
+'门洞框景|人贴中间门洞侧壁只占画面 1/5，广角把三个门洞与重檐一起收进来',
+'仰拍小人大景|机位蹲到地面向上 30°，人站右下三分点抬手遮阳看檐角，显门楼高大'],
+tip:'午门是唯一入口，检票后不可折返；广场人多时贴两侧廊下向中间拍，避开人流'},
+{id:'pgg-taihe',name:'太和殿广场·汉白玉栏杆',lat:39.9179,lng:116.3972,pos:'过太和门后广场中央偏后，或太和殿三层台基左右两侧栏杆',light:'08:40–10:00 侧顺光，琉璃瓦泛金；避开正午顶光',lens:'广角拍全景；2–3× 长焦拍人与殿宇',poses:[
+'凭栏远眺|站台基侧栏旁侧身 45° 望向大殿，一手扶栏、下巴微收，白栏做前景',
+'尺度对比|退到广场中后部，人只占画面 1/20，站中轴偏侧，让大殿占满上半画面',
+'回眸抓拍|沿栏杆慢慢走，走两步回头，摄影师连拍，披风或围巾甩起来更灵动'],
+tip:'太和殿不可入内，勿翻越栏杆；台基金砖反光强，手机点测光在人脸'},
+{id:'pgg-baohe',name:'保和殿高台·西侧凭栏',lat:39.9192,lng:116.3970,pos:'保和殿后三层台基西侧平台边缘，面向西侧屋顶群',light:'14:30–16:30 侧逆光，黄瓦层次最好',lens:'50mm 或手机 2–3×，人像 1/3 构图',poses:[
+'背影凭栏|背对镜头双手扶栏望向远处屋顶，头微侧露出下颌线',
+'台阶回望|坐台阶偏侧一级回头看镜头，膝盖并拢、手肘放膝上',
+'仰拍登阶|机位在台下仰拍人走上台阶，抓拍抬脚瞬间，显台基层叠'],
+tip:'台阶人流大，选右手边人少空隙；风大注意帽子'},
+{id:'pgg-xiangdao',name:'东六宫夹道·红墙一线天',lat:39.9228,lng:116.4008,pos:'东一长街与东六宫之间的红墙窄巷，取直墙延伸的一段',light:'14:00–15:30 斜阳在墙面投树影，光影最丰富',lens:'手机 3× 或 70–85mm 长焦，站巷口压缩纵深',poses:[
+'巷中回眸|走至巷道中段回头，身体侧 60°，一手摸墙，红墙向远处收拢',
+'侧身倚墙|后背贴墙侧站，一条腿屈膝踩墙根，脸朝光看镜头',
+'低角裙摆|机位贴地拍正向前走的裙摆或大衣下摆，只取下半身与红墙'],
+tip:'夹道是通行要道，拍前看身后礼让；光线只到 16:00 左右'},
+{id:'pgg-jiaolou',name:'东北角楼·筒子河倒影',lat:39.9259,lng:116.4022,pos:'出神武门右转沿护城河东行约 5 分钟，河东岸步道',light:'16:00–17:00 黄昏金光，角楼与倒影同亮',lens:'广角收对称倒影；2× 拍半身',poses:[
+'水边剪影|站护栏外侧沿边，侧身看角楼，压暗曝光拍轮廓剪影',
+'人与角楼|退到河对岸，角楼居中上、人站画面左下 1/4，抬头看角楼',
+'柳枝前景|借垂枝做前景，人站在枝条空隙里微笑看镜头'],
+tip:'不踩冰面不翻护栏；河岸风大，帽子围巾注意别吹走'}
+]},
+{id:'jingshan',name:'景山公园',day:1,lat:39.9245,lng:116.3968,time:'12/31 14:00–15:00 · 神武门步行',tip:'万春亭顶部空间窄、人多，不架三脚架；淡季 19:00 静园，日落前 1 小时登顶占位最好。',
+spots:[
+{id:'pjs-wanchun',name:'万春亭·南望故宫全景',lat:39.9250,lng:116.3968,pos:'景山山顶万春亭南侧观景台，正对故宫中轴',light:'15:00–16:30 侧光，屋顶金色；日落前 30 分钟晚霞',lens:'手机 0.5–1× 或 24–35mm，人靠栏杆占 1/4',poses:[
+'凭栏背影|背对镜头站最南侧栏杆，双手搭栏望向故宫，人放画面右下',
+'举手机同框|侧身举手机拍故宫，摄影师从侧后方拍「你拍风景」',
+'低角仰拍|机位在台阶下仰拍人站亭柱旁，亭檐与远处宫殿同框'],
+tip:'山顶风大，围巾飘起更出片；等人流空隙连拍'},
+{id:'pjs-guangmiao',name:'观妙亭·角楼同框',lat:39.9248,lng:116.3962,pos:'万春亭西侧观妙亭一带，面朝西北或西南',light:'16:00 后侧逆光，轮廓光明显',lens:'50mm 或手机 2×，人与亭子各占一半',poses:[
+'亭柱框人|借亭柱形成竖向框架，人站在柱间看远处',
+'侧脸看夕阳|侧脸 90° 朝向夕阳方向，闭眼或微眯，发丝逆光',
+'倚柱坐姿|坐亭边矮墙，双腿斜放，手轻搭膝盖'],
+tip:'亭边台阶陡，坐下时选内侧防滑'},
+{id:'pjs-shouhuang',name:'寿皇殿·红墙广场',lat:39.9263,lng:116.3938,pos:'景山北麓寿皇殿门前广场与三座牌楼前',light:'09:00–11:00 顺光，红墙颜色正',lens:'广角对称构图；2× 拍人像',poses:[
+'红墙前行走|沿墙根由左向右走，侧回头抓拍，红墙占画面 2/3',
+'中轴站立|站殿前中轴，人小殿大，轴对称',
+'仰拍牌楼|蹲在牌楼下仰拍人举手指向匾额，天空做底'],
+tip:'寿皇殿周一闭馆（节假日除外）；广场空旷，确认身后无人'},
+{id:'pjs-chongzhen',name:'崇祯自缢处·古槐红墙',lat:39.9253,lng:116.3950,pos:'景山东坡山脚，古槐与红墙小院',light:'10:00–14:00 均可用，树荫下光比大',lens:'35mm 环境人像',poses:[
+'树荫侧身|站在树荫边缘侧身看前方，画面留出光斑',
+'红墙一角|取红墙转角，人站墙角回头，脸朝光',
+'手扶栏杆|一手轻搭护栏远望，拍半身'],
+tip:'古树名木勿攀爬、勿倚靠'}
+]},
+{id:'gongwang',name:'恭王府',day:1,lat:39.9385,lng:116.3855,time:'12/31 15:15–17:00 · 核对停止入场',tip:'16:10 停止入园；西洋门、后罩楼人最多，先拍再逛；室内禁闪光灯与三脚架。',
+spots:[
+{id:'pgw-xiyang',name:'西洋门·汉白玉拱门',lat:39.9394,lng:116.3849,pos:'花园正门内侧约 10 米，正对汉白玉拱门',light:'15:00–16:30 侧光，石门浮雕立体；阴天更柔和',lens:'广角收拱门全景；2× 拍人像',poses:[
+'门洞正中站|站门洞中轴，人只占下半部，拱门与后方假山同框',
+'侧身推门|侧身一手轻推铁门、回头看镜头，像要走进花园',
+'低角仰拍|机位在门槛下仰拍，人扶门框，拱门弧线罩住画面'],
+tip:'前后都是游客，等空隙连拍；别堵门洞'},
+{id:'pgw-houzhao',name:'后罩楼·什锦窗长廊',lat:39.9388,lng:116.3854,pos:'后罩楼北侧窗墙前，选两三个花窗连续入镜',light:'10:00–15:30 侧光时窗棂投影清晰',lens:'50mm 或 2× 平拍',poses:[
+'沿窗慢走|贴着窗墙横移，侧身看窗、手轻抚窗棂，连拍抓脚步',
+'窗中倒影|正对花窗拍镜面倒影里的自己，虚化前景',
+'仰头看窗|站窗下仰头看最高一层花窗，侧脸朝光'],
+tip:'后罩楼窗棂样式各异，选 2–3 扇形状不同的窗做组图'},
+{id:'pgw-yinandian',name:'银安殿·绿琉璃广场',lat:39.9377,lng:116.3854,pos:'银安殿前广场中轴偏侧',light:'08:30–10:00 顺光最佳；15:30 后侧逆光',lens:'广角对称；人像 2×',poses:[
+'广场中轴|站中轴线上正对殿门，人小景大，强调绿瓦屋顶',
+'回廊侧影|退到东西配殿廊下，用廊柱做前景框住人',
+'整理衣冠|低头整理衣领或围巾的抓拍，自然不僵硬'],
+tip:'广场团队游客多，选团队离开空档'},
+{id:'pgw-fuchi',name:'蝠池·邀月台',lat:39.9391,lng:116.3846,pos:'蝠池南岸，面朝池水与邀月台假山',light:'15:30–16:30 逆光水面反光，适合剪影',lens:'35–50mm，取水面倒影',poses:[
+'池边背影|背对镜头站池边看着假山亭台，倒影自然入镜',
+'侧坐石栏|侧坐池边石栏，双腿斜放，手撑栏杆看镜头',
+'举扇遮阳|借团扇或折扇半遮面，侧脸笑'],
+tip:'池边石栏勿站立攀爬，坐姿拍摄注意身后'},
+{id:'pgw-daxilou',name:'大戏楼·紫藤藻井',lat:39.9397,lng:116.3856,pos:'大戏楼内部，坐席前排或二层栏杆旁',light:'室内偏暗，靠窗侧自然光；手机开夜景或提高曝光',lens:'广角收藻井；1× 拍半身',poses:[
+'仰拍藻井|人坐藤椅抬头看顶部紫藤彩绘，摄影师从低处连人带顶棚',
+'栏杆侧坐|倚二层木栏侧坐，回头看向镜头',
+'听戏抓拍|坐前排侧身看戏台，像在听戏的侧影'],
+tip:'室内禁闪光灯与三脚架；光线暗，靠稳栏杆端稳手机'}
+]},
+{id:'shichahai',name:'什刹海',day:1,lat:39.9400,lng:116.3905,time:'12/31 17:00–19:30 · 湖边步行与晚餐',tip:'日落前 1 小时到银锭桥，前海东沿是看晚霞最佳面；桥面人多时安保会限时停留，拍完即走。',
+spots:[
+{id:'psch-yinding',name:'银锭桥·前海日落',lat:39.9412,lng:116.3882,pos:'银锭桥桥面西侧或桥东侧湖边步道',light:'日落前 30–60 分钟（冬季约 16:15–17:15），晚霞与湖面金光',lens:'广角收桥与湖面；2× 拍人物剪影',poses:[
+'桥上背影|背对镜头站桥栏旁，望向西山方向，晚霞做背景',
+'侧身剪影|人与镜头成 90°，夕阳从身后打来，拍黑色轮廓',
+'举杯挥手|手举热饮或挥手，抓拍动态'],
+tip:'桥面禁长时间停留，拍完让位；湖边风大'},
+{id:'psch-jinding',name:'金锭桥·湖心亭倒影',lat:39.9398,lng:116.3886,pos:'前海东沿金锭桥及附近湖岸，面朝西',light:'16:30–17:30 夕照湖心亭与倒影',lens:'50mm 或 2–3× 压缩湖面与亭子',poses:[
+'栏杆侧靠|侧靠湖边石栏看夕阳，回眸看镜头',
+'手持糖葫芦|举糖葫芦挡半脸，笑看镜头，老北京味',
+'慢走抓拍|沿湖岸慢走，摄影师在前方退拍，连拍回头瞬间'],
+tip:'湖边石栏低，勿坐栏杆外侧'},
+{id:'psch-yandai',name:'烟袋斜街·灰墙红灯笼',lat:39.9415,lng:116.3895,pos:'烟袋斜街中段，选红灯笼、灰砖墙与老店幌子的一段',light:'17:00 后灯笼亮起，蓝调时刻冷暖对比',lens:'35mm 人文视角，1× 拍人加街景',poses:[
+'街中回望|走在街中突然回头，背景是延伸的灯笼与人群',
+'门口侧站|侧身站老店门框旁，手拿小物件看镜头',
+'仰拍招牌|人站街心抬头看招牌或灯笼，摄影师低角拍侧脸'],
+tip:'胡同窄，拍摄让道；商店门口先询问再拍'},
+{id:'psch-gulou',name:'鼓楼大街·鼓楼全貌',lat:39.9409,lng:116.3955,pos:'鼓楼南侧广场或路口，正对鼓楼取红墙与券洞',light:'16:00–17:00 侧光，红墙立体',lens:'广角竖拍收全楼；2× 拍人加鼓楼',poses:[
+'广场中轴|人站鼓楼正前方中轴，仰拍让鼓楼占满背景',
+'红墙剪影|黄昏站红墙前侧身，暖光打脸',
+'台阶看楼|坐广场台阶或石墩，手托腮看鼓楼'],
+tip:'路口车多，拍街景注意安全，别站机动车道'},
+{id:'psch-houhai',name:'后海·糖房咖啡露台',lat:39.9422,lng:116.3865,pos:'后海北沿糖房咖啡四层露台（消费入座）',light:'16:00–17:00 夕阳斜照钟鼓楼；蓝调时刻灯光',lens:'2–3× 长焦拍钟鼓楼同框；广角拍露台',poses:[
+'露台倚栏|手扶露台栏杆侧身看钟鼓楼，背景是胡同屋顶',
+'逆光回眸|背对夕阳回头笑，发丝发光',
+'坐位侧拍|靠露台座位侧坐，手持咖啡杯看镜头'],
+tip:'露台位少，先消费再拍；不影响其他客人'}
+]},
+{id:'tiananmen',name:'天安门广场',day:2,lat:39.9072,lng:116.3975,time:'1/1 06:15–07:35 · 按预约检票口',tip:'广场需实名预约，禁带自拍杆与三脚架；升旗期间保持安静不喧哗；冬季日出前很冷，带手套与护耳。',
+spots:[
+{id:'ptam-jinshui',name:'金水桥南·城楼全景',lat:39.9062,lng:116.3975,pos:'天安门城楼前金水桥南侧，正对城楼中轴',light:'升旗后 07:40–08:30 晨光柔和；傍晚亮灯也美',lens:'0.5–1× 广角仰拍；人像 2× 收城楼匾额',poses:[
+'中轴站立|人站金水桥正中偏侧，仰拍城楼全貌，人占 1/4',
+'仰拍挥手|蹲低仰拍，人朝镜头挥手，城楼与蓝天同框',
+'侧身回望|侧身走过金水桥回头看镜头，桥栏做引导线'],
+tip:'金水桥禁止停留太久，拍完走人；城楼维修期外观可能有围挡'},
+{id:'ptam-qigan',name:'旗杆北侧·升旗观礼位',lat:39.9068,lng:116.3975,pos:'国旗杆北侧观礼区（按预约时段入场）',light:'升旗前 20 分钟深蓝天空加东方鱼肚白；日出后逆光',lens:'长焦 3–5× 拍旗杆与仪仗队',poses:[
+'举手机拍升旗|侧后方拍人举手机记录，带故事感',
+'剪影等待|日出前压低曝光，拍人群剪影与旗杆',
+'注目国旗|升旗时侧身注目国旗，抓拍庄重瞬间'],
+tip:'升旗期间不要走动喧哗，勿开闪光灯'},
+{id:'ptam-jinianbei',name:'人民英雄纪念碑北侧',lat:39.9082,lng:116.3975,pos:'纪念碑北侧台阶下，正对碑身与天安门',light:'上午顺光，碑体洁白；08:00–09:30 最好',lens:'广角低角仰拍；2× 拍人与碑',poses:[
+'仰拍碑身|机位贴地仰拍，人站左下，碑顶伸向天空',
+'远眺城楼|背对镜头站纪念碑前，望向天安门',
+'侧身回眸|侧身站台阶下回头，碑体做背景'],
+tip:'纪念碑周边警戒区勿越线'},
+{id:'ptam-dongce',name:'广场东侧路·城楼与花篮',lat:39.9075,lng:116.4005,pos:'广场东侧路北段，朝西北望向天安门与广场花篮',light:'清晨日出侧光',lens:'广角收城楼、广场与花篮',poses:[
+'侧逆光行走|沿广场东侧路逆光行走，连拍头发与衣角',
+'张开双臂|人站路中，双臂张开看向城楼，显开阔',
+'蹲姿仰拍|蹲下仰拍人举手，城楼在背景一角'],
+tip:'节日花篮在纪念碑北侧，按现场位置调整'}
+]},
+{id:'mao',name:'毛主席纪念堂',day:2,lat:39.9048,lng:116.3972,time:'1/1 08:00–09:15 · 按当天开放',tip:'纪念堂内严禁拍照、带包与液体；以下均为外围瞻仰区外的机位，着装肃穆、脱帽。',
+spots:[
+{id:'pmao-north',name:'纪念堂北门外围·台阶',lat:39.9055,lng:116.3972,pos:'纪念堂北侧广场外围警戒线外',light:'08:00–09:30 顺光，建筑庄重',lens:'1–2× 平拍，人小建筑全',poses:[
+'肃立侧影|侧身站纪念堂前，双手自然交叠，表情庄重',
+'仰拍廊柱|低角仰拍廊柱与台阶，人占一角',
+'背影仰望|背对镜头抬头看建筑'],
+tip:'进入纪念堂需预约、存包、脱帽；堂内禁止拍照，仅在广场外围拍'},
+{id:'pmao-bei',name:'纪念碑南侧·纪念堂同框',lat:39.9068,lng:116.3972,pos:'人民英雄纪念碑南侧，朝南望向纪念堂',light:'上午侧光',lens:'2–3× 长焦压缩',poses:[
+'中轴对望|站中轴线回头，纪念堂与纪念碑同框',
+'松柏前景|借松柏枝做框，人站前景',
+'侧立回眸|侧身站立回头看镜头'],
+tip:'广场人流大，选人少空隙'},
+{id:'pmao-south',name:'广场南侧·松柏与建筑',lat:39.9038,lng:116.3972,pos:'纪念堂南侧（正阳门方向）绿化带外',light:'下午 15:00 后侧光',lens:'50mm 或 2×',poses:[
+'松柏之间|站松柏之间，借树干做竖线构图',
+'回望中轴|从南往北回望，纪念堂与远处城楼同框',
+'小步慢走|沿广场边线慢走抓拍'],
+tip:'遇活动管控或临时封闭时以现场为准'}
+]},
+{id:'dahuitang',name:'人民大会堂',day:2,lat:39.9038,lng:116.3940,time:'1/1 10:00–11:30 · 外观或预约入内',tip:'参观需按预约场次，外观拍摄为主；国徽与柱廊是核心元素。',
+spots:[
+{id:'prd-east',name:'东门外广场·国徽与柱廊',lat:39.9038,lng:116.3958,pos:'大会堂东门外广场，正对东门柱廊与国徽',light:'10:00–11:30 侧顺光，柱廊立体',lens:'0.5–1× 广角低角仰拍',poses:[
+'柱廊仰拍|人站柱廊台阶下，低角拍人物、一排立柱与国徽',
+'中轴远景|退到广场旗杆旁，人小建筑大',
+'侧身指国徽|侧身抬手指向国徽，仰头看'],
+tip:'警戒线内不能逗留，仅在现场允许区域拍摄'},
+{id:'prd-north',name:'西北角·大礼堂屋檐',lat:39.9045,lng:116.3938,pos:'大会堂北侧或西侧，取大礼堂屋顶与窗格',light:'下午 15:00 后侧逆光',lens:'2× 拍建筑细节',poses:[
+'侧脸仰拍|侧脸朝屋檐仰拍，线条硬朗',
+'行走抓拍|沿建筑外墙走，抬头看屋檐',
+'局部特写|只拍屋檐彩画与人物半身'],
+tip:'外墙玻璃反光，手机避开正午倒影'},
+{id:'prd-west',name:'广场西侧路·傍晚亮灯',lat:39.9030,lng:116.3963,pos:'广场西侧路靠大会堂一侧人行道',light:'日落 16:50–17:20 暖光加建筑灯光',lens:'广角，夜景模式',poses:[
+'亮灯剪影|人物背影站灯下，广场灯光做背景',
+'侧身回望|回头一笑，暖色建筑做背景',
+'借光拍脸|借路灯侧光拍脸，手机点测光在人脸'],
+tip:'长安街沿线管控，勿越线'}
+]},
+{id:'guobo',name:'中国国家博物馆',day:2,lat:39.9050,lng:116.4012,time:'1/1 13:30–16:30 · 以预约场次为准',tip:'馆内禁用闪光灯、三脚架、自拍杆；大件行李先寄存；B1 古代中国人流大，可反向逛（明清到西周）错峰。',
+spots:[
+{id:'pgb-gate',name:'西门/北门·国博招牌',lat:39.9058,lng:116.4008,pos:'博物馆北门外或西门外广场，与「中国国家博物馆」字样合影',light:'13:30–15:00 顺光',lens:'1× 广角，人与门头各占一半',poses:[
+'门牌全景|站招牌一侧，抬起一只手做托住字的借位',
+'向前走抓拍|从门内往外走，回头抓拍，门框做框',
+'仰拍柱廊|低角仰拍柱廊与国博屋顶'],
+tip:'北门是唯一入口，安检队伍旁拍摄，别堵通道'},
+{id:'pgb-hall',name:'西大厅·穹顶与旋转楼梯',lat:39.9050,lng:116.4003,pos:'一层西大厅中央仰拍穹顶，或旋转楼梯中段',light:'室内均匀光，白平衡偏冷',lens:'0.5× 超广角仰拍，竖构图',poses:[
+'穹顶中心|站大厅正中抬头，拍人加穹顶',
+'楼梯螺旋|站旋转楼梯中途仰拍，扶手弧线引导',
+'逆光剪影|背对大厅亮窗，拍人物轮廓'],
+tip:'大厅空旷，注意脚下；别挡通道'},
+{id:'pgb-ding',name:'古代中国·后母戊鼎',lat:39.9051,lng:116.4012,pos:'B1 古代中国商周展厅，后母戊鼎展柜右前方',light:'展柜射灯顶光，避开玻璃反光看侧 30°',lens:'1–2× 靠近玻璃拍',poses:[
+'侧身看鼎|站展柜侧 45°，侧脸看鼎，手轻抬指向纹饰',
+'低角与鼎同框|蹲下让镜头与鼎同高，人只露半身',
+'仰望巨鼎|背对展柜微微仰头，显体量'],
+tip:'禁止触摸玻璃；勿用闪光灯'},
+{id:'pgb-zun',name:'古代中国·四羊方尊',lat:39.9049,lng:116.4012,pos:'B1 商周展厅四羊方尊展柜前',light:'展柜暖射灯，侧光',lens:'2–3× 长焦避玻璃反光',poses:[
+'聚焦局部|人站一侧，镜头对焦羊头，人虚化',
+'侧脸特写|脸部靠近展柜玻璃，侧脸看文物',
+'举手机记录|拍「你用手机拍文物」的侧后方视角'],
+tip:'镜头贴近玻璃可减少倒影'},
+{id:'pgb-coinsim',name:'钱币展·光影走廊',lat:39.9050,lng:116.4015,pos:'B2 古代钱币展厅光影墙与走廊',light:'低照度，慢门可拍剪影',lens:'广角，夜景模式或手动降曝光',poses:[
+'光影剪影|站光影墙前侧身，拍轮廓',
+'慢门人流|固定手机 0.5–1 秒慢门，人物走过成虚影',
+'近距离看钱币|侧身看墙，手不触玻璃'],
+tip:'展厅内保持安静，勿碰展柜'}
+]},
+{id:'qianmen',name:'前门大街·大栅栏',day:2,lat:39.8992,lng:116.3975,time:'1/1 09:15–10:00 · 安检区外',tip:'上午顺光拍箭楼，夜晚亮灯也别有味道；大栅栏与鲜鱼口商铺多，拍前先示意。',
+spots:[
+{id:'pqm-jianlou',name:'正阳门箭楼·五牌楼中轴',lat:39.8996,lng:116.3975,pos:'前门大街北口五牌楼南侧，正对正阳门箭楼',light:'09:00–10:30 顺光；夜景 17:30 后',lens:'0.5–1× 广角，中轴对称',poses:[
+'街中回望|站前门大街中轴回望箭楼，人小景大',
+'侧身仰望|侧身仰头看箭楼，手轻扶牌楼柱',
+'举相机同框|举起相机对着箭楼，摄影师从侧后拍'],
+tip:'前门大街是步行街，可停留但人多礼让'},
+{id:'pqm-dashilan',name:'大栅栏·铁艺牌坊与青砖',lat:39.8984,lng:116.3950,pos:'大栅栏西口铁艺牌坊下，或廊坊二条胡同',light:'上午侧光',lens:'35mm 人文，1×',poses:[
+'牌坊下站|人站牌坊中轴，抬头看匾',
+'胡同回眸|沿廊坊二条巷子走，回头抓拍',
+'门口侧拍|站老字号门框旁，手扶门框'],
+tip:'胡同窄，拍摄礼让居民与游客'},
+{id:'pqm-xianyukou',name:'鲜鱼口·灯笼幌子',lat:39.8990,lng:116.3993,pos:'鲜鱼口美食街入口牌楼与街内红灯笼段',light:'上午顺光或 17:00 后亮灯',lens:'2× 压缩街景',poses:[
+'灯笼下仰头|站灯笼下抬头，侧脸朝光',
+'街口回望|在街口回头，牌楼与幌子做背景',
+'手持小吃|举糖葫芦或小吃看镜头'],
+tip:'小吃店门口拍，不挡道'},
+{id:'pqm-pageone',name:'北京坊 PageOne 三楼·正阳门同框',lat:39.9003,lng:116.3962,pos:'北京坊 PageOne 书店三层落地窗（靠窗消费入座）',light:'16:30–17:30 蓝调，窗外正阳门亮灯',lens:'2× 或 50mm，窗框构图',poses:[
+'窗边剪影|背对窗外站落地窗前，拍轮廓与窗外古楼',
+'窗前阅读|侧坐窗边低头翻书，自然抓拍',
+'回望窗景|肩侧过身回头看窗外，脸在光里'],
+tip:'书店内低声、手机静音；靠窗位需消费'},
+{id:'pqm-dangdang',name:'铛铛车旁',lat:39.8990,lng:116.3975,pos:'前门大街铛铛车轨道旁安全位置',light:'上午顺光',lens:'2× 拍人与车',poses:[
+'车来抓拍|车驶近时侧身回头，等车进入画面',
+'轨道旁侧站|站轨道外侧安全线内，看镜头',
+'与车合影|车停稳后站车头侧方，抬手扶车窗'],
+tip:'车行时保持距离，勿站轨道上'}
+]},
+{id:'tiantan',name:'天坛公园',day:3,lat:39.8822,lng:116.4107,time:'1/2 08:00–10:30 · 东门进',tip:'联票含祈年殿、回音壁、圜丘；9 点后祈年殿正面人最多，先拍正面再去东西配殿与红墙。',
+spots:[
+{id:'ptt-qinian',name:'祈年殿正门广场·对称全景',lat:39.8830,lng:116.4107,pos:'祈年门南侧台阶下，正对三重檐与鎏金宝顶',light:'08:00–09:30 柔光人少；16:30 后暖光',lens:'0.5× 广角低角仰拍，人站侧边留白',poses:[
+'侧边留白|人站画面右侧 1/3，仰拍三重檐与蓝天',
+'中轴居中|站中轴正对殿门，人占下半部',
+'回望祈年门|以祈年门红门框做前景，人站门框边'],
+tip:'广场人多，低角仰拍可把人群挡在画外'},
+{id:'ptt-huangqian',name:'皇乾殿门洞·框景',lat:39.8836,lng:116.4106,pos:'祈年殿北侧皇乾殿正门内向外拍',light:'08:30–10:00 顺光，或 15:00 后侧光',lens:'2–3× 长焦或人像模式',poses:[
+'门洞框人|人站门洞一侧边缘望向祈年殿，门框做框',
+'半身入画|人只占画面 1/3，祈年殿完整嵌入',
+'回眸门内外|人走入门洞时回头看镜头'],
+tip:'门内光线较暗，曝光以祈年殿为准'},
+{id:'ptt-danbi',name:'丹陛桥·中轴纵深',lat:39.8795,lng:116.4106,pos:'丹陛桥中段，朝祈年殿方向',light:'上午顺光，红墙蓝瓦颜色正',lens:'3× 长焦压缩纵深；人沿中轴走抓拍',poses:[
+'中轴行走|沿中轴向前走，摄影师退拍，背景收束到祈年殿',
+'回眸立定|走到一半回头站定，裙摆或大衣旋转',
+'低角贴地|机位贴地，拍人物与大长路'],
+tip:'丹陛桥是通道，别长时间占中轴；可先等空镜'},
+{id:'ptt-huiyinbi',name:'回音壁·弧墙转角',lat:39.8778,lng:116.4108,pos:'皇穹宇东侧回音壁转弯处',light:'10:00 前或 15:00 后，避免顶光',lens:'0.5× 广角收弧线',poses:[
+'弧墙引导|人贴弧墙站立，墙体曲线引向远处',
+'侧身贴墙|侧身贴墙做听回声的动作抓拍',
+'仰拍圆顶|在皇穹宇前仰拍蓝瓦圆顶'],
+tip:'回音壁墙面禁止刻划、拍打'},
+{id:'ptt-yuanqiu',name:'圜丘·天心石同心圆',lat:39.8762,lng:116.4106,pos:'圜丘坛顶层中心天心石，或东南角俯拍',light:'正午顶光显几何，或傍晚暖光',lens:'0.5× 广角俯拍同心圆，竖构图',poses:[
+'中心站立|站天心石正中仰拍，石栏层层展开',
+'台阶俯拍|站台边沿略俯拍人物与同心圆石板',
+'张臂拥天|在天心石张开双臂仰拍'],
+tip:'圜丘台面石栏不可攀坐；中心位需排队'}
+]},
+{id:'yiheyuan',name:'颐和园',day:3,lat:39.9999,lng:116.2755,time:'1/2 13:00–15:30 · 北宫门进',tip:'北宫门进：苏州街到佛香阁、长廊、石舫、十七孔桥；冬季约 15:30–16:10 到南湖岛等「金光穿洞」，看天气与日落。',
+spots:[
+{id:'pyh-shiqikong',name:'十七孔桥·南湖岛金光穿洞',lat:39.9925,lng:116.2808,pos:'南湖岛东侧桥头或昆明湖东堤，朝西拍桥洞',light:'冬至前后 15:30–16:10 金光穿孔；日落剪影',lens:'2–3× 长焦压缩桥洞金光；广角拍全景',poses:[
+'桥头回望|人站桥头侧身回望十七孔桥，桥身做引导线',
+'桥洞金光|逆光拍人物剪影，桥洞成暖金圆框',
+'桥面慢走|在桥面行走抓拍回头，背景是昆明湖'],
+tip:'桥面风大，帽子手套带好；金光穿洞看天气与日落时间'},
+{id:'pyh-tongniu',name:'昆明湖东堤·铜牛望佛香阁',lat:39.9968,lng:116.2765,pos:'东堤铜牛附近湖边，隔湖望万寿山佛香阁',light:'14:00–15:30 侧顺光，湖面蓝',lens:'2–3× 长焦，人与佛香阁同框',poses:[
+'凭栏望阁|侧身倚湖栏，佛香阁在远处上方',
+'柳枝前景|借柳枝做前景，人站湖堤',
+'行走抓拍|沿湖堤走，回眸一笑'],
+tip:'湖堤风大，围巾帽子注意'},
+{id:'pyh-changlang',name:'长廊·透视纵深',lat:39.9983,lng:116.2742,pos:'长廊中段朝一端拍纵深，或选彩画完整的一间',light:'下午侧光从廊外射入，光影斑驳',lens:'50mm 或 2× 压缩长廊；1× 拍彩画',poses:[
+'廊中回眸|走到长廊中段回头，廊柱向远处收拢',
+'倚柱小憩|靠廊柱侧坐，低头看手机或听讲解',
+'彩画同框|人站廊下抬头看梁上彩画'],
+tip:'长廊是通道，拍摄时靠边不挡人'},
+{id:'pyh-foxiang',name:'佛香阁·排云殿前仰拍',lat:39.9992,lng:116.2728,pos:'排云殿前广场或佛香阁台阶下仰拍',light:'14:00–15:30 顺光，琉璃瓦金色',lens:'0.5–1× 广角仰拍',poses:[
+'台阶回望|人站台阶中段回望镜头，佛香阁在上',
+'仰拍登阁|低角拍人向上走，阁楼超出画面',
+'凭栏俯瞰|站平台栏杆边侧身看昆明湖'],
+tip:'登佛香阁需另购票，台阶多注意体力'},
+{id:'pyh-suzhou',name:'苏州街·桥上俯拍',lat:40.0002,lng:116.2732,pos:'北宫门进门后苏州街石桥上，俯拍河道与店铺',light:'13:00–14:30 侧光，店招清晰',lens:'2× 拍人与水街；广角拍全景',poses:[
+'桥上俯拍|人靠桥栏俯看水面，摄影师从侧后拍',
+'回眸倚栏|侧身倚石栏回头看镜头，水街做背景',
+'沿街行走|下桥后沿水街走，摄影师在前方退拍'],
+tip:'苏州街内需另购票，桥上拍免费；冬季商铺可能不开'}
+]},
+{id:'yuanmingyuan',name:'圆明园',day:3,lat:40.0080,lng:116.2980,time:'1/2 15:30–16:45 · 控时短走',tip:'西洋楼景区需购联票；15:30 后光线侧斜，残柱光影更有质感；冬季 16:45 前撤离。',
+spots:[
+{id:'pym-dashuifa',name:'大水法·残柱与蓝天',lat:40.0108,lng:116.2985,pos:'西洋楼景区大水法遗址正前方与西侧',light:'15:30–16:30 侧逆光，石柱轮廓分明',lens:'0.5–1× 广角仰拍；2× 拍人像',poses:[
+'残柱框人|人站石柱拱门中，侧身回望镜头，蓝天做底',
+'仰拍残柱|蹲低仰拍人举手指向石柱，显历史沧桑',
+'背影远望|背对镜头望向遗址，剪影感'],
+tip:'禁止攀爬遗址，围栏外拍摄'},
+{id:'pym-haiyantang',name:'海晏堂·十二生肖兽首基座',lat:40.0107,lng:116.2965,pos:'海晏堂前十二生肖铜首复制像与贝壳石阶',light:'15:30–16:15 侧光',lens:'35–50mm，人与兽首',poses:[
+'兽首旁侧站|侧身站兽首旁，手轻抬指向',
+'石阶坐姿|坐海晏堂前石阶，双腿斜放',
+'背影与废墟|背对镜头望向基座'],
+tip:'人多时等空隙，不触摸也不攀爬复制品'},
+{id:'pym-huanghua',name:'黄花阵·石阵迷宫',lat:40.0106,lng:116.2948,pos:'黄花阵（万花阵）砖石迷宫内或中心亭',light:'15:30–16:30 斜光，石墙纹理明显',lens:'广角在弯道抓拍',poses:[
+'迷宫转角|从墙后探身回头，走廊做引导线',
+'中心亭俯拍|登中心亭俯拍人走迷宫',
+'石墙倚靠|背靠石墙侧站，侧脸看光'],
+tip:'迷宫内窄注意礼让；16:15 后可能停止入场'},
+{id:'pym-fuhai',name:'福海·湖畔芦苇与倒影',lat:40.0074,lng:116.3008,pos:'福海东岸或南岸栈道，取湖面与远处西山',light:'16:00–16:40 日落逆光，芦苇剪影',lens:'2× 长焦压缩湖面；广角拍芦苇',poses:[
+'芦苇前景|借芦苇做前景，人站栈道上',
+'侧影看夕阳|侧身面向夕阳，闭眼享受',
+'慢走抓拍|沿栈道走，衣角飘起'],
+tip:'湖边风大注意保暖；天黑前出园'}
+]},
+{id:'beida',name:'北京大学',day:3,lat:39.9928,lng:116.3100,time:'1/2 16:45–18:00 · 预约或外观',tip:'入校需提前在「参观北大」预约、东侧门刷身份证；未预约可在西门外拍照，校内需预约。以官方规则为准。',
+spots:[
+{id:'pbd-ximen',name:'西门·华表与红门',lat:39.9928,lng:116.3100,pos:'北大西门外或入校后内侧，正对朱红三开大门与华表',light:'16:00–17:00 侧光，红墙金叶',lens:'1× 广角，对称构图',poses:[
+'门匾下站|人站门正中偏侧，抬头看「北京大学」匾额',
+'华表旁侧身|侧身站华表旁，手轻扶石栏',
+'银杏做前景|借门前银杏枝叶做框，人站门洞'],
+tip:'西门是热门点，等人少连拍；入校后出校不能二次进'},
+{id:'pbd-weiming',name:'未名湖·博雅塔倒影',lat:39.9922,lng:116.3080,pos:'未名湖东南岸或石桥附近，拍博雅塔与湖面倒影',light:'16:00–17:00 逆光，湖面金色',lens:'2× 拍塔与倒影；广角拍湖岸',poses:[
+'塔影同框|人站湖边侧身，塔与倒影在画面右上方',
+'石桥远眺|站石桥上回望，手搭石栏',
+'侧脸逆光|侧脸向阳，发丝发光'],
+tip:'湖面冬季结冰，勿上冰面；湖边风大'},
+{id:'pbd-shifang',name:'石舫·湖心岛',lat:39.9918,lng:116.3075,pos:'未名湖石舫及湖心岛附近',light:'16:00–17:00 暖光',lens:'35mm 环境人像',poses:[
+'石舫侧坐|坐石舫边缘侧身看湖',
+'岛上看塔|站湖心岛远望博雅塔',
+'回眸石桥|走石桥时回头看镜头'],
+tip:'不攀爬石舫护栏；保持安静'},
+{id:'pbd-jingyuan',name:'静园草坪·银杏',lat:39.9915,lng:116.3095,pos:'静园草坪四周三合院与银杏树道',light:'16:30–17:15 斜阳，草坪与落叶',lens:'1× 广角，人小景大',poses:[
+'草坪边行走|沿草坪边线走，落叶飞起抓拍',
+'树下仰拍|站银杏树下仰拍，黄叶做背景',
+'石阶坐姿|坐三合院门前石阶，手托腮'],
+tip:'不踩踏草坪；落叶景观保留期勿清扫'}
+]},
+{id:'qinghua',name:'清华大学',day:3,lat:39.9995,lng:116.3260,time:'1/2 16:45–18:00 · 预约或外观',tip:'入校需预约、西门刷身份证；未预约可在二校门外拍照；校内车速快，注意安全。',
+spots:[
+{id:'pqh-erxiao',name:'二校门·清华园牌坊',lat:39.9995,lng:116.3260,pos:'二校门外侧或内侧广场，正对白色大理石牌坊',light:'16:00–17:00 侧光，白门更立体',lens:'1× 广角仰拍；2× 拍人与匾',poses:[
+'牌坊下站|人站中轴偏侧，仰拍牌坊与「清华园」三字',
+'门洞框人|借牌坊门洞做框，人站框内看镜头',
+'侧身走过|从牌坊下走出，回头抓拍'],
+tip:'二校门在校园内，未预约只能在门外远拍'},
+{id:'pqh-dalitang',name:'大礼堂·草坪',lat:39.9998,lng:116.3250,pos:'大礼堂前草坪边（不踩草坪）',light:'16:00–17:00 侧顺光',lens:'1× 广角仰拍',poses:[
+'草坪边远望|人站草坪边线，礼堂做背景',
+'回眸远眺|回头看向大礼堂',
+'抬手遮阳|举文件夹或手遮阳看礼堂'],
+tip:'不踩草坪、不进教学区'},
+{id:'pqh-xuetang',name:'清华学堂·青砖红窗',lat:39.9993,lng:116.3243,pos:'清华学堂前，取青砖墙面与红窗',light:'16:30 后斜阳照在青砖上',lens:'2× 拍人像，青砖墙做背景',poses:[
+'红窗旁侧站|侧身站红窗旁，仰头看窗',
+'回廊慢走|沿学堂外廊走，回头抓拍',
+'书本道具|手持书或笔记本，背靠砖墙'],
+tip:'教学区勿入内；窗外拍摄保持安静'},
+{id:'pqh-shuimu',name:'水木清华·荷塘亭',lat:40.0006,lng:116.3244,pos:'水木清华荷塘边与自清亭',light:'16:00–17:00 柔光',lens:'1–2×',poses:[
+'荷塘栏杆|侧倚栏杆看水，亭子做背景',
+'廊桥回眸|走小桥时回头看镜头',
+'亭下坐姿|坐自清亭边石凳，手捧水杯'],
+tip:'冬季残荷别有味道，路面湿滑注意'}
+]},
+{id:'birdnest',name:'鸟巢 / 水立方',day:4,lat:39.9925,lng:116.3905,time:'1/3 16:00–17:00 · 仅时间充裕时可选',tip:'鸟巢水立方 18:00 后亮灯最出片；1/3 要赶高铁返程，建议只拍日景外景，控制 1 小时内。',
+spots:[
+{id:'pbn-niaochao',name:'鸟巢·南广场仰拍',lat:39.9910,lng:116.3912,pos:'鸟巢南广场或东南角，仰拍钢结构与红色看台',light:'16:00–17:00 侧光；夜间亮灯',lens:'0.5–1× 广角仰拍',poses:[
+'低角仰拍|蹲低拍人张开双臂，钢网铺满头顶',
+'侧身回望|侧身站广场，鸟巢做背景',
+'抓拍跳跃|连拍人物跳起瞬间，显活力'],
+tip:'广场风大；有活动时围栏多，选外围'},
+{id:'pbn-shuilifang',name:'水立方·气泡膜',lat:39.9939,lng:116.3870,pos:'水立方西侧或南侧广场，取蓝色气泡外墙',light:'16:00–17:00 侧光；夜间蓝色灯光',lens:'1× 广角，竖构图',poses:[
+'贴墙站|侧身贴气泡膜，回头看镜头',
+'手指气泡|伸手轻触墙面气泡，拍特写',
+'广场远拍|退到广场中，人小建筑大'],
+tip:'贴墙拍摄勿倚靠'},
+{id:'pbn-ta',name:'奥林匹克塔·广场远景',lat:39.9917,lng:116.3890,pos:'奥林匹克中心区中轴广场，朝北拍奥林匹克塔',light:'16:30–17:00 逆光剪影',lens:'2× 拍人与塔',poses:[
+'剪影望塔|背对夕阳，塔在画面正中',
+'托举塔尖|借位拍手托塔',
+'回眸广场|回头站定，广场线条延伸'],
+tip:'广场空旷风大，注意帽子'},
+{id:'pbn-longxing',name:'龙形水系·鸟巢倒影',lat:39.9925,lng:116.3940,pos:'鸟巢东侧龙形水系岸边（体育场南路往东约 200 米）',light:'日落 16:40–17:10 水面倒影',lens:'广角收倒影',poses:[
+'水边剪影|人站岸边侧身看鸟巢',
+'低角贴水面|手机贴近水面拍倒影',
+'沿水行走|沿水岸走拍回眸'],
+tip:'护栏勿翻越，冬季注意防滑'}
+]},
+{id:'badaling',name:'八达岭长城',day:4,lat:40.3560,lng:116.0160,time:'1/3 07:30–12:30 · 高铁/市郊铁路 + 接驳',inset:1,tip:'好汉碑在南四楼，好汉石在北四楼，好汉坡在北八楼；10 点后旅行团集中，尽量 8 点前入园。北线陡，手套与防滑鞋必备。',
+spots:[
+{id:'pbdl-bei8',name:'北八楼·好汉坡',lat:40.3586,lng:116.0128,pos:'北八楼好汉坡石碑旁与二楼观景台',light:'08:00–09:30 顺光，山脊层次清楚；16:00 后夕阳',lens:'1× 广角，人与蜿蜒长城',poses:[
+'石碑打卡|站好汉坡石碑旁，一手扶碑一手挥手',
+'台阶回望|站高一级台阶回头，长城在身后蜿蜒',
+'举臂欢呼|低角仰拍，双臂高举，气势足'],
+tip:'坡陡人多，别在台阶中间久留；排队等石碑位'},
+{id:'pbdl-bei4',name:'北四楼·好汉石',lat:40.3552,lng:116.0163,pos:'北四楼广场东侧好汉石前，背景北五到北八楼延伸',light:'08:00–09:30 顺光',lens:'1× 广角；2× 拍人与垛口',poses:[
+'侧身倚城|侧身靠垛口，远处长城延伸',
+'坐台阶|坐敌楼台阶，双腿斜放',
+'回眸|背对城墙走，回头看镜头'],
+tip:'北四楼是休息区，人比南线少；风大'},
+{id:'pbdl-nan4',name:'南四楼·好汉碑',lat:40.3522,lng:116.0186,pos:'南四楼广场中央「不到长城非好汉」石碑，南段长城为背景',light:'09:00–10:30 顺光；15:00 后侧光',lens:'1× 广角，人与碑及城墙',poses:[
+'张开双臂|站碑前张开双手面向长城，像拥抱长城',
+'仰拍碑与敌楼|低角仰拍人站碑旁，敌楼做背景',
+'侧身远眺|侧身远望南段城墙，手搭额头遮阳'],
+tip:'地面缆车可直达南四楼，省去 30 分钟爬坡'},
+{id:'pbdl-nan7',name:'南七楼·城台回望',lat:40.3498,lng:116.0192,pos:'南七楼城台，回望南四、南五、南六楼同框',light:'09:00–11:00 顺光，或 15:30 后斜光',lens:'2× 长焦压缩三座城楼',poses:[
+'城台回眸|侧身站垛口回望，一串城楼延伸',
+'扶垛远眺|双手扶垛口看远方',
+'慢走抓拍|沿城台走，大衣或围巾飘起'],
+tip:'南段人少，徒步原路返回；注意脚下台阶'},
+{id:'pbdl-jianchuang',name:'箭窗框景·南二楼',lat:40.3530,lng:116.0178,pos:'南二楼敌楼箭窗内侧向外拍，或以箭窗为前景',light:'09:00–10:00 侧光，箭窗形成暗框',lens:'1–2×，窗洞框人',poses:[
+'窗中看山|站箭窗后侧脸看窗外山脊',
+'画中画|借箭窗做框，人只露上半身',
+'窗边倚靠|侧身靠窗洞内壁，看向镜头'],
+tip:'敌楼内窄，人多时排队；不要攀坐窗台'}
+]}
+];
+
+SITES.forEach(s=>s.spots.forEach((p,i)=>{p.siteId=s.id;p.siteName=s.name;p.day=s.day;p.sn=i+1;}));
+const siteById=Object.fromEntries(SITES.map(s=>[s.id,s]));
+const allSpots=[];SITES.forEach(s=>s.spots.forEach(p=>allSpots.push(p)));
+const spotById=Object.fromEntries(allSpots.map(p=>[p.id,p]));
+const $=q=>document.querySelector(q);
+let filterDay=-1,curSite='gugong',curSpot='pgg-wumen',autoVoice=true;
+let tmapReady=false,tmapMap=null,tmapSites=null,tmapSpots=null,tmapLines=null,tmapMe=null;
+let myPos=null,locWatchId=null,simMode=false,lastAutoId='',lastAutoAt=0,manualLockUntil=0;
+let shot=new Set();
+try{shot=new Set(JSON.parse(localStorage.getItem('bj-photo-shot')||'[]'));}catch(e){}
+
+function dist(a,b){const R=6371000,r=Math.PI/180;const dLat=(b.lat-a.lat)*r,dLng=(b.lng-a.lng)*r;
+const x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)));}
+function pinIcon(color,label,size){const s=size||34;const t=String(label||'').slice(0,3);
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+s+'" height="'+(s*1.28)+'" viewBox="0 0 34 44"><path d="M17 1C8.2 1 1 8.2 1 17c0 11.7 16 26 16 26s16-14.3 16-26C33 8.2 25.8 1 17 1z" fill="'+color+'" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.5" r="11.5" fill="#fff" fill-opacity=".92"/><text x="17" y="21" text-anchor="middle" font-size="'+(t.length>2?9:12)+'" font-weight="700" font-family="sans-serif" fill="#183247">'+t+'</text></svg>';
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+function dotIcon(){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#2564eb" stroke="#fff" stroke-width="3"/></svg>');}
+
+function renderControls(){
+const ss=$('#simSite');ss.innerHTML=SITES.map(s=>'<option value="'+s.id+'">'+dayNames[s.day]+' · '+s.name+'</option>').join('');
+ss.onchange=()=>fillSimSpots();
+fillSimSpots();
+$('#simBtn').onclick=()=>{const sid=ss.value,sp=$('#simSpot').value;simulate(sid,sp||null);};
+$('#dayTabs').innerHTML=dayNames.map((n,i)=>'<button class="tab'+(i===filterDay?' on':'')+'" data-d="'+i+'">'+n+'</button>').join('');
+$('#dayTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{filterDay=Number(b.dataset.d);renderControls();renderSiteCards();updateMap();});
+$('#mapTabs').innerHTML=dayNames.map((n,i)=>'<button class="tab'+(i===filterDay?' on':'')+'" data-d="'+i+'">'+(i===0?'全部':dayNames[i].split(' ')[1])+'</button>').join('');
+$('#mapTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{filterDay=Number(b.dataset.d);renderControls();renderSiteCards();updateMap();});
+$('#mapLegend').innerHTML='<span><i style="background:#2564eb"></i>我的定位</span>'+dayColors.slice(1).map((c,i)=>'<span><i style="background:'+c+'"></i>'+dayNames[i+1].split(' ')[1]+'</span>').join('')+'<span><i style="background:#c84b4b"></i>当前机位</span>';
+}
+function fillSimSpots(){const s=siteById[$('#simSite').value]||SITES[0];
+$('#simSpot').innerHTML='<option value="">自动选 1 号机位</option>'+s.spots.map(p=>'<option value="'+p.id+'">'+p.sn+'. '+p.name+'</option>').join('');}
+function siteDone(s){return s.spots.some(p=>shot.has(p.id));}
+function renderSiteCards(){
+const list=filterDay<0?SITES:SITES.filter(s=>s.day===filterDay);
+$('#siteGrid').innerHTML=list.map(s=>'<button class="siteCard'+(s.id===curSite?' on':'')+'" data-s="'+s.id+'"><b>'+s.name+(siteDone(s)?' ✓':'')+'</b><span>'+s.spots.length+' 个机位 · '+dayNames[s.day]+'</span></button>').join('');
+$('#siteGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{manualLockUntil=Date.now()+20000;selectSite(b.dataset.s,false);});
+}
+function curSpotObj(){return spotById[curSpot]||siteById[curSite].spots[0];}
+function splitSentences(t){return t.match(/[^。！？；]+[。！？；]?/g)||[t];}
+function spotTalk(site,sp){
+const ps=sp.poses.map((x,i)=>'第'+(i+1)+'个姿势，'+x.replace('|','：')+'。').join('');
+return site.name+'，'+sp.name+'。最佳站位：'+sp.pos+'。光线时段：'+sp.light+'。镜头构图：'+sp.lens+'。三个姿势样本：'+ps+'避坑提示：'+sp.tip+'。';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderPanel(autoSpeak){
+stopSpeech();
+const site=siteById[curSite];let sp=curSpotObj();curSpot=sp.id;
+const idx=site.spots.indexOf(sp);
+$('#pTitle').textContent=site.name+' · '+sp.name;
+$('#pBadges').innerHTML=['<span class="badge">'+dayNames[site.day]+'</span>','<span class="badge gold">机位 '+(idx+1)+' / '+site.spots.length+'</span>','<span class="badge green">'+sp.light.split(/[，,；;（(]/)[0]+'</span>',shot.has(sp.id)?'<span class="badge gray">✓ 已拍</span>':'<span class="badge gray">待拍</span>'].join('');
+$('#pMeta').textContent='行程：'+site.time+' · 拍摄总览：'+site.tip;
+$('#spotRow').innerHTML=site.spots.map((p,i)=>'<button class="subChip'+(p.id===sp.id?' on':'')+(shot.has(p.id)?' done':'')+'" data-sp="'+p.id+'">'+(i+1)+'. '+esc(p.name)+'</button>').join('');
+$('#spotRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{manualLockUntil=Date.now()+20000;selectSpot(site.id,b.dataset.sp,false);});
+$('#spotInfo').innerHTML='<div class="infoBox"><b>站位 · WHERE</b><span>'+esc(sp.pos)+'</span></div><div class="infoBox"><b>光线时段 · LIGHT</b><span>'+esc(sp.light)+'</span></div><div class="infoBox"><b>镜头构图 · LENS</b><span>'+esc(sp.lens)+'</span></div>';
+const poses=sp.poses.map(x=>{const i=x.indexOf('|');return [x.slice(0,i),x.slice(i+1)];});
+$('#poseList').innerHTML=poses.map((p,i)=>'<div class="poseCard"><div class="pH"><span class="no">'+(i+1)+'</span><b>'+esc(p[0])+'</b></div><p>'+esc(p[1])+'</p></div>').join('');
+$('#poseCount').textContent='本机位 '+poses.length+' 个 · 共 '+allSpots.length+' 个机位 / '+allSpots.reduce((a,s)=>a+s.poses.length,0)+' 条';
+$('#pTip').innerHTML='<b>机位提示：</b>'+esc(sp.tip)+'<br><b>该景点提醒：</b>'+esc(site.tip);
+const navQ=site.name+' '+sp.name;
+$('#pNav').style.display='inline-block';
+$('#pNav').href='https://uri.amap.com/search?keyword='+encodeURIComponent(navQ)+'&city=北京';
+$('#doneBtn').textContent=shot.has(sp.id)?'✓ 已拍（点击取消）':'标记已拍';
+$('#doneBtn').onclick=()=>{if(shot.has(sp.id))shot.delete(sp.id);else shot.add(sp.id);try{localStorage.setItem('bj-photo-shot',JSON.stringify([...shot]));}catch(e){}const keep=curSpot;renderPanel(false);curSpot=keep;renderSiteCards();};
+const talk=spotTalk(site,sp),sents=splitSentences(talk);
+$('#pScript').innerHTML=sents.map((s,i)=>'<span class="s" data-i="'+i+'">'+esc(s)+'</span>').join('');
+$('#scriptLabel').textContent='朗读正文（'+sents.length+' 句 · 含 3 个姿势样本）';
+$('#speechState').textContent='';
+renderSiteCards();
+if(autoSpeak&&autoVoice)speak();
+}
+function selectSite(id,auto,spotId){curSite=id;const s=siteById[id];curSpot=spotId||s.spots[0].id;renderPanel(false);updateMap();if(auto&&autoVoice)speak();}
+function selectSpot(sid,spId,auto){curSite=sid;curSpot=spId;renderPanel(false);updateMap();if(auto&&autoVoice)speak();}
+function currentTalk(){const site=siteById[curSite];return spotTalk(site,curSpotObj());}
+
+let spQueue=[],spIdx=0,spActive=false,spPaused=false;
+function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];return vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;}catch(e){return null;}}
+function speak(){speakNow();}
+function speakNow(){
+if(typeof speechSynthesis==='undefined'){$('#speechState').textContent='当前浏览器不支持语音合成，可阅读文字';return;}
+speechSynthesis.cancel();
+spQueue=splitSentences(currentTalk());spIdx=0;spActive=true;spPaused=false;
+$('#playBtn').textContent='▶ 重新朗读';$('#playBtn').classList.add('playing');$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;
+nextSentence();
+}
+function nextSentence(){
+if(!spActive||spIdx>=spQueue.length){stopSpeech();$('#speechState').textContent='朗读完毕';return;}
+$('#pScript').querySelectorAll('.s').forEach((el,i)=>{el.classList.toggle('reading',i===spIdx);el.classList.toggle('read',i<spIdx);});
+try{const u=new SpeechSynthesisUtterance(spQueue[spIdx]);u.lang='zh-CN';u.rate=Number($('#rateSel').value)||1;u.pitch=1;const v=pickVoice();if(v)u.voice=v;
+u.onend=()=>{if(spActive&&!spPaused){spIdx++;nextSentence();}};
+u.onerror=()=>{if(spActive&&!spPaused){spIdx++;nextSentence();}};
+var curIdx=spIdx,curLen=spQueue.length;speechSynthesis.speak(u);if(spActive&&spIdx===curIdx&&spQueue.length===curLen)$('#speechState').textContent='正在朗读 '+(curIdx+1)+'/'+curLen;
+}catch(e){stopSpeech();$('#speechState').textContent='语音启动失败，请点击页面后重试';}
+}
+function stopSpeech(){spActive=false;spPaused=false;try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}
+const p=$('#playBtn'),pa=$('#pauseBtn'),st=$('#stopBtn');if(p)p.classList.remove('playing');if(pa)pa.disabled=true;if(st)st.disabled=true;
+const s=$('#pScript');if(s)s.querySelectorAll('.s').forEach(el=>el.classList.remove('reading'));}
+$('#playBtn').onclick=()=>{if(typeof speechSynthesis==='undefined'){$('#speechState').textContent='当前浏览器不支持语音合成';return;}speakNow();};
+$('#pauseBtn').onclick=()=>{
+if(!spActive)return;
+if(!spPaused){spPaused=true;try{speechSynthesis.pause();}catch(e){}$('#pauseBtn').textContent='继续';$('#speechState').textContent='已暂停';}
+else{spPaused=false;try{speechSynthesis.resume();}catch(e){}$('#pauseBtn').textContent='暂停';$('#speechState').textContent='继续朗读';}
+};
+$('#stopBtn').onclick=()=>{stopSpeech();$('#speechState').textContent='已停止';$('#pauseBtn').textContent='暂停';};
+$('#rateSel').onchange=()=>{if(spActive){const cur=spIdx;stopSpeech();spQueue=splitSentences(currentTalk());spIdx=cur;spActive=true;$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;nextSentence();}};
+
+function setGpsUI(cls,title,sub){const d=$('#gpsDot');d.className='gpsDot'+(cls?' '+cls:'');$('#gpsTitle').textContent=title;$('#gpsSub').textContent=sub;}
+$('#locBtn').onclick=()=>{if(locWatchId!==null){stopLoc();return;}startLoc();};
+$('#autoVoiceBtn').onclick=()=>{autoVoice=!autoVoice;$('#autoVoiceBtn').classList.toggle('active',autoVoice);$('#autoVoiceBtn').textContent='到达自动播报：'+(autoVoice?'开':'关');};
+function startLoc(){
+if(!navigator.geolocation){setGpsUI('err','浏览器不支持定位','可改用上方「模拟到达」体验自动切换机位');return;}
+simMode=false;setGpsUI('','定位中…','正在获取位置，请允许浏览器使用定位服务');
+$('#locBtn').textContent='关闭定位';
+locWatchId=navigator.geolocation.watchPosition(p=>{
+myPos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||0};
+setGpsUI('on','定位已开启',simMode?'当前为模拟位置':'精度约 '+Math.round(myPos.acc)+' 米 · 走到景点或机位附近会自动切换');
+updateMeMarker();autoDetect();
+},e=>{setGpsUI('err','定位失败','原因：'+(e.code===1?'未授权定位权限':e.code===2?'无法获取位置':'定位超时')+'；可用「模拟到达」体验');},
+{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+}
+function stopLoc(){if(locWatchId!==null){navigator.geolocation.clearWatch(locWatchId);locWatchId=null;}$('#locBtn').textContent='开启定位找机位';setGpsUI('','定位已关闭','重新开启或改用模拟到达');}
+function simulate(siteId,spotId){
+const s=siteById[siteId],p=spotId?spotById[spotId]:s.spots[0];
+myPos={lat:p.lat,lng:p.lng,acc:0};simMode=true;
+setGpsUI('on','模拟到达：'+(spotId?p.name:s.name),'已模拟到达坐标，正按真实定位逻辑识别最近机位');
+updateMeMarker();lastAutoId=(spotId?'P:':'G:')+p.id;lastAutoAt=Date.now();
+if(spotId)selectSpot(siteId,spotId,true);else selectSite(siteId,true);
+}
+function autoDetect(force){
+if(!myPos)return;
+if(!force&&Date.now()<manualLockUntil)return;
+let bestSp=null,bd=1e9;allSpots.forEach(p=>{const d=dist(myPos,p);if(d<bd){bd=d;bestSp=p;}});
+let bestSite=null,sd=1e9;SITES.forEach(s=>{const d=dist(myPos,s);if(d<sd){sd=d;bestSite=s;}});
+if(bestSp&&bd<=80&&myPos.acc<=150){
+if(bestSp.id===curSpot&&!force)return;
+const tid='P:'+bestSp.id,now=Date.now();
+if(!force&&tid===lastAutoId&&now-lastAutoAt<60000)return;
+lastAutoId=tid;lastAutoAt=now;
+setGpsUI('on',(simMode?'模拟定位':'定位触发')+' · '+bestSp.siteName+' · '+bestSp.name,'已进入机位约 '+Math.round(bd)+' 米，自动切换该机位与姿势样本');
+selectSpot(bestSp.siteId,bestSp.id,true);return;
+}
+if(bestSite&&sd<=260){
+if(bestSite.id===curSite&&!force)return;
+const tid='G:'+bestSite.id,now=Date.now();
+if(!force&&tid===lastAutoId&&now-lastAutoAt<90000)return;
+lastAutoId=tid;lastAutoAt=now;
+setGpsUI('on',(simMode?'模拟定位':'定位触发')+' · '+bestSite.name,'已进入景点约 '+Math.round(sd)+' 米，默认展示 1 号机位');
+selectSite(bestSite.id,true);
+}
+}
+function updateMeMarker(){if(!tmapReady||!tmapMe||!myPos)return;tmapMe.setGeometries([{id:'me',styleId:'me',position:new TMap.LatLng(myPos.lat,myPos.lng)}]);}
+
+function initTencentMap(){
+const key=TENCENT_MAP_KEY;
+if(!key||key.indexOf('Please apply')===0||key.indexOf('__KEY')===0){showFallback('未配置腾讯地图 Key，已切换为示意图；机位、姿势与定位识别不受影响。');return;}
+const sc=document.createElement('script');sc.src='https://map.qq.com/api/gljs?v=1.exp&key='+encodeURIComponent(key);
+sc.onload=()=>{if(window.TMap&&TMap.Map){onTMapReady();}else showFallback('地图 SDK 加载异常，已切换为示意图');};
+sc.onerror=()=>showFallback('地图底图加载失败，已切换为示意图；机位与姿势仍可正常查看');
+document.body.appendChild(sc);
+}
+function showFallback(msg){$('#mapKeyNotice').style.display='block';$('#mapKeyNotice').textContent=msg;$('#tmapBox').style.display='none';$('#mapSvg').style.display='block';drawSvg();}
+function onTMapReady(){
+tmapReady=true;$('#tmapBox').style.display='block';$('#mapSvg').style.display='none';$('#mapKeyNotice').style.display='none';
+tmapMap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.945,116.37),zoom:11});
+const styles={me:new TMap.MarkerStyle({width:24,height:24,anchor:{x:12,y:12},src:dotIcon()})};
+SITES.forEach((s,i)=>{styles['site'+i]=new TMap.MarkerStyle({width:36,height:46,anchor:{x:18,y:44},src:pinIcon(dayColors[s.day],String(i+1))});});
+for(let j=0;j<8;j++){styles['sp'+j]=new TMap.MarkerStyle({width:30,height:38,anchor:{x:15,y:36},src:pinIcon('#1f5a73',String(j+1),30)});styles['spOn'+j]=new TMap.MarkerStyle({width:30,height:38,anchor:{x:15,y:36},src:pinIcon('#c84b4b',String(j+1),30)});}
+tmapSites=new TMap.MultiMarker({map:tmapMap,styles:styles,geometries:[]});
+tmapSpots=new TMap.MultiMarker({map:tmapMap,styles:styles,geometries:[]});
+tmapMe=new TMap.MultiMarker({map:tmapMap,styles:styles,geometries:[]});
+tmapLines=new TMap.MultiPolyline({map:tmapMap,styles:{route:new TMap.PolylineStyle({color:'#1f5a73',width:3,borderWidth:0,dashArray:[7,5],lineCap:'round'})},geometries:[]});
+tmapSites.on('click',e=>{if(e&&e.geometry&&e.geometry.id){manualLockUntil=Date.now()+20000;selectSite(e.geometry.id,false);}});
+tmapSpots.on('click',e=>{if(e&&e.geometry&&e.geometry.id){manualLockUntil=Date.now()+20000;selectSpot(curSite,e.geometry.id,false);}});
+updateMap();
+}
+function updateMap(){
+if(!tmapReady){drawSvg();return;}
+const list=filterDay<0?SITES:SITES.filter(s=>s.day===filterDay);
+const cur=siteById[curSite];
+tmapSites.setGeometries(list.map(s=>({id:s.id,styleId:'site'+SITES.indexOf(s),position:new TMap.LatLng(s.lat,s.lng),content:s.name})));
+const spList=(filterDay<0||filterDay===cur.day)?cur.spots:[];
+tmapSpots.setGeometries(spList.map((p,j)=>({id:p.id,styleId:(curSpot===p.id?'spOn':'sp')+j,position:new TMap.LatLng(p.lat,p.lng),content:p.name})));
+tmapLines.setGeometries(spList.length>1?[{id:'spline',styleId:'route',paths:spList.map(p=>new TMap.LatLng(p.lat,p.lng))}]:[]);
+const pts=[...list,...spList,...(myPos?[myPos]:[])];
+const lats=pts.map(p=>p.lat),lngs=pts.map(p=>p.lng);
+if(lats.length){try{tmapMap.fitBounds(new TMap.LatLngBounds(new TMap.LatLng(Math.min(...lats),Math.min(...lngs)),new TMap.LatLng(Math.max(...lats),Math.max(...lngs))));}catch(e){}}
+updateMeMarker();
+}
+function drawSvg(){
+const W=680,H=460,pad=28,main=SITES.filter(s=>!s.inset);
+const minLng=116.25,maxLng=116.45,minLat=39.85,maxLat=40.06;
+const pt=(s)=>[pad+(s.lng-minLng)/(maxLng-minLng)*(W-2*pad-120),pad+(maxLat-s.lat)/(maxLat-minLat)*(H-2*pad)];
+let svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><rect width="'+W+'" height="'+H+'" fill="#eef4f6"/>';
+[0.25,0.5,0.75].forEach(k=>{svg+='<line x1="'+(pad+k*(W-2*pad-120))+'" y1="0" x2="'+(pad+k*(W-2*pad-120))+'" y2="'+H+'" stroke="#dbe7ec"/><line x1="0" y1="'+(pad+k*(H-2*pad))+'" x2="'+W+'" y2="'+(pad+k*(H-2*pad))+'" stroke="#dbe7ec"/>';});
+svg+='<text x="14" y="20" font-size="11" fill="#657887">GCJ-02 相对方位示意图（非实际比例）</text>';
+const cur=siteById[curSite];
+cur.spots.forEach((p,j)=>{if(filterDay>=0&&cur.day!==filterDay)return;const [x,y]=pt(p);svg+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="'+(p.id===curSpot?'#c84b4b':'#1f5a73')+'" stroke="#fff" stroke-width="2"/>';});
+main.forEach((s,i)=>{if(filterDay>=0&&s.day!==filterDay)return;const [x,y]=pt(s);
+svg+='<circle data-s="'+s.id+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="10" fill="'+dayColors[s.day]+'" stroke="#fff" stroke-width="2" style="cursor:pointer"/>'+
+'<text data-s="'+s.id+'" x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" style="cursor:pointer">'+(i+1)+'</text>'+
+'<text data-s="'+s.id+'" x="'+(x+13).toFixed(1)+'" y="'+(y+3).toFixed(1)+'" font-size="11" fill="#183247" style="cursor:pointer">'+s.name+'</text>';});
+const bad=SITES.find(s=>s.inset);
+if(bad&&(filterDay<0||bad.day===filterDay)){svg+='<rect x="540" y="20" width="128" height="96" rx="10" fill="#fff" stroke="#c9d8de"/><text x="604" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#183247">八达岭方向</text><circle cx="604" cy="78" r="10" fill="'+dayColors[4]+'" stroke="#fff" stroke-width="2"/><text x="604" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">长</text><text x="604" y="104" text-anchor="middle" font-size="10" fill="#657887">西北约 60 km</text>';}
+svg+='</svg>';
+$('#mapSvg').innerHTML=svg;
+$('#mapSvg').querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{manualLockUntil=Date.now()+20000;selectSite(el.getAttribute('data-s'),false);});
+}
+
+renderControls();renderSiteCards();renderPanel(false);initTencentMap();
+</script>
+<script src="app.js" defer></script>
+</body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>北京跨年 · 每日美食方位图</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>北京跨年 · 每日美食方位图</title>
 <style>
 :root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
@@ -61,7 +61,7 @@ select{min-height:42px;width:100%;padding:0 12px;border:1px solid #cbd9e0;border
  .tmapContainer{height:340px}.mapHead{align-items:flex-start}.stickyBar{display:flex}
  .foodGrid{grid-template-columns:1fr}.dayHead h2{font-size:16px}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="app.css"></head><body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027 · FOOD ATLAS</small><h1>每日美食方位图</h1><p>沿着 5 天行程路线，把早餐、午餐、晚餐与顺路加餐一网打尽。</p></header>
 <main class="wrap">
 <div class="navTop"><a href="index.html">← 返回行程路线图</a><a href="guide.html">景点智能讲解地图</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
@@ -326,4 +326,5 @@ document.querySelector('#daySel').onchange=e=>setDay(Number(e.target.value));
 document.querySelector('#slotSel').onchange=e=>{fSlot=e.target.value;renderControls();renderPlan();updateMap();};
 document.querySelector('#mustBtn').onclick=()=>{fMust=!fMust;document.querySelector('#mustBtn').classList.toggle('on',fMust);renderPlan();updateMap();};
 renderControls();renderMust();renderPlan();updateMap();
-</script></body></html>
+</script><script src="app.js" defer></script>
+</body></html>
