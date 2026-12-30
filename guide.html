@@ -69,7 +69,7 @@ header{padding:24px 16px 30px}header h1{font-size:28px}.wrap{padding:0 10px 90px
 .tmapContainer{height:350px}.simRow{grid-template-columns:1fr}.statusCard{gap:8px}.script{font-size:15px;line-height:1.95}
 .stickyBar{display:flex}.player{gap:6px}.playBtn{min-width:92px}
 }
-</style><link rel="stylesheet" href="app.css"></head>
+</style><link rel="stylesheet" href="app.css?v=20261231a"></head>
 <body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027 · SMART GUIDE</small><h1>景点智能讲解地图</h1><p>走到哪儿讲到哪儿：定位自动识别景点与殿宇，专业图文 + 中文语音随行。</p></header>
 <main class="wrap">
@@ -526,6 +526,13 @@ if(!tmapReady||!tmapMe||!myPos)return;
 tmapMe.setGeometries([{id:'me',styleId:'me',position:new TMap.LatLng(myPos.lat,myPos.lng)}]);
 }
 
+window.addEventListener('app:locate',function(e){
+const d=e.detail;if(!d||!tmapReady||!tmapMap)return;
+myPos={lat:d.lat,lng:d.lng,acc:d.acc||0};updateMeMarker();
+tmapMap.setCenter(new TMap.LatLng(myPos.lat,myPos.lng));tmapMap.setZoom(16);
+setGpsUI('on','定位已更新','地图已放大到你的当前位置 · 精度约 '+Math.round(myPos.acc)+' 米');
+d.handled=true;
+});
 function initTencentMap(){
 const key=TENCENT_MAP_KEY;
 if(!key||key.indexOf('Please apply')===0){showFallback('未配置腾讯地图 Key，已切换为示意图；讲解、定位识别与语音功能不受影响。');return;}
@@ -581,5 +588,5 @@ $('#mapSvg').querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{manualLock
 }
 
 renderControls();renderSiteCards();renderGuide(false);initTencentMap();
-</script><script src="app.js" defer></script>
+</script><script src="app.js?v=20261231a" defer></script>
 </body></html>

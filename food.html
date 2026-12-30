@@ -61,7 +61,7 @@ select{min-height:42px;width:100%;padding:0 12px;border:1px solid #cbd9e0;border
  .tmapContainer{height:340px}.mapHead{align-items:flex-start}.stickyBar{display:flex}
  .foodGrid{grid-template-columns:1fr}.dayHead h2{font-size:16px}
 }
-</style><link rel="stylesheet" href="app.css"></head><body>
+</style><link rel="stylesheet" href="app.css?v=20261231a"></head><body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027 · FOOD ATLAS</small><h1>每日美食方位图</h1><p>沿着 5 天行程路线，把早餐、午餐、晚餐与顺路加餐一网打尽。</p></header>
 <main class="wrap">
 <div class="navTop"><a href="index.html">← 返回行程路线图</a><a href="guide.html">景点智能讲解地图</a><a href="photo.html">人像机位地图</a><a href="memo.html">临时备忘</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
@@ -172,7 +172,7 @@ const slotNotes={
 4:{早餐:'打包或车站快速解决',午餐:'景区简餐 + 自带补给，13:15 准时撤',晚餐:'17:30 前进南站候车',夜宵:'返程车上，不再安排'}
 };
 
-let fDay=-1,fSlot='all',fMust=false,activeSpot=null,tmap=null,tmapMarkers=null,tmapLines=null,tmapTripMarkers=null,tmapTripLines=null,tmapReady=false;
+let fDay=-1,fSlot='all',fMust=false,activeSpot=null,tmap=null,tmapMarkers=null,tmapLines=null,tmapTripMarkers=null,tmapTripLines=null,tmapMe=null,tmapReady=false;
 const mapUrl=q=>'https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&city=北京';
 const byId=Object.fromEntries(foodSpots.map(s=>[s.id,s]));
 // 同片区相距仅数十米的点位做轻微错位，避免标记重叠；导航仍按真实店名搜索
@@ -271,6 +271,13 @@ document.querySelectorAll('#mapSvg .fs').forEach(g=>g.onclick=()=>selectSpot(g.d
 function pinIcon(c,letter){
 return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 1C8.7 1 2 7.7 2 16c0 10.5 15 26 15 26s15-15.5 15-26C32 7.7 25.3 1 17 1Z" fill="'+c+'" stroke="#ffffff" stroke-width="2.5"/><text x="17" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" font-family="Arial">'+letter+'</text></svg>');
 }
+const meIcon=()=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#2f80ed" fill-opacity=".2"/><circle cx="13" cy="13" r="6.5" fill="#2f80ed" stroke="#fff" stroke-width="2.5"/></svg>');
+window.addEventListener('app:locate',function(e){
+const d=e.detail;if(!d||!tmapReady||!tmap)return;
+const ll=new TMap.LatLng(d.lat,d.lng);
+if(tmapMe)tmapMe.setGeometries([{id:'me',styleId:'me',position:ll}]);
+tmap.setCenter(ll);tmap.setZoom(16);d.handled=true;
+});
 function initTencentMap(){
 if(typeof TMap==='undefined'){document.querySelector('#mapKeyNotice').style.display='block';return;}
 tmap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.93,116.38),zoom:12});
@@ -284,6 +291,8 @@ ms['d'+i+'_'+slotCodes[sl]]=new TMap.MarkerStyle({width:34,height:44,anchor:{x:1
 });
 tmapTripMarkers=new TMap.MultiMarker({id:'food-trip-dots',map:tmap,styles:{'dot':new TMap.MarkerStyle({width:10,height:10,anchor:{x:5,y:5},src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="4" fill="#b9c9d2" stroke="#ffffff" stroke-width="1.5"/></svg>')})},geometries:[]});
 tmapTripLines=new TMap.MultiPolyline({id:'food-trip-lines',map:tmap,styles:ts,geometries:[]});
+ms.me=new TMap.MarkerStyle({width:26,height:26,anchor:{x:13,y:13},src:meIcon()});
+tmapMe=new TMap.MultiMarker({id:'food-me',map:tmap,styles:{me:ms.me},geometries:[]});
 tmapMarkers=new TMap.MultiMarker({id:'food-markers',map:tmap,styles:ms,geometries:[]});
 tmapMarkers.on('click',e=>{if(e.geometry&&e.geometry.id)selectSpot(e.geometry.id);});
 tmapReady=true;updateMap();
@@ -326,5 +335,5 @@ document.querySelector('#daySel').onchange=e=>setDay(Number(e.target.value));
 document.querySelector('#slotSel').onchange=e=>{fSlot=e.target.value;renderControls();renderPlan();updateMap();};
 document.querySelector('#mustBtn').onclick=()=>{fMust=!fMust;document.querySelector('#mustBtn').classList.toggle('on',fMust);renderPlan();updateMap();};
 renderControls();renderMust();renderPlan();updateMap();
-</script><script src="app.js" defer></script>
+</script><script src="app.js?v=20261231a" defer></script>
 </body></html>

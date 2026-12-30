@@ -1,4 +1,4 @@
-/* Shared mobile shell: bottom tab bar + in-page fullscreen map + pinch guard */
+/* Shared mobile shell: bottom tab bar + in-page fullscreen map + map locate button + pinch guard */
 (function(){
   var path=location.pathname.split('/').pop()||'index.html';
   var ICON={
@@ -29,6 +29,7 @@
 
   var FS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   var EXIT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var LOC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.4v3.4M12 18.2v3.4M2.4 12h3.4M18.2 12h3.4"/></svg>';
   var fsEl=null,fsScroll=0,fsPushed=false;
 
   function resizeMap(){
@@ -73,22 +74,65 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&fsEl)closeFs(true);});
   window.addEventListener('orientationchange',function(){if(fsEl)resizeMap();});
 
-  function initFsButtons(){
+  function boxToast(box,msg,bad){
+    var t=box.querySelector('.mapToast');
+    if(!t){t=document.createElement('div');t.className='mapToast';box.appendChild(t);}
+    t.textContent=msg;t.classList.toggle('bad',!!bad);t.classList.add('on');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},2800);
+  }
+  function doLocate(box,btn){
+    if(btn._busy)return;
+    if(!navigator.geolocation){boxToast(box,'当前浏览器不支持定位，可换用系统相册或地图 App',true);return;}
+    btn._busy=true;btn.classList.add('busy');
+    var label=btn.querySelector('span');if(label)label.textContent='定位中';
+    var done=false;
+    function finish(ok,msg,bad){
+      if(done)return;done=true;btn._busy=false;btn.classList.remove('busy');
+      if(label)label.textContent='定位';
+      boxToast(box,msg,!!bad);
+    }
+    var timer=setTimeout(function(){finish(false,'定位超时：室内或地下信号弱，可走到窗边/地面后重试',true);},16000);
+    navigator.geolocation.getCurrentPosition(function(p){
+      clearTimeout(timer);
+      var lat=p.coords.latitude,lng=p.coords.longitude,acc=Math.round(p.coords.accuracy||0);
+      var ev;
+      try{ev=new CustomEvent('app:locate',{detail:{lat:lat,lng:lng,acc:acc,handled:false}});window.dispatchEvent(ev);}catch(e){ev=null;}
+      if(ev&&ev.detail&&ev.detail.handled)finish(true,'已定位到你，地图放大到当前位置（精度约 '+acc+' 米）',false);
+      else finish(true,'已获取位置，但底图未加载，暂时无法放大显示',true);
+    },function(e){
+      clearTimeout(timer);
+      var why=e.code===1?'未授权定位：请在浏览器/系统设置里允许本站使用定位':e.code===2?'暂时无法获取位置（室内可走到窗边重试）':'定位超时，请重试';
+      finish(false,why,true);
+    },{enableHighAccuracy:true,timeout:12000,maximumAge:8000});
+  }
+
+  function initMapButtons(){
     var boxes=document.querySelectorAll('#tmapBox, .tmapBox');
     for(var i=0;i<boxes.length;i++){
       (function(box){
-        if(box.querySelector('.mapFsBtn'))return;
+        if(box.querySelector('.mapBtnBar'))return;
+        var bar=document.createElement('div');
+        bar.className='mapBtnBar';
         var btn=document.createElement('button');
-        btn.type='button';btn.className='mapFsBtn';
+        btn.type='button';btn.className='mapBtn mapFsBtn';
         setBtn(btn,false);
         btn.addEventListener('click',function(e){
           e.preventDefault();e.stopPropagation();
           if(fsEl===box)closeFs(true);else enterFs(box,btn);
         });
-        box.appendChild(btn);
+        var loc=document.createElement('button');
+        loc.type='button';loc.className='mapBtn mapLocBtn';
+        loc.innerHTML=LOC_ICON+'<span>定位</span>';
+        loc.setAttribute('aria-label','定位到我的位置并放大');
+        loc.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          doLocate(box,loc);
+        });
+        bar.appendChild(btn);bar.appendChild(loc);
+        box.appendChild(bar);
         var hint=document.createElement('div');
         hint.className='mapFsHint';
-        hint.textContent='双指缩放 · 拖动地图 · 点左上角退出全屏';
+        hint.textContent='双指缩放 · 拖动地图 · 左上角退出全屏';
         box.appendChild(hint);
       })(boxes[i]);
     }
@@ -107,7 +151,7 @@
   // Mobile reading order: status -> map -> guide/photo panel -> pickers, so the map is visible on first screen.
   var mainEl=document.querySelector('main.wrap'),nativeOrder=null;
   function applyMobileOrder(){
-    if(!mainEl)return;
+    if(!mainEl||fsEl)return;
     if(!nativeOrder)nativeOrder=Array.prototype.slice.call(mainEl.children);
     if(window.matchMedia('(max-width:760px)').matches){
       var map=mainEl.querySelector('.mapCard');
@@ -140,6 +184,6 @@
   },true);
 
   buildTabbar();
-  initFsButtons();
+  initMapButtons();
   window.AppShell={closeFs:closeFs,resizeMap:resizeMap};
 })();
