@@ -149,7 +149,7 @@ select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;b
 <button id="pauseBtn" type="button" disabled>暂停</button>
 <button id="stopBtn" type="button" disabled>停止</button>
 <label for="rateSel" style="margin:0 0 0 auto">语速</label>
-<select id="rateSel" class="rateSel"><option value="0.85">0.85× 慢速</option><option value="1" selected>1.0× 标准</option><option value="1.2">1.2× 稍快</option><option value="1.4">1.4× 快</option></select>
+<select id="rateSel" class="rateSel"><option value="0.95">0.95× 沉稳</option><option value="1.15" selected>1.15× 中快</option><option value="1.3">1.3× 明快</option><option value="1.45">1.45× 很快</option></select>
 </div>
 <div class="scriptTitle"><span id="scriptLabel">朗读正文</span><span id="speechState"></span></div>
 <div class="script" id="pScript"></div>
@@ -158,6 +158,7 @@ select{width:100%;border:1px solid #c9d8de;border-radius:10px;padding:9px 10px;b
 <div class="foot">
 <b>使用说明：</b>「开启定位找机位」后，浏览器持续获取位置（只在本机计算与最近机位/景点的距离，不上传服务器）。进入机位约 80 米内自动切换到该机位的姿势样本；进入景点约 260 米内默认进入 1 号机位。室内、峡谷或人多处 GPS 可能漂移，可随时用「模拟到达」或手动点选机位。<br>
 <b>内容来源：</b>机位与姿势样本综合整理自小红书、马蜂窝、携程、去哪儿、头条、北京旅游网（visitbeijing.com.cn）、北京市文旅局及景区官方公开攻略（检索于 2026-12-30），再结合现场光线与构图经验改写；机位属于旅行者经验点位，非景区官方指定，开放区域、围挡、营业与排队以当日现场为准。<br>
+<b>语音说明：</b>默认「专业讲解音」：优选设备中的自然/增强/高品质中文语音（iPhone 可在「设置 → 辅助功能 → 朗读内容 → 声音 → 中文」下载增强/高品质语音），以 1.15× 中快速、略低沉的讲述感朗读，可在播放条随时调节语速；首次播放需先点一次页面解锁音频。<br>
 <b>文明拍摄：</b>不攀爬文物古建、不翻越护栏与警戒线、不踩踏草坪与冰面；展馆内关闭闪光灯、不使用三脚架/自拍杆；拍摄前礼让行人，商铺与书店内先征得同意。
 </div>
 </main>
@@ -644,7 +645,34 @@ function selectSpot(sid,spId,auto){curSite=sid;curSpot=spId;renderPanel(false);u
 function currentTalk(){const site=siteById[curSite];return spotTalk(site,curSpotObj());}
 
 let spQueue=[],spIdx=0,spActive=false,spPaused=false;
-function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];return vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;}catch(e){return null;}}
+let pickedVoice=null;
+function voiceScore(v){
+const n=(v.name||'')+' '+(v.voiceURI||''),lang=v.lang||'';
+if(!/^zh|cmn/i.test(lang))return -1;
+let sc=0;
+if(/zh[-_]CN|cmn|Hans/i.test(lang))sc+=4;else if(/zh[-_]TW|zh[-_]HK|yue/i.test(lang))sc-=4;
+if(/natural|neural/i.test(n))sc+=14;
+if(/premium|enhanced|增强|增強|高級|高级|高品質|高品质/i.test(n))sc+=10;
+if(/siri/i.test(n))sc+=8;
+if(/yunxi|云希|yunyang|云扬|yunjian|云健|yunze|云泽|yunfeng|云枫/i.test(n))sc+=9;
+if(/xiaoxiao|晓晓|xiaoyi|晓伊/i.test(n))sc+=8;
+if(/tingting|婷婷|meijia|美佳|yu[-_]?shu|lili|莉莉/i.test(n))sc+=6;
+if(/kangkang|康康|yaoyao|瑶瑶|huihui|慧慧/i.test(n))sc+=2;
+if(/google/i.test(n))sc+=4;
+if(/compact|espeak|festival|novelty|whisper|bad news|bahh/i.test(n))sc-=6;
+return sc;
+}
+function pickVoice(){
+try{
+const all=speechSynthesis.getVoices()||[];let vs=[],other=[];
+for(const v of all){if(/^zh|cmn/i.test(v.lang||''))vs.push(v);else if(/chinese|中文|普通话/i.test((v.lang||'')+' '+(v.name||'')))other.push(v);}
+if(!vs.length)vs=other;
+if(!vs.length)return pickedVoice;
+vs.sort((a,b)=>(voiceScore(b)-voiceScore(a))||((/zh[-_]CN/i.test(b.lang||'')?1:0)-(/zh[-_]CN/i.test(a.lang||'')?1:0)));
+pickedVoice=vs[0];return pickedVoice;
+}catch(e){return pickedVoice;}
+}
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',function(){pickVoice();});}catch(e){}
 function speak(){speakNow();}
 function speakNow(){
 if(typeof speechSynthesis==='undefined'){$('#speechState').textContent='当前浏览器不支持语音合成，可阅读文字';return;}
@@ -656,7 +684,7 @@ nextSentence();
 function nextSentence(){
 if(!spActive||spIdx>=spQueue.length){stopSpeech();$('#speechState').textContent='朗读完毕';return;}
 $('#pScript').querySelectorAll('.s').forEach((el,i)=>{el.classList.toggle('reading',i===spIdx);el.classList.toggle('read',i<spIdx);});
-try{const u=new SpeechSynthesisUtterance(spQueue[spIdx]);u.lang='zh-CN';u.rate=Number($('#rateSel').value)||1;u.pitch=1;const v=pickVoice();if(v)u.voice=v;
+try{const u=new SpeechSynthesisUtterance(spQueue[spIdx]);u.lang='zh-CN';u.rate=Number($('#rateSel').value)||1.15;u.pitch=0.9;u.volume=1;const v=pickVoice();if(v)u.voice=v;
 u.onend=()=>{if(spActive&&!spPaused){spIdx++;nextSentence();}};
 u.onerror=()=>{if(spActive&&!spPaused){spIdx++;nextSentence();}};
 var curIdx=spIdx,curLen=spQueue.length;speechSynthesis.speak(u);if(spActive&&spIdx===curIdx&&spQueue.length===curLen)$('#speechState').textContent='正在朗读 '+(curIdx+1)+'/'+curLen;
