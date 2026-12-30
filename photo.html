@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>北京跨年 · 景点拍照机位地图</title>
+<title>北京跨年 · 景点人像机位地图</title>
 <link rel="stylesheet" href="app.css">
 <style>
 :root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}
@@ -120,9 +120,9 @@ body.lbOpen{overflow:hidden!important}
 }
 </style>
 </head><body>
-<header><small>BEIJING · WINTER BREAK · 2026—2027 · PHOTO SPOTS</small><h1>景点拍照机位地图</h1><p>走到哪儿拍到哪儿：定位自动识别最近机位，每个机位配实景样图、3 个姿势样本与光线构图提示。</p></header>
+<header><small>BEIJING · WINTER BREAK · 2026—2027 · PHOTO SPOTS</small><h1>景点人像机位地图</h1><p>以拍人为主：每个机位配真人实拍样图 + 3 个照摆姿势</p></header>
 <main class="wrap">
-<div class="navTop"><a href="index.html">行程路线图</a><a href="guide.html">景点讲解地图</a><a href="food.html">每日美食方位图</a><a class="on" href="photo.html">拍照机位地图</a><a href="memo.html">临时备忘</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
+<div class="navTop"><a href="index.html">行程路线图</a><a href="guide.html">景点讲解地图</a><a href="food.html">每日美食方位图</a><a class="on" href="photo.html">人像机位地图</a><a href="memo.html">临时备忘</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
 
 <section class="card statusCard">
 <div class="statusLeft"><div class="gpsDot" id="gpsDot"></div><div class="statusText"><b id="gpsTitle">定位找机位待开启</b><span id="gpsSub">点击下方按钮授权定位，走到景点或机位附近会自动切换对应的机位与姿势</span></div></div>
@@ -133,7 +133,7 @@ body.lbOpen{overflow:hidden!important}
 </section>
 
 <section class="card">
-<h2>模拟到达 · 提前看机位与姿势</h2>
+<h2>模拟到达 · 提前看人像机位与姿势</h2>
 <div class="simRow">
 <div><label for="simSite">选择景点</label><select id="simSite"></select></div>
 <div><label for="simSpot">选择机位</label><select id="simSpot"></select></div>
@@ -145,7 +145,7 @@ body.lbOpen{overflow:hidden!important}
 </section>
 
 <section class="card mapCard">
-<div class="mapHead"><h2>机位地图 · 实景定位</h2><div class="tabs" id="mapTabs" style="margin:0"></div></div>
+<div class="mapHead"><h2>人像机位地图 · 实景定位</h2><div class="tabs" id="mapTabs" style="margin:0"></div></div>
 <div class="mapKeyNotice" id="mapKeyNotice"></div>
 <div id="tmapBox"><div class="tmapContainer" id="tmapContainer"></div></div>
 <div class="mapBox" id="mapSvg"></div>
@@ -161,9 +161,9 @@ body.lbOpen{overflow:hidden!important}
 <div class="muted" id="pMeta"></div>
 <div class="subRow" id="spotRow"></div>
 <div class="shotBox" id="shotBox"></div>
-<div class="spotInfo" id="spotInfo"></div>
-<h3 class="secTitle">姿势样本 <span id="poseCount"></span><em>← 左右滑动看 3 个 →</em></h3>
+<h3 class="secTitle">照着摆 · 姿势样本 <span id="poseCount"></span><em>← 左右滑动看 3 个 →</em></h3>
 <div class="poseList" id="poseList"></div>
+<div class="spotInfo" id="spotInfo"></div>
 <div class="tipBox" id="pTip"></div>
 <div class="player">
 <button id="playBtn" class="playBtn" type="button">▶ 朗读机位要点</button>
@@ -178,8 +178,8 @@ body.lbOpen{overflow:hidden!important}
 
 <div class="foot">
 <b>使用说明：</b>「开启定位找机位」后，浏览器持续获取位置（只在本机计算与最近机位/景点的距离，不上传服务器）。进入机位约 80 米内自动切换到该机位的姿势样本；进入景点约 260 米内默认进入 1 号机位。室内、峡谷或人多处 GPS 可能漂移，可随时用「模拟到达」或手动点选机位。<br>
-<b>内容来源：</b>机位与姿势样本综合整理自小红书、马蜂窝、携程、去哪儿、头条、北京旅游网（visitbeijing.com.cn）、北京市文旅局及景区官方公开攻略（检索于 2026-12-30），再结合现场光线与构图经验改写；机位属于旅行者经验点位，非景区官方指定，开放区域、围挡、营业与排队以当日现场为准。<br>
-<b>实景样图：</b>每个机位配 1–2 张实拍样图（整理自公开攻略与社交平台，已压缩），仅用于展示该机位的视角、构图与出片氛围；图中人物与版权归原作者所有，如涉侵权可联系删除。点图可看大图，左右滑动切换同机位多张样图。<br>
+<b>内容来源：</b>以「拍人」为主整理：站位、姿势样本与镜头构图综合自小红书、马蜂窝、携程、去哪儿、抖音、头条、北京旅游网（visitbeijing.com.cn）、北京市文旅局及景区官方公开攻略（检索于 2026-12-30），再结合现场光线与构图经验改写；机位属于旅行者经验点位，非景区官方指定，开放区域、围挡、营业与排队以当日现场为准。<br>
+<b>人像样图：</b>每个机位配 1–2 张真人实拍样图（整理自公开攻略与社交平台，已压缩），用来展示人物站哪儿、占画面多大、镜头从什么高度拍、背景带到哪些建筑，照着摆再微调即可；其中中国国家博物馆「后母戊鼎」「四羊方尊」两处为展柜文物「场景参考」图（文物不可触摸，人物可站展柜侧前方与文物同框）。图中人物与版权归原作者所有，如涉侵权可联系删除。点图可看大图，左右滑动切换同机位多张样图。<br>
 <b>语音说明：</b>默认「专业讲解音」：优选设备中的自然/增强/高品质中文语音（iPhone 可在「设置 → 辅助功能 → 朗读内容 → 声音 → 中文」下载增强/高品质语音），以 1.0× 正常语速、自然音高朗读；长句会按逗号拆成短句并留出停顿，听感更清楚；可在播放条随时调节语速（0.9×–1.2×）；首次播放需先点一次页面解锁音频。<br>
 <b>文明拍摄：</b>不攀爬文物古建、不翻越护栏与警戒线、不踩踏草坪与冰面；展馆内关闭闪光灯、不使用三脚架/自拍杆；拍摄前礼让行人，商铺与书店内先征得同意。
 </div>
@@ -651,11 +651,12 @@ return out.length?out:[String(t||'')];
 }
 function spotTalk(site,sp){
 const ps=sp.poses.map((x,i)=>'第'+(i+1)+'个姿势，'+x.replace('|','：')+'。').join('');
-return site.name+'，'+sp.name+'。最佳站位：'+sp.pos+'。光线时段：'+sp.light+'。镜头构图：'+sp.lens+'。三个姿势样本：'+ps+'避坑提示：'+sp.tip+'。';
+return site.name+'，'+sp.name+'。拍人站位：'+sp.pos+'。光线时段：'+sp.light+'。拍人构图：'+sp.lens+'。三个姿势照着摆：'+ps+'避坑提示：'+sp.tip+'。';
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-const SHOT_IMGS={"pgg-wumen":["img/spots/pgg-wumen-1.jpg"],"pgg-taihe":["img/spots/pgg-taihe-1.jpg"],"pgg-baohe":["img/spots/pgg-baohe-1.jpg","img/spots/pgg-baohe-2.jpg"],"pgg-xiangdao":["img/spots/pgg-xiangdao-1.jpg","img/spots/pgg-xiangdao-2.jpg"],"pgg-jiaolou":["img/spots/pgg-jiaolou-1.jpg","img/spots/pgg-jiaolou-2.jpg"],"pjs-wanchun":["img/spots/pjs-wanchun-1.jpg","img/spots/pjs-wanchun-2.jpg"],"pjs-guangmiao":["img/spots/pjs-guangmiao-1.jpg"],"pjs-shouhuang":["img/spots/pjs-shouhuang-1.jpg"],"pjs-chongzhen":["img/spots/pjs-chongzhen-1.jpg","img/spots/pjs-chongzhen-2.jpg"],"pgw-xiyang":["img/spots/pgw-xiyang-1.jpg"],"pgw-houzhao":["img/spots/pgw-houzhao-1.jpg","img/spots/pgw-houzhao-2.jpg"],"pgw-yinandian":["img/spots/pgw-yinandian-1.jpg","img/spots/pgw-yinandian-2.jpg"],"pgw-fuchi":["img/spots/pgw-fuchi-1.jpg"],"pgw-daxilou":["img/spots/pgw-daxilou-1.jpg"],"psch-yinding":["img/spots/psch-yinding-1.jpg"],"psch-jinding":["img/spots/psch-jinding-1.jpg"],"psch-yandai":["img/spots/psch-yandai-1.jpg","img/spots/psch-yandai-2.jpg"],"psch-gulou":["img/spots/psch-gulou-1.jpg","img/spots/psch-gulou-2.jpg"],"psch-houhai":["img/spots/psch-houhai-1.jpg"],"ptam-jinshui":["img/spots/ptam-jinshui-1.jpg"],"ptam-qigan":["img/spots/ptam-qigan-1.jpg","img/spots/ptam-qigan-2.jpg"],"ptam-jinianbei":["img/spots/ptam-jinianbei-1.jpg"],"ptam-dongce":["img/spots/ptam-dongce-1.jpg","img/spots/ptam-dongce-2.jpg"],"pmao-north":["img/spots/pmao-north-1.jpg","img/spots/pmao-north-2.jpg"],"pmao-bei":["img/spots/pmao-bei-1.jpg"],"pmao-south":["img/spots/pmao-south-1.jpg"],"prd-east":["img/spots/prd-east-1.jpg"],"prd-north":["img/spots/prd-north-1.jpg"],"prd-west":["img/spots/prd-west-1.jpg"],"pgb-gate":["img/spots/pgb-gate-1.jpg"],"pgb-hall":["img/spots/pgb-hall-1.jpg"],"pgb-ding":["img/spots/pgb-ding-1.jpg","img/spots/pgb-ding-2.jpg"],"pgb-zun":["img/spots/pgb-zun-1.jpg"],"pgb-coinsim":["img/spots/pgb-coinsim-1.jpg","img/spots/pgb-coinsim-2.jpg"],"pqm-jianlou":["img/spots/pqm-jianlou-1.jpg"],"pqm-dashilan":["img/spots/pqm-dashilan-1.jpg","img/spots/pqm-dashilan-2.jpg"],"pqm-xianyukou":["img/spots/pqm-xianyukou-1.jpg"],"pqm-pageone":["img/spots/pqm-pageone-1.jpg","img/spots/pqm-pageone-2.jpg"],"pqm-dangdang":["img/spots/pqm-dangdang-1.jpg"],"ptt-qinian":["img/spots/ptt-qinian-1.jpg"],"ptt-huangqian":["img/spots/ptt-huangqian-1.jpg"],"ptt-danbi":["img/spots/ptt-danbi-1.jpg","img/spots/ptt-danbi-2.jpg"],"ptt-huiyinbi":["img/spots/ptt-huiyinbi-1.jpg"],"ptt-yuanqiu":["img/spots/ptt-yuanqiu-1.jpg","img/spots/ptt-yuanqiu-2.jpg"],"pyh-shiqikong":["img/spots/pyh-shiqikong-1.jpg"],"pyh-tongniu":["img/spots/pyh-tongniu-1.jpg"],"pyh-changlang":["img/spots/pyh-changlang-1.jpg"],"pyh-foxiang":["img/spots/pyh-foxiang-1.jpg"],"pyh-suzhou":["img/spots/pyh-suzhou-1.jpg"],"pym-dashuifa":["img/spots/pym-dashuifa-1.jpg","img/spots/pym-dashuifa-2.jpg"],"pym-haiyantang":["img/spots/pym-haiyantang-1.jpg"],"pym-huanghua":["img/spots/pym-huanghua-1.jpg"],"pym-fuhai":["img/spots/pym-fuhai-1.jpg"],"pbd-ximen":["img/spots/pbd-ximen-1.jpg"],"pbd-weiming":["img/spots/pbd-weiming-1.jpg"],"pbd-shifang":["img/spots/pbd-shifang-1.jpg"],"pbd-jingyuan":["img/spots/pbd-jingyuan-1.jpg"],"pqh-erxiao":["img/spots/pqh-erxiao-1.jpg"],"pqh-dalitang":["img/spots/pqh-dalitang-1.jpg"],"pqh-xuetang":["img/spots/pqh-xuetang-1.jpg"],"pqh-shuimu":["img/spots/pqh-shuimu-1.jpg"],"pbn-niaochao":["img/spots/pbn-niaochao-1.jpg","img/spots/pbn-niaochao-2.jpg"],"pbn-shuilifang":["img/spots/pbn-shuilifang-1.jpg"],"pbn-ta":["img/spots/pbn-ta-1.jpg"],"pbn-longxing":["img/spots/pbn-longxing-1.jpg"],"pbdl-bei8":["img/spots/pbdl-bei8-1.jpg","img/spots/pbdl-bei8-2.jpg"],"pbdl-bei4":["img/spots/pbdl-bei4-1.jpg"],"pbdl-nan4":["img/spots/pbdl-nan4-1.jpg"],"pbdl-nan7":["img/spots/pbdl-nan7-1.jpg"],"pbdl-jianchuang":["img/spots/pbdl-jianchuang-1.jpg"]};
+const SHOT_IMGS={"pbd-jingyuan":["img/spots/pbd-jingyuan-1.jpg","img/spots/pbd-jingyuan-2.jpg"],"pbd-shifang":["img/spots/pbd-shifang-1.jpg","img/spots/pbd-shifang-2.jpg"],"pbd-weiming":["img/spots/pbd-weiming-1.jpg","img/spots/pbd-weiming-2.jpg"],"pbd-ximen":["img/spots/pbd-ximen-1.jpg"],"pbdl-bei4":["img/spots/pbdl-bei4-1.jpg","img/spots/pbdl-bei4-2.jpg"],"pbdl-bei8":["img/spots/pbdl-bei8-1.jpg","img/spots/pbdl-bei8-2.jpg"],"pbdl-jianchuang":["img/spots/pbdl-jianchuang-1.jpg"],"pbdl-nan4":["img/spots/pbdl-nan4-1.jpg","img/spots/pbdl-nan4-2.jpg"],"pbdl-nan7":["img/spots/pbdl-nan7-1.jpg","img/spots/pbdl-nan7-2.jpg"],"pbn-longxing":["img/spots/pbn-longxing-1.jpg"],"pbn-niaochao":["img/spots/pbn-niaochao-1.jpg","img/spots/pbn-niaochao-2.jpg"],"pbn-shuilifang":["img/spots/pbn-shuilifang-1.jpg"],"pbn-ta":["img/spots/pbn-ta-1.jpg","img/spots/pbn-ta-2.jpg"],"pgb-coinsim":["img/spots/pgb-coinsim-1.jpg","img/spots/pgb-coinsim-2.jpg"],"pgb-ding":["img/spots/pgb-ding-1.jpg"],"pgb-gate":["img/spots/pgb-gate-1.jpg","img/spots/pgb-gate-2.jpg"],"pgb-hall":["img/spots/pgb-hall-1.jpg"],"pgb-zun":["img/spots/pgb-zun-1.jpg"],"pgg-baohe":["img/spots/pgg-baohe-1.jpg","img/spots/pgg-baohe-2.jpg"],"pgg-jiaolou":["img/spots/pgg-jiaolou-1.jpg","img/spots/pgg-jiaolou-2.jpg"],"pgg-taihe":["img/spots/pgg-taihe-1.jpg"],"pgg-wumen":["img/spots/pgg-wumen-1.jpg"],"pgg-xiangdao":["img/spots/pgg-xiangdao-1.jpg","img/spots/pgg-xiangdao-2.jpg"],"pgw-daxilou":["img/spots/pgw-daxilou-1.jpg"],"pgw-fuchi":["img/spots/pgw-fuchi-1.jpg"],"pgw-houzhao":["img/spots/pgw-houzhao-1.jpg"],"pgw-xiyang":["img/spots/pgw-xiyang-1.jpg"],"pgw-yinandian":["img/spots/pgw-yinandian-1.jpg","img/spots/pgw-yinandian-2.jpg"],"pjs-chongzhen":["img/spots/pjs-chongzhen-1.jpg"],"pjs-guangmiao":["img/spots/pjs-guangmiao-1.jpg","img/spots/pjs-guangmiao-2.jpg"],"pjs-shouhuang":["img/spots/pjs-shouhuang-1.jpg"],"pjs-wanchun":["img/spots/pjs-wanchun-1.jpg","img/spots/pjs-wanchun-2.jpg"],"pmao-bei":["img/spots/pmao-bei-1.jpg"],"pmao-north":["img/spots/pmao-north-1.jpg"],"pmao-south":["img/spots/pmao-south-1.jpg"],"pqh-dalitang":["img/spots/pqh-dalitang-1.jpg"],"pqh-erxiao":["img/spots/pqh-erxiao-1.jpg","img/spots/pqh-erxiao-2.jpg"],"pqh-shuimu":["img/spots/pqh-shuimu-1.jpg"],"pqh-xuetang":["img/spots/pqh-xuetang-1.jpg"],"pqm-dangdang":["img/spots/pqm-dangdang-1.jpg","img/spots/pqm-dangdang-2.jpg"],"pqm-dashilan":["img/spots/pqm-dashilan-1.jpg","img/spots/pqm-dashilan-2.jpg"],"pqm-jianlou":["img/spots/pqm-jianlou-1.jpg"],"pqm-pageone":["img/spots/pqm-pageone-1.jpg","img/spots/pqm-pageone-2.jpg"],"pqm-xianyukou":["img/spots/pqm-xianyukou-1.jpg"],"prd-east":["img/spots/prd-east-1.jpg","img/spots/prd-east-2.jpg"],"prd-north":["img/spots/prd-north-1.jpg"],"prd-west":["img/spots/prd-west-1.jpg"],"psch-gulou":["img/spots/psch-gulou-1.jpg","img/spots/psch-gulou-2.jpg"],"psch-houhai":["img/spots/psch-houhai-1.jpg","img/spots/psch-houhai-2.jpg"],"psch-jinding":["img/spots/psch-jinding-1.jpg"],"psch-yandai":["img/spots/psch-yandai-1.jpg","img/spots/psch-yandai-2.jpg"],"psch-yinding":["img/spots/psch-yinding-1.jpg"],"ptam-dongce":["img/spots/ptam-dongce-1.jpg"],"ptam-jinianbei":["img/spots/ptam-jinianbei-1.jpg","img/spots/ptam-jinianbei-2.jpg"],"ptam-jinshui":["img/spots/ptam-jinshui-1.jpg"],"ptam-qigan":["img/spots/ptam-qigan-1.jpg"],"ptt-danbi":["img/spots/ptt-danbi-1.jpg","img/spots/ptt-danbi-2.jpg"],"ptt-huangqian":["img/spots/ptt-huangqian-1.jpg"],"ptt-huiyinbi":["img/spots/ptt-huiyinbi-1.jpg"],"ptt-qinian":["img/spots/ptt-qinian-1.jpg"],"ptt-yuanqiu":["img/spots/ptt-yuanqiu-1.jpg","img/spots/ptt-yuanqiu-2.jpg"],"pyh-changlang":["img/spots/pyh-changlang-1.jpg","img/spots/pyh-changlang-2.jpg"],"pyh-foxiang":["img/spots/pyh-foxiang-1.jpg"],"pyh-shiqikong":["img/spots/pyh-shiqikong-1.jpg"],"pyh-suzhou":["img/spots/pyh-suzhou-1.jpg","img/spots/pyh-suzhou-2.jpg"],"pyh-tongniu":["img/spots/pyh-tongniu-1.jpg"],"pym-dashuifa":["img/spots/pym-dashuifa-1.jpg","img/spots/pym-dashuifa-2.jpg"],"pym-fuhai":["img/spots/pym-fuhai-1.jpg"],"pym-haiyantang":["img/spots/pym-haiyantang-1.jpg"],"pym-huanghua":["img/spots/pym-huanghua-1.jpg"]};
+const SHOT_SCENE=["pgb-ding", "pgb-zun"];
 let lbList=[],lbIdx=0;
 function lbShow(i){
 if(!lbList.length)return;
@@ -705,7 +706,8 @@ $('#spotRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{manualLockUnt
 const box=$('#shotBox');if(!box)return;
 const imgs=SHOT_IMGS[sp.id]||[];
 if(!imgs.length){box.innerHTML='';return;}
-box.innerHTML='<div class="shotGal" id="shotGal">'+imgs.map((u,i)=>'<div class="shotSlide" data-i="'+i+'"><img src="'+u+'" alt="'+esc(site.name+sp.name)+' 实景样图" loading="'+(i===0?'eager':'lazy')+'" decoding="async"><span class="shotTag">实景样图 '+(i+1)+'/'+imgs.length+'</span><button class="shotZoom" type="button">点击看大图</button></div>').join('')+'</div><div class="shotBar"><span class="shotHint">'+(imgs.length>1?'← 左右滑动看 '+imgs.length+' 张同机位实拍样图 →':'实景样图 · 机位视角与构图参考')+'</span>'+(imgs.length>1?'<span class="shotDots" id="shotDots">'+imgs.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div>';
+const isScene=SHOT_SCENE.indexOf(sp.id)>=0,kind=isScene?'场景参考':'人像样图';
+box.innerHTML='<div class="shotGal" id="shotGal">'+imgs.map((u,i)=>'<div class="shotSlide" data-i="'+i+'"><img src="'+u+'" alt="'+esc(site.name+sp.name)+' '+kind+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async"><span class="shotTag">'+kind+' '+(i+1)+'/'+imgs.length+'</span><button class="shotZoom" type="button">点击看大图</button></div>').join('')+'</div><div class="shotBar"><span class="shotHint">'+(imgs.length>1?'← 左右滑动看 '+imgs.length+' 张'+(isScene?'场景参考图':'人像样图')+' →':(isScene?'场景参考 · 展柜文物，人物建议站侧前方与文物同框':'人像样图 · 照着图中人物的站位和构图拍'))+'</span>'+(imgs.length>1?'<span class="shotDots" id="shotDots">'+imgs.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div>';
 box.querySelectorAll('.shotSlide').forEach((sl,i)=>{
 const open=()=>openLightbox(imgs,i,site.name+' · '+sp.name);
 sl.querySelector('img').onclick=open;sl.querySelector('.shotZoom').onclick=open;
@@ -715,10 +717,10 @@ if(gal&&imgs.length>1){
 var raf=0;gal.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;var i=Math.round(gal.scrollLeft/Math.max(1,gal.clientWidth));var dots=box.querySelectorAll('#shotDots i');dots.forEach((d,k)=>d.classList.toggle('on',k===i));});},{passive:true});
 }
 })();
-$('#spotInfo').innerHTML='<div class="infoBox"><b>站位 · WHERE</b><span>'+esc(sp.pos)+'</span></div><div class="infoBox"><b>光线时段 · LIGHT</b><span>'+esc(sp.light)+'</span></div><div class="infoBox"><b>镜头构图 · LENS</b><span>'+esc(sp.lens)+'</span></div>';
+$('#spotInfo').innerHTML='<div class="infoBox"><b>人站哪儿 · WHERE</b><span>'+esc(sp.pos)+'</span></div><div class="infoBox"><b>怎么拍人 · LENS</b><span>'+esc(sp.lens)+'</span></div><div class="infoBox"><b>光线时段 · LIGHT</b><span>'+esc(sp.light)+'</span></div>';
 const poses=sp.poses.map(x=>{const i=x.indexOf('|');return [x.slice(0,i),x.slice(i+1)];});
 $('#poseList').innerHTML=poses.map((p,i)=>'<div class="poseCard"><div class="pH"><span class="no">'+(i+1)+'</span><b>'+esc(p[0])+'</b></div><p>'+esc(p[1])+'</p></div>').join('');
-$('#poseCount').textContent='本机位 '+poses.length+' 个 · 共 '+allSpots.length+' 个机位 / '+allSpots.reduce((a,s)=>a+s.poses.length,0)+' 条';
+$('#poseCount').textContent='本机位 '+poses.length+' 个 · 全站 '+allSpots.length+' 机位 / '+allSpots.reduce((a,s)=>a+s.poses.length,0)+' 条';
 $('#pTip').innerHTML='<b>机位提示：</b>'+esc(sp.tip)+'<br><b>该景点提醒：</b>'+esc(site.tip);
 const navQ=site.name+' '+sp.name;
 $('#pNav').style.display='inline-block';
@@ -727,7 +729,7 @@ $('#doneBtn').textContent=shot.has(sp.id)?'✓ 已拍（点击取消）':'标记
 $('#doneBtn').onclick=()=>{if(shot.has(sp.id))shot.delete(sp.id);else shot.add(sp.id);try{localStorage.setItem('bj-photo-shot',JSON.stringify([...shot]));}catch(e){}const keep=curSpot;renderPanel(false);curSpot=keep;renderSiteCards();};
 const talk=spotTalk(site,sp),sents=splitSentences(talk);
 $('#pScript').innerHTML=sents.map((s,i)=>'<span class="s" data-i="'+i+'">'+esc(s)+'</span>').join('');
-$('#scriptLabel').textContent='朗读正文（'+sents.length+' 句 · 含 3 个姿势样本）';
+$('#scriptLabel').textContent='朗读正文（'+sents.length+' 句 · 含 3 个照摆姿势）';
 $('#speechState').textContent='';
 renderSiteCards();
 if(autoSpeak&&autoVoice)speak();
