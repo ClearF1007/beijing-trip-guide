@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>北京跨年 · 临时备忘</title>
+<link rel="stylesheet" href="app.css">
+<style>
+:root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--shadow:0 12px 32px #17384b12;
+ --accent:#1c6b86;--accent2:#2f93b3;--aSoft:#e2f1f6;--aInk:#0e4457;--aLine:#b9d9e3}
+body[data-cat="food"]{--accent:#d4691e;--accent2:#eb8f3a;--aSoft:#fff0e3;--aInk:#7a3a0b;--aLine:#f0c9a4}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+header{background:linear-gradient(135deg,#123447 0%,#1d5268 60%,#2a6a7d 100%);color:#fff;padding:30px 24px 36px}
+header small{letter-spacing:.22em;font-size:11px;opacity:.78}
+header h1{margin:8px 0 6px;font-size:36px;line-height:1.2;letter-spacing:.02em}
+header p{margin:0;opacity:.88;font-size:14px}
+.wrap{max-width:880px;margin:-16px auto 0;padding:0 16px 30px;position:relative}
+.navTop{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.navTop a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--blue,#1c6b86);text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 2px 8px #17384b08}
+.navTop a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px;border:1px solid #eaf0f3}
+
+/* 大号分类切换 */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.segBtn{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;text-align:left;box-shadow:var(--shadow);color:var(--muted);transition:background .15s,border-color .15s,box-shadow .15s;min-height:62px}
+.segBtn .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;background:#eef4f6;flex:none}
+.segBtn b{display:block;font-size:16px;line-height:1.3;color:var(--ink)}
+.segBtn i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.segBtn.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 24px #17384b2b}
+.segBtn.on .ic{background:rgba(255,255,255,.24)}
+.segBtn.on b{color:#fff}
+.segBtn.on i{color:rgba(255,255,255,.92)}
+
+/* 记录区 */
+.composer{border-top:5px solid var(--accent)}
+.compHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.compHead b{font-size:16.5px;color:var(--aInk)}
+.compHead span{font-size:12px;color:var(--muted)}
+#memoInput{display:block;width:100%;min-height:68px;border:2px solid var(--aLine);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:#fbfdfe;resize:none;outline:none;overflow:hidden}
+#memoInput:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px var(--aSoft)}
+#memoInput::placeholder{color:#93a5b0}
+.micRow{display:flex;gap:10px;margin-top:10px}
+.mic{flex:1.15;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:2px solid var(--aLine);background:var(--aSoft);color:var(--aInk);font-weight:800;font-size:15.5px;padding:0 10px}
+.mic svg{width:20px;height:20px;flex:none}
+.mic:active{transform:scale(.985)}
+.mic.on{background:#c4362f;border-color:#c4362f;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,54,47,.45)}70%{box-shadow:0 0 0 12px rgba(196,54,47,0)}100%{box-shadow:0 0 0 0 rgba(196,54,47,0)}}
+.add{flex:1;min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:15.5px;box-shadow:0 8px 18px #17384b26;padding:0 10px}
+.add:disabled{opacity:.4;box-shadow:none;cursor:default}
+.micState{margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--muted);min-height:20px}
+.micState.ok{color:#1f7a55}
+.micState.err{color:#b03a2e}
+
+/* 列表 */
+.listHead{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;flex-wrap:wrap}
+.listHead b{font-size:16px;color:var(--ink)}
+.listHead .cnt{font-size:13px;color:var(--muted);font-weight:500}
+.listHead .acts{margin-left:auto;display:flex;gap:6px}
+.ghost{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:600;min-height:34px}
+.ghost:active{background:#f2f6f8}
+.memo{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #e6eef1;border-left:5px solid var(--accent);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 4px 14px #17384b0d}
+.memo.done{opacity:.62;border-left-color:#b9c7cf;background:#fafcfd}
+.memo.done .mText{text-decoration:line-through;color:var(--muted)}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--aLine);background:#fff;color:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;padding:0;margin-top:1px;line-height:1}
+.memo.done .chk{background:var(--accent);border-color:var(--accent);color:#fff}
+.mBody{flex:1;min-width:0}
+.mText{margin:0;font-size:15.5px;line-height:1.65;word-break:break-word;white-space:pre-wrap}
+.mMeta{margin-top:5px;font-size:11.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--aSoft);color:var(--aInk);font-weight:700;font-size:11px}
+.mActs{display:flex;flex-direction:column;gap:5px;flex:none}
+.mActs button{border:0;background:#f1f5f7;color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;min-height:30px;font-weight:600}
+.mActs button:active{background:#e3ebef}
+.empty{text-align:center;padding:28px 14px;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed var(--line);border-radius:14px;line-height:1.8}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.foot{font-size:12px;color:var(--muted);line-height:1.9;padding:6px 4px 16px}
+@media(max-width:760px){
+ .wrap{padding:0 10px 28px}
+ .seg{gap:8px}
+ .segBtn{padding:10px;gap:8px;border-radius:14px;min-height:58px}
+ .segBtn .ic{width:34px;height:34px;font-size:18px;border-radius:10px}
+ .segBtn b{font-size:15px}
+ .segBtn i{font-size:11.5px}
+ .card{padding:14px}
+ .mic,.add{min-height:54px}
+ .ghost{min-height:36px}
+}
+</style>
+</head><body data-cat="spot">
+<header><small>BEIJING · WINTER BREAK · 2026—2027 · QUICK MEMO</small><h1>临时备忘</h1><p>语音说一句就记下：景点备忘、美食备忘分开放，随时勾掉。</p></header>
+<main class="wrap">
+<div class="navTop"><a href="index.html">行程路线图</a><a href="guide.html">景点讲解地图</a><a href="photo.html">拍照机位地图</a><a href="food.html">每日美食方位图</a><a class="on" href="memo.html">临时备忘</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
+
+<div class="seg" role="tablist" aria-label="备忘分类">
+<button class="segBtn on" type="button" data-cat="spot" role="tab" aria-selected="true"><span class="ic">🏛</span><span><b>景点备忘</b><i id="cntSpot">0 条</i></span></button>
+<button class="segBtn" type="button" data-cat="food" role="tab" aria-selected="false"><span class="ic">🍜</span><span><b>美食备忘</b><i id="cntFood">0 条</i></span></button>
+</div>
+
+<section class="composer card">
+<div class="compHead"><b id="compTitle">记一条景点备忘</b><span id="compHint">说清楚“去哪、做什么、几点”</span></div>
+<textarea id="memoInput" rows="2" placeholder="例如：故宫午门检票后先租讲解器；景山万春亭日落前 40 分钟到" autocomplete="off"></textarea>
+<div class="micRow">
+<button id="micBtn" class="mic" type="button" aria-label="语音输入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg><span id="micLabel">语音输入</span></button>
+<button id="addBtn" class="add" type="button" disabled>保存备忘</button>
+</div>
+<div class="micState" id="micState">点「语音输入」开始说话，说完再点一次即自动转成文字，可修改后再保存。</div>
+</section>
+
+<section>
+<div class="listHead"><b id="listTitle">景点备忘</b><span class="cnt" id="listCount">0 条</span><span class="acts"><button class="ghost" id="copyBtn" type="button">复制</button><button class="ghost" id="clearBtn" type="button">清空本类</button></span></div>
+<div id="memoList"></div>
+</section>
+
+<div class="foot">
+<b>说明：</b>临时备忘只保存在这台手机的浏览器本地（不上传服务器），换设备或清除浏览器数据后不会保留；重要内容请点「复制」粘到微信或系统备忘录备份。<br>
+语音输入使用浏览器自带的语音识别：iPhone 需 iOS 14.5 及以上的 Safari，首次使用会请求麦克风权限；微信/QQ 等内置浏览器可能不支持，请点右上角「···」→「在浏览器中打开」。识别不准时可直接点文字框修改，或点左侧圆圈标记已办、右侧「改 / 删」编辑与删除。
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='bj-memo-v1';
+var CATS={
+ spot:{name:'景点备忘',hint:'说清楚“去哪、做什么、几点”',ph:'例如：故宫午门检票后先租讲解器；景山万春亭日落前 40 分钟到',noun:'景点'},
+ food:{name:'美食备忘',hint:'说清楚“吃什么、哪家、几点去”',ph:'例如：方砖厂 69 号炸酱面 11 点前到；南门涮肉提前电话排号',noun:'美食'}
+};
+function $(s){return document.querySelector(s);}
+var input=$('#memoInput'), micBtn=$('#micBtn'), micLabel=$('#micLabel'), addBtn=$('#addBtn'), listEl=$('#memoList'), stateEl=$('#micState');
+var state={items:[],cat:'spot'};
+var cat='spot', editingId=null, draftFromVoice=false;
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){
+    var o=JSON.parse(raw);
+    if(o&&Array.isArray(o.items))state.items=o.items.filter(function(x){return x&&typeof x.text==='string'&&CATS[x.cat]&&x.text.trim();});
+    if(o&&CATS[o.cat])cat=o.cat;
+  }
+}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({cat:cat,items:state.items}));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function p2(n){return (n<10?'0':'')+n;}
+function fmt(ts){var d=new Date(ts),n=new Date();var hm=p2(d.getHours())+':'+p2(d.getMinutes());if(d.toDateString()===n.toDateString())return '今天 '+hm;return (d.getMonth()+1)+'/'+d.getDate()+' '+hm;}
+function byId(id){for(var i=0;i<state.items.length;i++)if(state.items[i].id===id)return state.items[i];return null;}
+function micMsg(t,cls){stateEl.textContent=t;stateEl.className='micState'+(cls?' '+cls:'');}
+function autoGrow(){input.style.height='auto';input.style.height=Math.max(68,input.scrollHeight)+'px';}
+
+function itemHTML(it){
+  return '<div class="memo'+(it.done?' done':'')+'" data-id="'+it.id+'">'
+    +'<button class="chk" type="button" data-act="toggle" aria-label="'+(it.done?'改为未完成':'标记为已完成')+'">✓</button>'
+    +'<div class="mBody"><p class="mText">'+esc(it.text)+'</p><div class="mMeta"><span class="tag">'+(it.src==='voice'?'语音':'手写')+'</span><span>'+fmt(it.ts)+'</span></div></div>'
+    +'<div class="mActs"><button type="button" data-act="edit">改</button><button type="button" data-act="del">删</button></div>'
+    +'</div>';
+}
+function render(){
+  document.body.setAttribute('data-cat',cat);
+  var count={spot:0,food:0},done={spot:0,food:0};
+  state.items.forEach(function(it){count[it.cat]++;if(it.done)done[it.cat]++;});
+  $('#cntSpot').textContent=count.spot+' 条'+(done.spot?' · 已办 '+done.spot:'');
+  $('#cntFood').textContent=count.food+' 条'+(done.food?' · 已办 '+done.food:'');
+  var segs=document.querySelectorAll('.segBtn');
+  for(var i=0;i<segs.length;i++){var on=segs[i].getAttribute('data-cat')===cat;segs[i].classList.toggle('on',on);segs[i].setAttribute('aria-selected',on?'true':'false');}
+  $('#compTitle').textContent=(editingId?'修改':'记一条')+CATS[cat].name;
+  $('#compHint').textContent=CATS[cat].hint;
+  input.placeholder=CATS[cat].ph;
+  addBtn.textContent=editingId?'更新备忘':'保存备忘';
+  $('#listTitle').textContent=CATS[cat].name;
+  $('#listCount').textContent=count[cat]+' 条'+(done[cat]?' · 已办 '+done[cat]:'');
+  var list=state.items.filter(function(it){return it.cat===cat;}).sort(function(a,b){return (a.done?1:0)-(b.done?1:0)||b.ts-a.ts;});
+  if(!list.length){
+    listEl.innerHTML='<div class="empty"><b>还没有'+CATS[cat].name+'</b>在上方写一句，或点「语音输入」直接说，保存后会出现在这里。</div>';
+  }else{
+    listEl.innerHTML=list.map(itemHTML).join('');
+  }
+  addBtn.disabled=!input.value.trim();
+  var copyBtn=$('#copyBtn');if(copyBtn)copyBtn.disabled=!count[cat];
+}
+
+/* ---------- 保存 / 修改 / 删除 ---------- */
+function doSave(){
+  var t=input.value.replace(/^\s+|\s+$/g,'');
+  if(!t)return;
+  if(listening&&rec){try{rec.stop();}catch(e){}}
+  if(editingId){
+    var it=byId(editingId);
+    if(it){it.text=t;it.ts=Date.now();if(draftFromVoice)it.src='voice';}
+    editingId=null;
+  }else{
+    state.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:cat,text:t,done:false,ts:Date.now(),src:draftFromVoice?'voice':'text'});
+  }
+  draftFromVoice=false;
+  input.value='';autoGrow();
+  persist();render();
+  micMsg('已保存到「'+CATS[cat].name+'」。','ok');
+}
+function setCat(c){
+  if(!CATS[c]||c===cat)return;
+  if(editingId){editingId=null;input.value='';autoGrow();draftFromVoice=false;}
+  cat=c;persist();render();
+  micMsg('已切换到「'+CATS[cat].name+'」。','');
+}
+document.querySelectorAll('.segBtn').forEach(function(b){b.addEventListener('click',function(){setCat(b.getAttribute('data-cat'));});});
+addBtn.addEventListener('click',doSave);
+input.addEventListener('input',function(){autoGrow();addBtn.disabled=!input.value.trim();});
+input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doSave();}});
+listEl.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var btn=t.closest('[data-act]');if(!btn)return;
+  var row=btn.closest('.memo');if(!row)return;
+  var id=row.getAttribute('data-id'),it=byId(id);if(!it)return;
+  var act=btn.getAttribute('data-act');
+  if(act==='toggle'){it.done=!it.done;persist();render();}
+  else if(act==='del'){state.items=state.items.filter(function(x){return x.id!==id;});if(editingId===id){editingId=null;}persist();render();micMsg('已删除该条备忘。','');}
+  else if(act==='edit'){
+    editingId=id;cat=it.cat;input.value=it.text;draftFromVoice=false;persist();render();autoGrow();
+    try{input.focus();input.setSelectionRange(input.value.length,input.value.length);}catch(err){}
+    micMsg('正在修改这条备忘：改完点「更新备忘」。','');
+  }
+});
+$('#clearBtn').addEventListener('click',function(){
+  var n=state.items.filter(function(it){return it.cat===cat;}).length;
+  if(!n){micMsg('「'+CATS[cat].name+'」里还没有内容。','');return;}
+  if(!window.confirm('确定清空全部 '+n+' 条「'+CATS[cat].name+'」吗？清空后无法恢复。'))return;
+  state.items=state.items.filter(function(it){return it.cat!==cat;});
+  if(editingId&&!byId(editingId)){editingId=null;input.value='';autoGrow();}
+  persist();render();micMsg('已清空「'+CATS[cat].name+'」。','');
+});
+$('#copyBtn').addEventListener('click',function(){
+  var list=state.items.filter(function(it){return it.cat===cat;}).sort(function(a,b){return (a.done?1:0)-(b.done?1:0)||b.ts-a.ts;});
+  if(!list.length){micMsg('「'+CATS[cat].name+'」里还没有内容。','');return;}
+  var text='【'+CATS[cat].name+'】\n'+list.map(function(it){return (it.done?'✓ ':'· ')+it.text;}).join('\n');
+  function ok(){micMsg('已复制 '+list.length+' 条到剪贴板，可粘贴到微信或系统备忘录备份。','ok');}
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+      var done=document.execCommand('copy');document.body.removeChild(ta);
+      if(done)ok();else micMsg('复制失败，请长按文字手动复制。','err');
+    }catch(e){micMsg('复制失败，请长按文字手动复制。','err');}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else fallback();
+});
+
+/* ---------- 语音输入 ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var rec=null,listening=false,committed='',finalT='',interimT='',hadErr=false;
+function stopMic(){if(rec&&listening){try{rec.stop();}catch(e){}}}
+function toggleMic(){
+  if(listening){stopMic();return;}
+  if(!SR){micMsg('当前浏览器不支持语音输入（需 iPhone Safari 14.5+ 或 Chrome），可以直接在上方打字输入。','err');return;}
+  try{rec=new SR();}catch(e){micMsg('语音输入初始化失败：'+e.message,'err');return;}
+  rec.lang='zh-CN';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  committed=input.value.replace(/[，。；、\s]+$/,'');if(committed)committed+='，';
+  finalT='';interimT='';hadErr=false;draftFromVoice=false;
+  rec.onstart=function(){listening=true;micBtn.classList.add('on');micLabel.textContent='停止录音';micMsg('正在听… 请直接说话，说完点「停止录音」，停顿几秒也会自动结束。','');};
+  rec.onresult=function(e){
+    var interim='';
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      var r=e.results[i];
+      if(r.isFinal)finalT+=r[0].transcript;else interim+=r[0].transcript;
+    }
+    interimT=interim;
+    if(finalT||interimT)draftFromVoice=true;
+    input.value=committed+finalT+interimT;autoGrow();addBtn.disabled=!input.value.trim();
+  };
+  rec.onerror=function(e){
+    hadErr=true;
+    var m={
+      'not-allowed':'麦克风权限被拒绝：请点地址栏左侧允许麦克风，或到手机「设置 → Safari 浏览器 → 麦克风」开启后再试。',
+      'service-not-allowed':'系统未允许语音识别服务，请改用键盘输入。',
+      'no-speech':'没有听到声音，请靠近麦克风再说一次。',
+      'audio-capture':'没有检测到可用的麦克风。',
+      'network':'语音识别服务连接失败（可能网络或代理受限），请稍后重试或直接打字。',
+      'aborted':'语音输入已取消。'
+    };
+    micMsg(m[e.error]||('语音识别出错（'+e.error+'），可以直接打字。'),'err');
+  };
+  rec.onend=function(){
+    listening=false;micBtn.classList.remove('on');micLabel.textContent='语音输入';
+    if(interimT){finalT+=interimT;interimT='';}
+    input.value=committed+finalT;autoGrow();addBtn.disabled=!input.value.trim();
+    if(finalT){micMsg('已转成文字，可修改后点「'+(editingId?'更新备忘':'保存备忘')+'」。','ok');}
+    else if(!hadErr){micMsg('没有听到内容，可再点一次「语音输入」重试。','');}
+    rec=null;
+  };
+  try{
+    micBtn.classList.add('on');micLabel.textContent='正在开启…';micMsg('正在开启语音输入…','');
+    rec.start();
+  }catch(e){
+    hadErr=true;listening=false;micBtn.classList.remove('on');micLabel.textContent='语音输入';
+    micMsg('无法启动语音输入：'+e.message+'，可以直接打字。','err');
+  }
+}
+micBtn.addEventListener('click',toggleMic);
+
+if(!SR){micBtn.classList.add('noSR');}
+autoGrow();render();
+if(!SR)micMsg('当前浏览器不支持语音输入，可直接在上方打字；想用语音请用 iPhone Safari 或 Chrome 打开。','');
+})();
+</script>
+<script src="app.js" defer></script>
+</body></html>
