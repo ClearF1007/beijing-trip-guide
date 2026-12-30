@@ -61,7 +61,7 @@ select{min-height:42px;width:100%;padding:0 12px;border:1px solid #cbd9e0;border
  .tmapContainer{height:340px}.mapHead{align-items:flex-start}.stickyBar{display:flex}
  .foodGrid{grid-template-columns:1fr}.dayHead h2{font-size:16px}
 }
-</style><link rel="stylesheet" href="app.css?v=20261231a"></head><body>
+</style><link rel="stylesheet" href="app.css?v=20261231b"></head><body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027 · FOOD ATLAS</small><h1>每日美食方位图</h1><p>沿着 5 天行程路线，把早餐、午餐、晚餐与顺路加餐一网打尽。</p></header>
 <main class="wrap">
 <div class="navTop"><a href="index.html">← 返回行程路线图</a><a href="guide.html">景点智能讲解地图</a><a href="photo.html">人像机位地图</a><a href="memo.html">临时备忘</a><a href="webcal://clearf1007.github.io/beijing-trip-guide/beijing-reminders.ics">添加到 iPhone 日历</a></div>
@@ -280,7 +280,7 @@ tmap.setCenter(ll);tmap.setZoom(16);d.handled=true;
 });
 function initTencentMap(){
 if(typeof TMap==='undefined'){document.querySelector('#mapKeyNotice').style.display='block';return;}
-tmap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.93,116.38),zoom:12});
+tmap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.93,116.38),zoom:12});window.AppMap={setSatellite:function(on){if(!tmap)return false;try{tmap.setBaseMap({type:on?'satellite':'vector'});}catch(e){return false;}return true;}};
 const ms={},ts={},tms={};
 // 颜色按当天，字母按餐次
 dayColors.forEach((c,i)=>{
@@ -335,5 +335,5 @@ document.querySelector('#daySel').onchange=e=>setDay(Number(e.target.value));
 document.querySelector('#slotSel').onchange=e=>{fSlot=e.target.value;renderControls();renderPlan();updateMap();};
 document.querySelector('#mustBtn').onclick=()=>{fMust=!fMust;document.querySelector('#mustBtn').classList.toggle('on',fMust);renderPlan();updateMap();};
 renderControls();renderMust();renderPlan();updateMap();
-</script><script src="app.js?v=20261231a" defer></script>
+</script><script src="app.js?v=20261231b" defer></script>
 </body></html>

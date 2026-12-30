@@ -30,6 +30,7 @@
   var FS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   var EXIT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
   var LOC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.4v3.4M12 18.2v3.4M2.4 12h3.4M18.2 12h3.4"/></svg>';
+  var SAT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7.4a4.6 4.6 0 1 0 4.6 4.6"/><path d="M17.2 4.4l2.6 2.6M19.8 4.4l-2.6 2.6"/></svg>';
   var fsEl=null,fsScroll=0,fsPushed=false;
 
   function resizeMap(){
@@ -128,7 +129,20 @@
           e.preventDefault();e.stopPropagation();
           doLocate(box,loc);
         });
-        bar.appendChild(btn);bar.appendChild(loc);
+        var sat=document.createElement('button');
+        sat.type='button';sat.className='mapBtn mapSatBtn';
+        sat.innerHTML=SAT_ICON+'<span>卫星</span>';
+        sat.setAttribute('aria-label','切换卫星影像底图');
+        sat.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          var want=!sat._on,ok=false;
+          try{ok=!!(window.AppMap&&typeof window.AppMap.setSatellite==='function'&&window.AppMap.setSatellite(want));}catch(err){ok=false;}
+          if(!ok){boxToast(box,'地图底图还没加载好，稍等一下再试',true);return;}
+          sat._on=want;sat.classList.toggle('on',want);
+          var lb=sat.querySelector('span');if(lb)lb.textContent=want?'街道':'卫星';
+          boxToast(box,want?'已切到卫星影像：看清屋顶、树影与湖面，再点一下切回街道':'已切回街道地图');
+        });
+        bar.appendChild(btn);bar.appendChild(loc);bar.appendChild(sat);
         box.appendChild(bar);
         var hint=document.createElement('div');
         hint.className='mapFsHint';

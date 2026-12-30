@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>北京跨年 · 景点人像机位地图</title>
-<link rel="stylesheet" href="app.css?v=20261231a">
+<link rel="stylesheet" href="app.css?v=20261231b">
 <style>
 :root{--ink:#183247;--muted:#657887;--line:#d8e2e8;--bg:#f4f7f8;--card:#fff;--blue:#25647d;--teal:#dcecf0;--gold:#d99c48;--warn:#fff3df;--red:#994a3b;--shadow:0 12px 32px #17384b12}
 *{box-sizing:border-box}
@@ -663,7 +663,7 @@ return site.name+'，'+sp.name+'。拍人站位：'+sp.pos+'。光线时段：'+
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-const SHOT_IMGS={"pgg-wumen":["img/spots/pgg-wumen-1.jpg","img/spots/pgg-wumen-2.jpg"],"pgg-taihe":["img/spots/pgg-taihe-1.jpg"],"pgg-baohe":["img/spots/pgg-baohe-1.jpg","img/spots/pgg-baohe-2.jpg"],"pgg-xiangdao":["img/spots/pgg-xiangdao-1.jpg","img/spots/pgg-xiangdao-2.jpg"],"pgg-jiaolou":["img/spots/pgg-jiaolou-1.jpg","img/spots/pgg-jiaolou-2.jpg"],"pjs-wanchun":["img/spots/pjs-wanchun-1.jpg","img/spots/pjs-wanchun-2.jpg"],"pjs-guangmiao":["img/spots/pjs-guangmiao-1.jpg","img/spots/pjs-guangmiao-2.jpg"],"pjs-shouhuang":["img/spots/pjs-shouhuang-1.jpg"],"pjs-chongzhen":["img/spots/pjs-chongzhen-1.jpg"],"pgw-xiyang":["img/spots/pgw-xiyang-1.jpg"],"pgw-houzhao":["img/spots/pgw-houzhao-1.jpg","img/spots/pgw-houzhao-2.jpg"],"pgw-yinandian":["img/spots/pgw-yinandian-1.jpg","img/spots/pgw-yinandian-2.jpg"],"pgw-fuchi":["img/spots/pgw-fuchi-1.jpg","img/spots/pgw-fuchi-2.jpg"],"pgw-daxilou":["img/spots/pgw-daxilou-1.jpg","img/spots/pgw-daxilou-2.jpg"],"psch-yinding":["img/spots/psch-yinding-1.jpg","img/spots/psch-yinding-2.jpg"],"psch-jinding":["img/spots/psch-jinding-1.jpg","img/spots/psch-jinding-2.jpg"],"psch-yandai":["img/spots/psch-yandai-1.jpg"],"psch-gulou":["img/spots/psch-gulou-1.jpg","img/spots/psch-gulou-2.jpg"],"psch-houhai":["img/spots/psch-houhai-1.jpg","img/spots/psch-houhai-2.jpg"],"ptam-jinshui":["img/spots/ptam-jinshui-1.jpg"],"ptam-qigan":["img/spots/ptam-qigan-1.jpg"],"ptam-jinianbei":["img/spots/ptam-jinianbei-1.jpg"],"ptam-dongce":["img/spots/ptam-dongce-1.jpg"],"pmao-north":["img/spots/pmao-north-1.jpg"],"pmao-bei":["img/spots/pmao-bei-1.jpg"],"pmao-south":["img/spots/pmao-south-1.jpg"],"prd-east":["img/spots/prd-east-1.jpg","img/spots/prd-east-2.jpg"],"prd-north":["img/spots/prd-north-1.jpg","img/spots/prd-north-2.jpg"],"prd-west":["img/spots/prd-west-1.jpg","img/spots/prd-west-2.jpg"],"pgb-gate":["img/spots/pgb-gate-1.jpg"],"pgb-hall":["img/spots/pgb-hall-1.jpg"],"pgb-ding":["img/spots/pgb-ding-1.jpg","img/spots/pgb-ding-2.jpg"],"pgb-zun":["img/spots/pgb-zun-1.jpg","img/spots/pgb-zun-2.jpg"],"pgb-coinsim":["img/spots/pgb-coinsim-1.jpg","img/spots/pgb-coinsim-2.jpg"],"pqm-jianlou":["img/spots/pqm-jianlou-1.jpg","img/spots/pqm-jianlou-2.jpg"],"pqm-dashilan":["img/spots/pqm-dashilan-1.jpg","img/spots/pqm-dashilan-2.jpg"],"pqm-xianyukou":["img/spots/pqm-xianyukou-1.jpg"],"pqm-pageone":["img/spots/pqm-pageone-1.jpg","img/spots/pqm-pageone-2.jpg"],"pqm-dangdang":["img/spots/pqm-dangdang-1.jpg","img/spots/pqm-dangdang-2.jpg"],"ptt-qinian":["img/spots/ptt-qinian-1.jpg","img/spots/ptt-qinian-2.jpg"],"ptt-huangqian":["img/spots/ptt-huangqian-1.jpg","img/spots/ptt-huangqian-2.jpg"],"ptt-danbi":["img/spots/ptt-danbi-1.jpg","img/spots/ptt-danbi-2.jpg"],"ptt-huiyinbi":["img/spots/ptt-huiyinbi-1.jpg","img/spots/ptt-huiyinbi-2.jpg"],"ptt-yuanqiu":["img/spots/ptt-yuanqiu-1.jpg","img/spots/ptt-yuanqiu-2.jpg"],"pyh-shiqikong":["img/spots/pyh-shiqikong-1.jpg","img/spots/pyh-shiqikong-2.jpg"],"pyh-tongniu":["img/spots/pyh-tongniu-1.jpg","img/spots/pyh-tongniu-2.jpg"],"pyh-changlang":["img/spots/pyh-changlang-1.jpg","img/spots/pyh-changlang-2.jpg"],"pyh-foxiang":["img/spots/pyh-foxiang-1.jpg","img/spots/pyh-foxiang-2.jpg"],"pyh-suzhou":["img/spots/pyh-suzhou-1.jpg"],"pym-dashuifa":["img/spots/pym-dashuifa-1.jpg","img/spots/pym-dashuifa-2.jpg"],"pym-haiyantang":["img/spots/pym-haiyantang-1.jpg","img/spots/pym-haiyantang-2.jpg"],"pym-huanghua":["img/spots/pym-huanghua-1.jpg"],"pym-fuhai":["img/spots/pym-fuhai-1.jpg","img/spots/pym-fuhai-2.jpg"],"pbd-ximen":["img/spots/pbd-ximen-1.jpg"],"pbd-weiming":["img/spots/pbd-weiming-1.jpg","img/spots/pbd-weiming-2.jpg"],"pbd-shifang":["img/spots/pbd-shifang-1.jpg"],"pbd-jingyuan":["img/spots/pbd-jingyuan-1.jpg","img/spots/pbd-jingyuan-2.jpg"],"pqh-erxiao":["img/spots/pqh-erxiao-1.jpg","img/spots/pqh-erxiao-2.jpg"],"pqh-dalitang":["img/spots/pqh-dalitang-1.jpg"],"pqh-xuetang":["img/spots/pqh-xuetang-1.jpg","img/spots/pqh-xuetang-2.jpg"],"pqh-shuimu":["img/spots/pqh-shuimu-1.jpg"],"pbn-niaochao":["img/spots/pbn-niaochao-1.jpg","img/spots/pbn-niaochao-2.jpg"],"pbn-shuilifang":["img/spots/pbn-shuilifang-1.jpg"],"pbn-ta":["img/spots/pbn-ta-1.jpg"],"pbn-longxing":["img/spots/pbn-longxing-1.jpg","img/spots/pbn-longxing-2.jpg"],"pbdl-bei8":["img/spots/pbdl-bei8-1.jpg","img/spots/pbdl-bei8-2.jpg"],"pbdl-bei4":["img/spots/pbdl-bei4-1.jpg","img/spots/pbdl-bei4-2.jpg"],"pbdl-nan4":["img/spots/pbdl-nan4-1.jpg","img/spots/pbdl-nan4-2.jpg"],"pbdl-nan7":["img/spots/pbdl-nan7-1.jpg","img/spots/pbdl-nan7-2.jpg"],"pbdl-jianchuang":["img/spots/pbdl-jianchuang-1.jpg","img/spots/pbdl-jianchuang-2.jpg"]};
+const SHOT_IMGS={"pgg-wumen":["img/spots/pgg-wumen-1.jpg?v=20261231b","img/spots/pgg-wumen-2.jpg?v=20261231b"],"pgg-taihe":["img/spots/pgg-taihe-1.jpg?v=20261231b"],"pgg-baohe":["img/spots/pgg-baohe-1.jpg?v=20261231b"],"pgg-xiangdao":["img/spots/pgg-xiangdao-1.jpg?v=20261231b","img/spots/pgg-xiangdao-2.jpg?v=20261231b"],"pgg-jiaolou":["img/spots/pgg-jiaolou-1.jpg?v=20261231b","img/spots/pgg-jiaolou-2.jpg?v=20261231b"],"pjs-wanchun":["img/spots/pjs-wanchun-1.jpg?v=20261231b"],"pjs-guangmiao":["img/spots/pjs-guangmiao-1.jpg?v=20261231b"],"pjs-shouhuang":["img/spots/pjs-shouhuang-1.jpg?v=20261231b"],"pjs-chongzhen":["img/spots/pjs-chongzhen-1.jpg?v=20261231b","img/spots/pjs-chongzhen-2.jpg?v=20261231b"],"pgw-xiyang":["img/spots/pgw-xiyang-1.jpg?v=20261231b"],"pgw-houzhao":["img/spots/pgw-houzhao-1.jpg?v=20261231b","img/spots/pgw-houzhao-2.jpg?v=20261231b"],"pgw-yinandian":["img/spots/pgw-yinandian-1.jpg?v=20261231b","img/spots/pgw-yinandian-2.jpg?v=20261231b"],"pgw-fuchi":["img/spots/pgw-fuchi-1.jpg?v=20261231b","img/spots/pgw-fuchi-2.jpg?v=20261231b"],"pgw-daxilou":["img/spots/pgw-daxilou-1.jpg?v=20261231b","img/spots/pgw-daxilou-2.jpg?v=20261231b"],"psch-yinding":["img/spots/psch-yinding-1.jpg?v=20261231b","img/spots/psch-yinding-2.jpg?v=20261231b"],"psch-jinding":["img/spots/psch-jinding-1.jpg?v=20261231b"],"psch-yandai":["img/spots/psch-yandai-1.jpg?v=20261231b"],"psch-gulou":["img/spots/psch-gulou-1.jpg?v=20261231b","img/spots/psch-gulou-2.jpg?v=20261231b"],"psch-houhai":["img/spots/psch-houhai-1.jpg?v=20261231b","img/spots/psch-houhai-2.jpg?v=20261231b"],"ptam-jinshui":["img/spots/ptam-jinshui-1.jpg?v=20261231b"],"ptam-qigan":["img/spots/ptam-qigan-1.jpg?v=20261231b"],"ptam-jinianbei":["img/spots/ptam-jinianbei-1.jpg?v=20261231b"],"ptam-dongce":["img/spots/ptam-dongce-1.jpg?v=20261231b"],"pmao-north":["img/spots/pmao-north-1.jpg?v=20261231b"],"pmao-bei":["img/spots/pmao-bei-1.jpg?v=20261231b"],"pmao-south":["img/spots/pmao-south-1.jpg?v=20261231b"],"prd-east":["img/spots/prd-east-1.jpg?v=20261231b"],"prd-north":["img/spots/prd-north-1.jpg?v=20261231b"],"prd-west":["img/spots/prd-west-1.jpg?v=20261231b"],"pgb-gate":["img/spots/pgb-gate-1.jpg?v=20261231b"],"pgb-hall":["img/spots/pgb-hall-1.jpg?v=20261231b"],"pgb-ding":["img/spots/pgb-ding-1.jpg?v=20261231b"],"pgb-zun":["img/spots/pgb-zun-1.jpg?v=20261231b"],"pgb-coinsim":["img/spots/pgb-coinsim-1.jpg?v=20261231b"],"pqm-jianlou":["img/spots/pqm-jianlou-1.jpg?v=20261231b"],"pqm-dashilan":["img/spots/pqm-dashilan-1.jpg?v=20261231b"],"pqm-xianyukou":["img/spots/pqm-xianyukou-1.jpg?v=20261231b"],"pqm-pageone":["img/spots/pqm-pageone-1.jpg?v=20261231b"],"pqm-dangdang":["img/spots/pqm-dangdang-1.jpg?v=20261231b"],"ptt-qinian":["img/spots/ptt-qinian-1.jpg?v=20261231b","img/spots/ptt-qinian-2.jpg?v=20261231b"],"ptt-huangqian":["img/spots/ptt-huangqian-1.jpg?v=20261231b","img/spots/ptt-huangqian-2.jpg?v=20261231b"],"ptt-danbi":["img/spots/ptt-danbi-1.jpg?v=20261231b"],"ptt-huiyinbi":["img/spots/ptt-huiyinbi-1.jpg?v=20261231b","img/spots/ptt-huiyinbi-2.jpg?v=20261231b"],"ptt-yuanqiu":["img/spots/ptt-yuanqiu-1.jpg?v=20261231b"],"pyh-shiqikong":["img/spots/pyh-shiqikong-1.jpg?v=20261231b"],"pyh-tongniu":["img/spots/pyh-tongniu-1.jpg?v=20261231b"],"pyh-changlang":["img/spots/pyh-changlang-1.jpg?v=20261231b","img/spots/pyh-changlang-2.jpg?v=20261231b"],"pyh-foxiang":["img/spots/pyh-foxiang-1.jpg?v=20261231b"],"pyh-suzhou":["img/spots/pyh-suzhou-1.jpg?v=20261231b"],"pym-dashuifa":["img/spots/pym-dashuifa-1.jpg?v=20261231b"],"pym-haiyantang":["img/spots/pym-haiyantang-1.jpg?v=20261231b","img/spots/pym-haiyantang-2.jpg?v=20261231b"],"pym-huanghua":["img/spots/pym-huanghua-1.jpg?v=20261231b"],"pym-fuhai":["img/spots/pym-fuhai-1.jpg?v=20261231b","img/spots/pym-fuhai-2.jpg?v=20261231b"],"pbd-ximen":["img/spots/pbd-ximen-1.jpg?v=20261231b"],"pbd-weiming":["img/spots/pbd-weiming-1.jpg?v=20261231b"],"pbd-shifang":["img/spots/pbd-shifang-1.jpg?v=20261231b"],"pbd-jingyuan":["img/spots/pbd-jingyuan-1.jpg?v=20261231b"],"pqh-erxiao":["img/spots/pqh-erxiao-1.jpg?v=20261231b"],"pqh-dalitang":["img/spots/pqh-dalitang-1.jpg?v=20261231b"],"pqh-xuetang":["img/spots/pqh-xuetang-1.jpg?v=20261231b","img/spots/pqh-xuetang-2.jpg?v=20261231b"],"pqh-shuimu":["img/spots/pqh-shuimu-1.jpg?v=20261231b"],"pbn-niaochao":["img/spots/pbn-niaochao-1.jpg?v=20261231b","img/spots/pbn-niaochao-2.jpg?v=20261231b"],"pbn-shuilifang":["img/spots/pbn-shuilifang-1.jpg?v=20261231b","img/spots/pbn-shuilifang-2.jpg?v=20261231b"],"pbn-ta":["img/spots/pbn-ta-1.jpg?v=20261231b"],"pbn-longxing":["img/spots/pbn-longxing-1.jpg?v=20261231b","img/spots/pbn-longxing-2.jpg?v=20261231b"],"pbdl-bei8":["img/spots/pbdl-bei8-1.jpg?v=20261231b","img/spots/pbdl-bei8-2.jpg?v=20261231b"],"pbdl-bei4":["img/spots/pbdl-bei4-1.jpg?v=20261231b"],"pbdl-nan4":["img/spots/pbdl-nan4-1.jpg?v=20261231b","img/spots/pbdl-nan4-2.jpg?v=20261231b"],"pbdl-nan7":["img/spots/pbdl-nan7-1.jpg?v=20261231b","img/spots/pbdl-nan7-2.jpg?v=20261231b"],"pbdl-jianchuang":["img/spots/pbdl-jianchuang-1.jpg?v=20261231b","img/spots/pbdl-jianchuang-2.jpg?v=20261231b"]};
 const SHOT_SCENE=["pgb-ding", "pgb-zun"];
 let lbList=[],lbIdx=0;
 function lbShow(i){
@@ -878,6 +878,73 @@ tmapMap.setCenter(new TMap.LatLng(myPos.lat,myPos.lng));tmapMap.setZoom(16);
 setGpsUI('on','定位已更新','地图已放大到你的当前位置 · 精度约 '+Math.round(myPos.acc)+' 米');
 d.handled=true;
 });
+/* ---- 地图点机位 → 弹出样图小窗（左右滑看样图，可看大图/看完整攻略） ---- */
+function ensurePick(){
+let w=document.getElementById('photoPickWrap');
+if(w)return w;
+w=document.createElement('div');w.id='photoPickWrap';w.className='mapPickWrap';
+w.innerHTML='<div class="mapPick" role="dialog" aria-modal="true" aria-label="机位样图"><div class="mapPickHead"><div class="tt"><b id="pickTitle"></b><span id="pickSub"></span></div><button class="mapPickClose" type="button" aria-label="关闭">✕</button></div><div class="mapShotBody" id="pickBody"></div></div>';
+document.body.appendChild(w);
+w.addEventListener('click',function(e){if(e.target===w||(e.target.closest&&e.target.closest('.mapPickClose')))hidePick();});
+return w;
+}
+function hidePick(){const w=document.getElementById('photoPickWrap');if(w)w.classList.remove('on');}
+function scrollToPhotoPanel(){
+const m=document.querySelector('main.wrap'),p=document.getElementById('photoPanel');
+if(!m||!p)return;const top=m.scrollTop+(p.getBoundingClientRect().top-m.getBoundingClientRect().top)-8;
+m.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+}
+function openSpotList(siteId){
+const s=siteById[siteId];if(!s)return;
+const w=ensurePick();
+$('#pickTitle').textContent=s.name;
+$('#pickSub').textContent=dayNames[s.day]+' · '+s.spots.length+' 个机位 · 点一个即可看样图';
+$('#pickBody').innerHTML='<div class="mapPickList" style="padding:0;overflow:visible">'+s.spots.map(function(p,i){
+return '<button class="mapPickItem'+(PICK_SITE===siteId&&PICK_SPOT===p.id?' on':'')+'" data-sp="'+p.id+'" type="button"><span class="num">'+(i+1)+'</span><span class="tx"><b>'+esc(p.name)+'</b><i>'+esc((p.light||'').split(/[，,；;（(]/)[0])+' · '+esc((p.pos||'').slice(0,20))+'…</i></span><span class="go">看样图</span></button>';
+}).join('')+'</div>';
+$('#pickBody').querySelectorAll('.mapPickItem').forEach(function(b){b.onclick=function(){openShotSheet(siteId,b.getAttribute('data-sp'));};});
+w.classList.add('on');
+}
+let PICK_SITE='',PICK_SPOT='';
+function openShotSheet(siteId,spotId){
+const s=siteById[siteId];if(!s)return;
+const p=spotById[spotId]||s.spots[0];if(!p)return;
+PICK_SITE=siteId;PICK_SPOT=p.id;
+/* 与下方攻略面板保持同步（不触发朗读） */
+curSite=siteId;curSpot=p.id;renderPanel(false);updateMap();
+try{if(tmapReady&&tmapMap&&p.lat){tmapMap.setCenter(new TMap.LatLng(p.lat,p.lng));tmapMap.setZoom(16);}}catch(e){}
+const w=ensurePick();
+const imgs=SHOT_IMGS[p.id]||[];
+const isScene=SHOT_SCENE.indexOf(p.id)>=0;
+$('#pickTitle').textContent=s.name+' · '+p.name;
+$('#pickSub').textContent=(isScene?'场景参考':'人像样图')+' '+(imgs.length?imgs.length+' 张 · '+(imgs.length>1?'左右滑动切换，点图看大图':'点图看大图'):'待补充');
+const body=$('#pickBody');
+let h='';
+if(imgs.length){
+h+='<div class="mapShotGal" id="mapShotGal">'+imgs.map(function(u,i){return '<div class="slide"><img src="'+u+'" alt="'+esc(s.name+p.name)+' 样图'+(i+1)+'" loading="eager" decoding="async"></div>';}).join('')+'</div>';
+h+='<div class="mapShotBar"><span class="hint">'+(imgs.length>1?'← 左右滑动看全部 '+imgs.length+' 张（整张显示）':'整张完整显示，点图看大图')+'</span>'+(imgs.length>1?'<span class="mapShotDots" id="mapShotDots">'+imgs.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</span>':'')+'</div>';
+}else{
+h+='<div class="mapShotGal"><div class="empty">这个机位的样图还在补充中，先看下面的站位与姿势建议</div></div>';
+}
+h+='<div class="mapShotActs"><button type="button" id="pickSpotListBtn">换机位</button><button type="button" class="pri" id="pickGuideBtn">↓ 看站位 · 姿势 · 光线</button></div>';
+body.innerHTML=h;
+const gal=document.getElementById('mapShotGal');
+if(gal&&imgs.length){
+gal.querySelectorAll('img').forEach(function(im,i){im.onclick=function(){openLightbox(imgs,i,s.name+' · '+p.name);};});
+if(imgs.length>1){
+const dots=body.querySelectorAll('#mapShotDots i');let raf=0;
+gal.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;const k=Math.max(0,Math.min(imgs.length-1,Math.round(gal.scrollLeft/Math.max(1,gal.clientWidth))));dots.forEach(function(d,i){d.classList.toggle('on',i===k);});});},{passive:true});
+}
+}
+document.getElementById('pickSpotListBtn').onclick=function(){openSpotList(siteId);};
+document.getElementById('pickGuideBtn').onclick=function(){
+hidePick();
+try{const box=document.getElementById('tmapBox');if(box&&box.classList.contains('mapFs')&&window.AppShell)window.AppShell.closeFs(true);}catch(e){}
+setTimeout(scrollToPhotoPanel,80);
+};
+const wrap=w.querySelector('.mapShotBody');if(wrap)wrap.scrollTop=0;
+w.classList.add('on');
+}
 function initTencentMap(){
 const key=TENCENT_MAP_KEY;
 if(!key||key.indexOf('Please apply')===0||key.indexOf('__KEY')===0){showFallback('未配置腾讯地图 Key，已切换为示意图；机位、姿势与定位识别不受影响。');return;}
@@ -889,7 +956,7 @@ document.body.appendChild(sc);
 function showFallback(msg){$('#mapKeyNotice').style.display='block';$('#mapKeyNotice').textContent=msg;$('#tmapBox').style.display='none';$('#mapSvg').style.display='block';drawSvg();}
 function onTMapReady(){
 tmapReady=true;$('#tmapBox').style.display='block';$('#mapSvg').style.display='none';$('#mapKeyNotice').style.display='none';
-tmapMap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.945,116.37),zoom:11});
+tmapMap=new TMap.Map('tmapContainer',{center:new TMap.LatLng(39.945,116.37),zoom:11});window.AppMap={setSatellite:function(on){if(!tmapMap)return false;try{tmapMap.setBaseMap({type:on?'satellite':'vector'});}catch(e){return false;}return true;}};
 const styles={me:new TMap.MarkerStyle({width:24,height:24,anchor:{x:12,y:12},src:dotIcon()})};
 SITES.forEach((s,i)=>{styles['site'+i]=new TMap.MarkerStyle({width:36,height:46,anchor:{x:18,y:44},src:pinIcon(dayColors[s.day],String(i+1))});});
 for(let j=0;j<8;j++){styles['sp'+j]=new TMap.MarkerStyle({width:30,height:38,anchor:{x:15,y:36},src:pinIcon('#1f5a73',String(j+1),30)});styles['spOn'+j]=new TMap.MarkerStyle({width:30,height:38,anchor:{x:15,y:36},src:pinIcon('#c84b4b',String(j+1),30)});}
@@ -897,8 +964,9 @@ tmapSites=new TMap.MultiMarker({map:tmapMap,styles:styles,geometries:[]});
 tmapSpots=new TMap.MultiMarker({map:tmapMap,styles:styles,geometries:[]});
 tmapMe=new TMap.MultiMarker({map:tmapMap,styles:styles,geometries:[]});
 tmapLines=new TMap.MultiPolyline({map:tmapMap,styles:{route:new TMap.PolylineStyle({color:'#1f5a73',width:3,borderWidth:0,dashArray:[7,5],lineCap:'round'})},geometries:[]});
-tmapSites.on('click',e=>{if(e&&e.geometry&&e.geometry.id){manualLockUntil=Date.now()+20000;selectSite(e.geometry.id,false);}});
-tmapSpots.on('click',e=>{if(e&&e.geometry&&e.geometry.id){manualLockUntil=Date.now()+20000;selectSpot(curSite,e.geometry.id,false);}});
+tmapSites.on('click',e=>{if(e&&e.geometry&&e.geometry.id){manualLockUntil=Date.now()+30000;openSpotList(e.geometry.id);}});
+tmapSpots.on('click',e=>{if(e&&e.geometry&&e.geometry.id){manualLockUntil=Date.now()+30000;openShotSheet(curSite,e.geometry.id);}});
+tmapMap.on('click',()=>{hidePick();});
 updateMap();
 }
 function updateMap(){
@@ -936,5 +1004,5 @@ $('#mapSvg').querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{manualLock
 
 renderControls();renderSiteCards();initLightbox();renderPanel(false);initTencentMap();
 </script>
-<script src="app.js?v=20261231a" defer></script>
+<script src="app.js?v=20261231b" defer></script>
 </body></html>
