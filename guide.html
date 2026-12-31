@@ -69,7 +69,7 @@ header{padding:24px 16px 30px}header h1{font-size:28px}.wrap{padding:0 10px 90px
 .tmapContainer{height:350px}.simRow{grid-template-columns:1fr}.statusCard{gap:8px}.script{font-size:15px;line-height:1.95}
 .stickyBar{display:flex}.player{gap:6px}.playBtn{min-width:92px}
 }
-</style><link rel="stylesheet" href="app.css?v=20261231b"></head>
+</style><link rel="stylesheet" href="app.css?v=20261231c"></head>
 <body>
 <header><small>BEIJING · WINTER BREAK · 2026—2027 · SMART GUIDE</small><h1>景点智能讲解地图</h1><p>走到哪儿讲到哪儿：定位自动识别景点与殿宇，专业图文 + 中文语音随行。</p></header>
 <main class="wrap">
@@ -124,7 +124,7 @@ header{padding:24px 16px 30px}header h1{font-size:28px}.wrap{padding:0 10px 90px
 
 <div class="foot">
 <b>使用说明：</b>「开启定位讲解」后，浏览器会持续获取位置（仅在本机计算与最近景点的距离，不上传服务器）。进入景点约 260 米内自动切换到该景点总览；进入宫殿/殿宇约 90 米内自动切换到该子点位讲解。GPS 在室内、峡谷或人多处可能漂移，可随时用「模拟到达」或手动点选。<br>
-<b>语音说明：</b>默认「专业讲解音」：自动优选设备中的自然/增强/高品质中文语音（如 iPhone 的「婷婷·增强/高品质」、微软「晓晓/云希」自然音），以 1.0× 正常语速、自然音高朗读；长句会按逗号拆成短句并留出停顿，听感更清楚、不赶。可在播放条随时调节语速（0.9×–1.2×）。iPhone 可在「设置 → 辅助功能 → 朗读内容 → 声音 → 中文」下载增强/高品质语音获得更佳效果；首次需点一次页面解锁音频，并确认侧边静音键已关闭；部分浏览器不支持后台朗读，保持本页在前台即可。讲解词依据故宫博物院、天坛公园、颐和园、恭王府博物馆、中国国家博物馆、北京旅游网及公开史料整理（检索于 2026-12-30），建筑年代与展陈以各机构现场公告为准。<br>
+<b>语音说明：</b>讲解语音已事先录好（晓晓自然音，1.0× 正常语速），点一次「▶ 播放讲解」后即可<strong>息屏 / 锁屏继续听</strong>：走路、看景、拍照时不用一直亮着屏，锁屏界面还会显示当前景点，并可直接暂停 / 继续、切换上一段 / 下一段、快退 / 快进 15 秒；回到页面时，正文会跟着语音同步高亮当前这一句。受苹果和安卓限制，打开页面后第一次播放需要你亲手点一下；语速可在播放条随时调节（0.9×–1.2×，息屏时同样生效）。iPhone 若完全没声音，请先确认侧边静音键已关闭；若音频加载失败，会自动退回系统语音朗读。讲解词依据故宫博物院、天坛公园、颐和园、恭王府博物馆、中国国家博物馆、北京旅游网及公开史料整理（检索于 2026-12-30），建筑年代与展陈以各机构现场公告为准。<br>
 <b>地图合规：</b>底图采用腾讯地图，坐标为 GCJ-02；个人定位数据仅存于本机浏览器，不收集、不上传他人的位置信息。
 </div>
 </main>
@@ -217,7 +217,9 @@ if(autoSpeak&&autoVoice)speakScript();
 function selectSite(id,auto){curSite=id;curSub=null;renderGuide(false);updateMap();if(auto)speakScript();}
 function selectSub(sid,subId,auto){curSite=sid;curSub=subId;renderGuide(false);updateMap();if(auto)speakScript();}
 
+const TALK_AUDIO={"gugong":[0,1562,5800,10925,16525,23575,24975,30662,36675,42012,48012,51712,58262,63325,66075,71112,73362,76712,82512,86825,93450],"gg-wumen":[0,5775,12388,17138,19462,23925,32625,39038,41588,46362,51212,53225,58550,62312,68525,72488,75462,79525],"gg-taihemen":[0,5000,12238,17500,22262,28588,34050,38362,43650,46300,50388,54575],"gg-taihedian":[0,6488,9738,14062,18450,21125,25462,29938,35050,40050,45875,51662,60075,67750,71862,78625,85038,88438],"gg-zhonghedian":[0,5125,9838,16550,21075,23650,30100,34688,38812,43850,48738,54225],"gg-baohedian":[0,6938,13138,18900,24262,26925,30050,36875,41812,48888,55775,59300],"gg-qianqinggong":[0,2912,6850,11912,14638,22325,27212,30950,34688,38962,44125,48988],"gg-jiaotaidian":[0,4475,9612,12125,16512,19900,25112,29788,34638,38850,41125,46462,51262],"gg-kunninggong":[0,3325,7388,10525,16162,21862,26450,31188,39875,44512,51050,56975],"gg-yuhuayuan":[0,5100,9988,13550,17600,22588,28275,34525,38688,44975,50925,53400,57588],"gg-zhenbaoguan":[0,3488,7188,11338,16438,20562,23388,26825,34062,39838,46288,53525,55912],"gg-zhongbiaoguan":[0,4562,9062,15488,18312,23625,30488,32088,35262,40912,47762,52250,57675],"gg-jiaolou":[0,3462,7600,10275,14788,20012,26288,31662,38350,43325,48025,53388,58925,65988,69225,72512],"jingshan":[0,3962,10475,14300,16562,21125,24738,28062,32625,40625,48188,52362,53925,55662,59700,66962,72325,76688,79412,84650],"js-wanchun":[0,4550,10612,17200,22162,27338,31700,37025,43775,47762,51338],"js-chongzhen":[0,5388,10162,15938,22625,29688,35638,40150,44875,48362,50612,54512,57950,62300,67900,72462],"js-shouhuang":[0,7300,9462,18225,24688,28125,32588,37325,39775,45075,50412,56062],"js-qiwang":[0,4762,11875,13738,18638,26150,32738,37600,43212],"gongwang":[0,7188,10550,17075,20238,26550,31475,36262,40300,46850,49950,54100,57900,63025,66462,70488,76362,79238],"gw-yigongmen":[0,4988,11338,15138,21638,26950,31788,34762,45212,48025],"gw-yinandian":[0,4812,9962,18250,20788,28238,33675,40012,44325],"gw-houzhaolou":[0,5150,9612,16250,20675,25225,30238,32962,38725,46600,51275],"gw-xiyangmen":[0,4762,11838,15812,17938,23062,28450,32475,36638,41700,43925,49300],"gw-daxilou":[0,6038,12200,17550,23950,26612,32312,37312,42988,48588,53075],"gw-fuzibei":[0,5238,10088,12800,17638,23500,29038,31212,35462,40288,45812,50788],"gw-xijinzhai":[0,5750,8012,12800,14625,21862,28462,32800,37538,44812,49600,53812],"shichahai":[0,4700,10525,15000,19975,22638,27600,32162,40988,46875,53325,57350,60388,66588],"sch-yindingqiao":[0,5638,10112,15200,21288,26200,30562,34188,39188,44600],"sch-yandai":[0,6350,8800,16550,23288,31575,35112,41362,47125],"sch-gulou":[0,7588,12562,18125,23288,28788,32838,37112,43212,48488,53500],"sch-hehua":[0,5350,11988,17600,22425,28925,32412,37438,41588,45975,49888],"sch-songqingling":[0,5588,13725,19750,24450,27788,32000,36525,41100,44738,48762],"tiananmen":[0,7375,15138,21375,27512,33212,38225,45450,49675,54838,61412,68538,74588,78775,84575,88500],"tam-chenglou":[0,5800,10088,14250,19750,25975,33638,36775,46812,54412],"tam-jinianbei":[0,5412,10388,16588,27800,32350,45712],"tam-qigan":[0,3812,8912,14488,19075,26150,31625,37050,43775,51412,55450,57125],"tam-zhengyangmen":[0,4700,11938,17175,22275,28500,33825,39400,44188,48062,53900],"mao":[0,9275,13888,20038,23450,30225,36588,39325,44900,49500,53912,58462,61725,67288,72500],"mao-zhanyang":[0,3350,8025,11575,14475,19800,25262,29312,36450,39500,44450],"mao-jinianshi":[0,6912,11188,13350,18100,20150,26188,35088,41338,44712],"dahuitang":[0,5400,12225,18862,25375,29350,37012,42850,48662,51362,55825,58575,62338,68275,73938,79088],"rd-wanren":[0,6562,11612,15812,21650,28262,33725,37262,44362,48550,55525,57712,62038,68975],"rd-yanhuiting":[0,6512,9812,14275,22700,28350,32675,37512,41300,46550],"rd-shengting":[0,4988,10625,14738,17825,23562,25725,34925,41225,45412,50075],"guobo":[0,4200,8200,13162,19062,25250,31462,44025,52400,57812,61800,67800,72700,79325,85450],"gb-gudaizhongguo":[0,5512,10712,17188,20038,26975,31412,37862,43938,48175,51475],"gb-houmuwuding":[0,3812,7238,12375,16300,22038,26062,31475,39538,45988,52300,57588,62262,67000,72600,77975],"gb-siyangfangzun":[0,5012,11488,16112,21038,26700,29088,36025,42575,46662,49762,56100,63938,68362,70762],"gb-ligui":[0,8825,10025,16075,20262,26225,28675,38188,44288,46650],"gb-fuxing":[0,6300,11750,18838,23275,32788,36875,41162,43862,50362],"qianmen":[0,4250,7325,11838,19400,25175,29700,36438,41238,44388,48462,52650,58600,62488],"qm-dashilan":[0,6388,15438,28550,33562,35500,41975,48538,54162,59450,63150],"qm-xianyukou":[0,5000,10262,14125,17538,23650,25912,30612,36588,41750],"qm-dangche":[0,6325,14162,19475,22475,30250,38625,42712],"tiantan":[0,4588,11938,17162,20438,27938,32862,37550,42700,45762,55225,57888,59525,63375,69638,75650,81712,86375],"tt-qiniandian":[0,5350,12088,17112,23962,27325,33862,38500,43762,49338,52425,57425],"tt-danbiqiao":[0,5488,11512,13225,18062,21662,27700,32975,38350,44688,48912,53875,57488,63775,68350],"tt-huangqiongyu":[0,5550,11262,18075,22062,27412,32238,35650,40600,44762,50038,53962,57862,63400,65762,69075],"tt-yuanqiu":[0,5262,7575,13350,18062,22650,28450,35188,37925,42275,47875,51525,58200,66288,71475],"tt-zhaiGong":[0,8775,13012,18662,22662,27675,32312,37262,43925,49888],"tt-shenleyue":[0,6462,12062,19050,24150,27312,33562,37900,42475,44312],"yiheyuan":[0,4812,9512,18550,25038,29500,33200,37762,43625,48650,51538,56988,61962,64850,68575,72700,78188,82138,85138],"yh-beigongmen":[0,4975,11212,16362,19475,21038,26225,29862,35275,41388,46525,50388,55275],"yh-foxiangge":[0,4375,10862,15425,19700,24275,28712,33988,39362,44000,47188,52475,55650,59462,66512],"yh-paiyundian":[0,4512,8325,13062,16950,22612,29962,35525,38312,44150,48250],"yh-changlang":[0,5675,10375,14312,19338,25250,30712,36925,42762,44712,50275,52338,57138],"yh-renshoudian":[0,6275,13875,20025,25875,27675,32875,37262,42050,46025],"yh-shibang":[0,5300,10862,15538,17912,22388,24650,28500,35000,39888,45650],"yh-shiqikongqiao":[0,6762,11950,14250,18912,21888,26362,31988,37962,42038,45838,50638,53362,59100,63825,68562,71925],"yh-xiequyuan":[0,5975,11275,14388,21675,28238,30188,36075,42250,47175,51262],"yuanmingyuan":[0,7250,13450,20312,24612,28250,30525,34738,37588,42275,47462,53800,58050,64475,68788,73712,78638,80362,85975],"ym-dashuifa":[0,7538,9888,14225,18812,23800,29625,36000,40875,45275,50575,53638,59175],"ym-haiyantang":[0,4588,11975,20025,24675,28875,33700,37975,44388,51950,55450,62038,66550,71138],"ym-huanghuazhen":[0,8450,10838,16600,21250,24400,29650,34450,39112,41425,45150],"ym-fuhai":[0,4475,9638,13575,18825,24250,27812,33125,35838,40700,45100,50100],"ym-zhengjuesi":[0,6400,11800,17312,22650,27300,32825,35238,39375,44000,47238],"beida":[0,5762,11850,17050,24125,28488,32112,39700,42488,47712,49862,55288,58475,63325,68100,72912,76425],"bd-ximen":[0,6438,10838,13512,18462,22212,29425,34500,40600,44700,48450,53650,57788],"bd-weiminghu":[0,3038,8912,13050,17800,22875,27088,29350,32600,37162,39938,44112,47988,54212,60625,62950,67800],"bd-tushuguan":[0,4750,8175,13688,19588,25162,30338,35662,42612,46688],"qinghua":[0,6950,10738,14112,19738,26038,32225,39662,45775,47200,53438,57300,62838,67225,71262],"qh-erxiaomen":[0,4975,9775,11938,17025,21038,26862,32412,37275,41075,45975,52175,59175,63688,66075],"qh-dalitang":[0,5362,11775,16588,23338,28312,34900,40575,44512,50762],"qh-qinghuaxuetang":[0,4625,12825,19325,24550,26938,34012,40025,44388],"qh-shuimuqinghua":[0,5175,8938,13312,18238,24675,29100,33862,40325,45938,51225,57075,62462],"birdnest":[0,10950,17125,22338,26562,30712,37525,44550,49012,53900,58312,62888,69312,74475,79575],"bn-niaochao":[0,3125,7838,12200,16125,20725,26188,30400,36700,43288,47025,51250,55888,59912],"bn-shuilifang":[0,5488,9838,14662,17100,21100,28188,33012,37075,42225],"bn-olympicta":[0,4350,8838,11150,15075,22288,25975,34138,40112,46288],"badaling":[0,5038,9212,11825,15900,22225,28000,33188,38000,42888,45650,52625,57375,61300,64012,69350,73025,78688,81900,87038],"bdl-guancheng":[0,7462,8862,13825,19675,24962,32150,38225,42825],"bdl-bei1-4":[0,6262,14888,19888,25525,30175,33475,38688,42550,45038],"bdl-bei8":[0,6638,12288,17138,20650,27650,31425,35650,40962,47050,51950,57025,59362],"bdl-nanxian":[0,5675,8800,13338,16788,20662,25538,30850,36212,38462,42788],"bdl-zhantianyou":[0,4988,9900,15925,22625,28350,31925,37762,41538,46675,51350,56162,60425]};
 let spQueue=[],spIdx=0,spActive=false,spPaused=false,spUtter=null,spTimer=0,spPendingNext=false;
+let spEngine='',spAudio=null,spAudioBroken=false,spCurSent=-1,spPlayToken=0;
 let pickedVoice=null;
 function voiceScore(v){
 const n=(v.name||'')+' '+(v.voiceURI||''),lang=v.lang||'';
@@ -246,26 +248,159 @@ pickedVoice=vs[0];return pickedVoice;
 }catch(e){return pickedVoice;}
 }
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',function(){pickVoice();});}catch(e){}
+
+/* ===== 讲解音频引擎：整段 mp3 播放，手机息屏 / 锁屏后可继续听 ===== */
+function talkAudioOK(id){return !spAudioBroken&&typeof Audio!=='undefined'&&!!(TALK_AUDIO&&TALK_AUDIO[id]&&TALK_AUDIO[id].length);}
+function ensureAudio(){
+if(spAudio)return spAudio;
+try{
+const a=new Audio();a.preload='auto';a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');
+a.addEventListener('timeupdate',onAudioTick);
+a.addEventListener('ended',onAudioEnded);
+a.addEventListener('error',onAudioError);
+try{document.body.appendChild(a);}catch(e){}
+spAudio=a;
+}catch(e){spAudio=null;}
+return spAudio;
+}
+function audioSrc(id){return 'audio/'+id+'.mp3?v=20261231c';}
+function markAllRead(){const s=$('#gScript');if(s)s.querySelectorAll('.s').forEach(el=>{el.classList.remove('reading');el.classList.add('read');});}
+function setMediaSession(){
+try{
+if(!('mediaSession' in navigator))return;
+const site=siteById[curSite]||{},item=currentTalk()||{};
+if(typeof MediaMetadata!=='undefined'){
+navigator.mediaSession.metadata=new MediaMetadata({title:(curSub?item.name:(site.name+' · 全景总览'))||'语音讲解',artist:site.name||'北京行程',album:'北京行程 · 语音讲解'});
+}
+const ms=navigator.mediaSession;
+ms.setActionHandler('play',()=>resumeSpeech());
+ms.setActionHandler('pause',()=>pauseSpeech());
+ms.setActionHandler('stop',()=>{stopSpeech();$('#speechState').textContent='已停止';});
+ms.setActionHandler('seekbackward',()=>seekSpeech(-15));
+ms.setActionHandler('seekforward',()=>seekSpeech(15));
+ms.setActionHandler('nexttrack',()=>stepTalk(1));
+ms.setActionHandler('previoustrack',()=>stepTalk(-1));
+}catch(e){}
+}
+function stepTalk(d){
+if(!curSite)return;
+const site=siteById[curSite];if(!site)return;
+const ids=[null].concat((site.subs||[]).map(s=>s.id));
+let i=ids.indexOf(curSub);if(i<0)i=0;
+const j=i+d;if(j<0||j>=ids.length)return;
+manualLockUntil=Date.now()+30000;
+selectSub(curSite,ids[j],true);
+}
+function seekSpeech(sec){
+if(spEngine!=='audio'||!spAudio)return;
+try{const d=spAudio.duration;if(!isFinite(d)||d<=0)return;let t=spAudio.currentTime+sec;t=Math.max(0,Math.min(d-0.2,t));spAudio.currentTime=t;onAudioTick();}catch(e){}
+}
+function startAudio(id){
+const a=ensureAudio();if(!a)return false;
+spEngine='audio';spCurSent=-1;
+try{a.pause();}catch(e){}
+a.src=audioSrc(id);
+const r=Number($('#rateSel').value)||1;
+try{a.defaultPlaybackRate=r;a.playbackRate=r;}catch(e){}
+setMediaSession();
+const token=++spPlayToken;
+$('#speechState').textContent='正在加载语音…';
+let p=null;
+try{p=a.play();}catch(e){onAudioReject(e);return true;}
+if(p&&typeof p.then==='function'){
+p.then(()=>{
+if(token!==spPlayToken||spEngine!=='audio')return;
+try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';}catch(e){}
+onAudioTick();
+}).catch(err=>{if(token!==spPlayToken)return;onAudioReject(err);});
+}
+return true;
+}
+function onAudioReject(err){
+if(spEngine!=='audio')return;
+const n=(err&&err.name)||'';
+if(n==='NotAllowedError'){
+stopSpeech();
+$('#speechState').textContent='手机需要你点一下才能出声 · 请点「▶ 播放讲解」';
+return;
+}
+/* 音频文件拿不到 / 解码失败 → 自动退回系统语音合成 */
+spAudioBroken=true;
+try{if(spAudio)spAudio.pause();}catch(e){}
+spEngine='';
+if(spActive)startSynth();
+}
+function onAudioError(){
+if(spEngine!=='audio'||!spActive)return;
+spAudioBroken=true;
+try{if(spAudio)spAudio.pause();}catch(e){}
+spEngine='';
+startSynth();
+}
+function onAudioTick(){
+if(spEngine!=='audio'||!spAudio)return;
+const id=(currentTalk()||{}).id,ts=id&&TALK_AUDIO&&TALK_AUDIO[id];
+if(!ts||!ts.length)return;
+const ms=(spAudio.currentTime||0)*1000+60;
+let i=0;for(let k=0;k<ts.length;k++){if(ms>=ts[k])i=k;else break;}
+if(i>=ts.length)i=ts.length-1;
+if(i===spCurSent)return;
+spCurSent=i;
+const els=$('#gScript').querySelectorAll('.s');
+els.forEach((el,idx)=>{el.classList.toggle('reading',idx===i);el.classList.toggle('read',idx<i);});
+if(spActive&&!spPaused)$('#speechState').textContent='正在朗读 '+(i+1)+'/'+ts.length;
+}
+function onAudioEnded(){
+if(spEngine!=='audio')return;
+markAllRead();
+stopSpeech();
+$('#speechState').textContent='朗读完毕';
+}
+function resumeSpeech(){
+if(!spActive||!spPaused)return;
+if(spEngine==='audio'&&spAudio){
+spPaused=false;$('#pauseBtn').textContent='暂停';$('#speechState').textContent='继续朗读';
+let p=null;try{p=spAudio.play();}catch(e){onAudioReject(e);return;}
+if(p&&p.catch)p.catch(err=>onAudioReject(err));
+return;
+}
+spPaused=false;try{speechSynthesis.resume();}catch(e){}$('#pauseBtn').textContent='暂停';$('#speechState').textContent='继续朗读';
+if(spPendingNext){spPendingNext=false;spUtter=null;spIdx++;nextSentence();}else if(spActive&&!spUtter)nextSentence();
+}
+function pauseSpeech(){
+if(!spActive||spPaused)return;
+spPaused=true;
+try{if(spEngine==='audio'&&spAudio)spAudio.pause();else speechSynthesis.pause();}catch(e){}
+$('#pauseBtn').textContent='继续';$('#speechState').textContent='已暂停';
+}
+
+/* ===== 系统语音合成（兜底，音频不可用时使用） ===== */
+function startSynth(){
+if(typeof speechSynthesis==='undefined'){$('#speechState').textContent='当前浏览器不支持语音播放，可阅读文字讲解';stopSpeech();return;}
+spEngine='synth';nextSentence();
+}
 function speakScript(){
-if(typeof speechSynthesis==='undefined'){$('#speechState').textContent='当前浏览器不支持语音合成，可阅读文字讲解';return;}
 stopSpeech();
 spQueue=splitSentences(currentTalk().talk);spIdx=0;spActive=true;spPaused=false;
-$('#playBtn').textContent='▶ 播放讲解';$('#playBtn').classList.add('playing');$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;
-nextSentence();
+$('#playBtn').textContent='▶ 播放讲解';$('#playBtn').classList.add('playing');$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;$('#pauseBtn').textContent='暂停';
+const id=(currentTalk()||{}).id;
+if(id&&talkAudioOK(id)&&startAudio(id))return;
+startSynth();
 }
 function finishSentence(){
-if(!spActive)return;
+if(spEngine!=='synth'||!spActive)return;
 if(spPaused){spPendingNext=true;return;}
 spUtter=null;spIdx++;nextSentence();
 }
 function nextSentence(){
+if(spEngine!=='synth')return;
 clearTimeout(spTimer);
 if(!spActive||spIdx>=spQueue.length){stopSpeech();$('#speechState').textContent='朗读完毕';return;}
 if(spIdx>0&&!spPaused){$('#speechState').textContent='准备朗读 '+(spIdx+1)+'/'+spQueue.length;spTimer=setTimeout(function(){if(spActive&&!spPaused)speakOne();},180);return;}
 speakOne();
 }
 function speakOne(){
-if(!spActive||spPaused)return;
+if(spEngine!=='synth'||!spActive||spPaused)return;
 spPendingNext=false;
 $('#gScript').querySelectorAll('.s').forEach((el,i)=>{el.classList.toggle('reading',i===spIdx);el.classList.toggle('read',i<spIdx);});
 try{const u=new SpeechSynthesisUtterance(spQueue[spIdx]);u.lang='zh-CN';u.rate=Number($('#rateSel').value)||1;u.pitch=1;u.volume=1;const v=pickVoice();if(v)u.voice=v;
@@ -274,17 +409,25 @@ u.onerror=()=>{finishSentence();};
 spUtter=u;var curIdx=spIdx,curLen=spQueue.length;speechSynthesis.speak(u);if(spActive&&spIdx===curIdx&&spQueue.length===curLen)$('#speechState').textContent='正在朗读 '+(curIdx+1)+'/'+curLen;
 }catch(e){stopSpeech();$('#speechState').textContent='语音启动失败，请点击页面后重试';}
 }
-function stopSpeech(){spActive=false;spPaused=false;spUtter=null;spPendingNext=false;clearTimeout(spTimer);try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}
-const p=$('#playBtn'),pa=$('#pauseBtn'),st=$('#stopBtn');if(p){p.classList.remove('playing');}if(pa)pa.disabled=true;if(st)st.disabled=true;
-const s=$('#gScript');if(s)s.querySelectorAll('.s').forEach(el=>el.classList.remove('reading'));}
-$('#playBtn').onclick=()=>{if(typeof speechSynthesis==='undefined'){$('#speechState').textContent='当前浏览器不支持语音合成';return;}speakScript();};
-$('#pauseBtn').onclick=()=>{
+function stopSpeech(){
+spActive=false;spPaused=false;spUtter=null;spPendingNext=false;clearTimeout(spTimer);spPlayToken++;
+const wasAudio=spEngine==='audio';spEngine='';spCurSent=-1;
+if(spAudio){try{spAudio.pause();}catch(e){}try{if(wasAudio&&spAudio.currentSrc){spAudio.removeAttribute('src');spAudio.load();}}catch(e){}}
+try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();}catch(e){}
+const p=$('#playBtn'),pa=$('#pauseBtn'),st=$('#stopBtn');
+if(p)p.classList.remove('playing');if(pa){pa.disabled=true;pa.textContent='暂停';}if(st)st.disabled=true;
+const s=$('#gScript');if(s)s.querySelectorAll('.s').forEach(el=>el.classList.remove('reading'));
+try{if('mediaSession' in navigator&&navigator.mediaSession)navigator.mediaSession.playbackState='none';}catch(e){}
+}
+$('#playBtn').onclick=()=>{speakScript();};
+$('#pauseBtn').onclick=()=>{if(!spActive)return;if(spPaused)resumeSpeech();else pauseSpeech();};
+$('#stopBtn').onclick=()=>{stopSpeech();$('#speechState').textContent='已停止';};
+$('#rateSel').onchange=()=>{
+const r=Number($('#rateSel').value)||1;
 if(!spActive)return;
-if(!spPaused){spPaused=true;try{speechSynthesis.pause();}catch(e){}$('#pauseBtn').textContent='继续';$('#speechState').textContent='已暂停';}
-else{spPaused=false;try{speechSynthesis.resume();}catch(e){}$('#pauseBtn').textContent='暂停';$('#speechState').textContent='继续朗读';if(spPendingNext){spPendingNext=false;spUtter=null;spIdx++;nextSentence();}else if(spActive&&!spUtter)nextSentence();}
+if(spEngine==='audio'&&spAudio){try{spAudio.defaultPlaybackRate=r;spAudio.playbackRate=r;}catch(e){}return;}
+const cur=spIdx;stopSpeech();spQueue=splitSentences(currentTalk().talk);spIdx=cur;spActive=true;$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;$('#playBtn').classList.add('playing');spEngine='synth';nextSentence();
 };
-$('#stopBtn').onclick=()=>{stopSpeech();$('#speechState').textContent='已停止';$('#pauseBtn').textContent='暂停';};
-$('#rateSel').onchange=()=>{if(spActive){const cur=spIdx;stopSpeech();spQueue=splitSentences(currentTalk().talk);spIdx=cur;spActive=true;$('#pauseBtn').disabled=false;$('#stopBtn').disabled=false;$('#playBtn').classList.add('playing');nextSentence();}};
 
 function setGpsUI(cls,title,sub){const d=$('#gpsDot');d.className='gpsDot'+(cls?' '+cls:'');$('#gpsTitle').textContent=title;$('#gpsSub').textContent=sub;}
 $('#locBtn').onclick=()=>{if(locWatchId!==null){stopLoc();return;}startLoc();};
@@ -432,5 +575,5 @@ $('#mapSvg').querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{manualLock
 }
 
 renderControls();renderSiteCards();renderGuide(false);initTencentMap();
-</script><script src="app.js?v=20261231b" defer></script>
+</script><script src="app.js?v=20261231c" defer></script>
 </body></html>
